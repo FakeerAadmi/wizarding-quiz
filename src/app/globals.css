@@ -218,20 +218,40 @@ body {
     0 14px 40px -18px rgba(0, 0, 0, 0.55),
     inset 0 1px 0 rgba(255, 244, 210, 0.16);
   transition:
-    background-color 0.25s ease,
-    border-color 0.25s ease,
-    box-shadow 0.25s ease,
-    padding 0.25s ease,
-    transform 0.25s ease;
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    padding 0.2s ease;
 }
 
 .floating-nav-dock[data-scrolled="true"] {
-  background: light-dark(rgba(250, 244, 231, 0.88), rgba(20, 15, 18, 0.86));
-  color: var(--ink-primary);
-  border-color: var(--border-subtle);
+  background: #FAF4E7;
+  backdrop-filter: none;
+  color: #1C120E;
+  border-color: rgba(84, 55, 26, 0.18);
   box-shadow:
-    0 16px 42px -18px rgba(0, 0, 0, 0.34),
-    inset 0 1px 0 light-dark(rgba(255, 255, 255, 0.72), rgba(255, 244, 210, 0.14));
+    0 14px 36px -18px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .floating-nav-dock[data-scrolled="true"] {
+    background: #140F12;
+    backdrop-filter: none;
+    color: #F3E9D2;
+    border-color: rgba(223, 180, 86, 0.22);
+    box-shadow:
+      0 14px 38px -18px rgba(0, 0, 0, 0.72),
+      inset 0 1px 0 rgba(255, 244, 210, 0.14);
+  }
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .floating-nav-dock[data-scrolled="true"] {
+  background: #140F12;
+  backdrop-filter: none;
+  color: #F3E9D2;
+  border-color: rgba(223, 180, 86, 0.22);
+  box-shadow:
+    0 14px 38px -18px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 244, 210, 0.14);
 }
 
 .nav-pill-active {

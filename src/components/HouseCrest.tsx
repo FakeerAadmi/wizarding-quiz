@@ -35,7 +35,7 @@ export function HouseCrest({
             : 'inset 0 0 0 1px rgba(244,218,138,0.35)',
         backgroundColor: meta.primary,
       }}
-      title={`${meta.name} — ${meta.colorsLabel} ${meta.animal} (Book Canon)`}
+      title={`${meta.name} — ${meta.colorsLabel} ${meta.animal}`}
     >
       <img
         src={assetPath(`/emblems/${house}.jpg`)}

@@ -20,6 +20,7 @@ const NAV_ITEMS = [
   { href: '/quotes', label: 'Quotes' },
   { href: '/house-cup', label: 'House Cup' },
   { href: '/apothecary', label: 'Brews & Crafts' },
+  { href: '/almanac', label: 'Almanac' },
   { href: '/trunk', label: 'Trunk' },
 ];
 
@@ -120,11 +121,73 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <RavenclawKnockerDialog />
       <AuthDialog />
 
-      {/* Modern Floating Frosted-Glass Pill Navigation Dock */}
-      <header className="no-print fixed top-0 left-0 right-0 z-50 px-3 sm:px-5 pt-3 sm:pt-4 pointer-events-none">
+      {/* Edge-to-edge Main Canvas */}
+      <main className="relative z-0 flex-1 w-full">
+        {children}
+      </main>
+
+      {/* Toast stack */}
+      {toasts.length > 0 && (
+        <div
+          aria-live="polite"
+          className="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm"
+        >
+          {toasts.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => dismissToast(t.id)}
+              className="bg-[var(--bg-surface)] border-l-4 border-[var(--accent-gold)] px-4 py-3 text-left cursor-pointer shadow-2xl"
+            >
+              <p className="font-sans font-semibold text-sm text-[var(--ink-primary)]">{t.title}</p>
+              {t.detail && <p className="text-xs text-[var(--ink-muted)] mt-0.5">{t.detail}</p>}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* Minimal Editorial Footer */}
+      <footer className="no-print relative border-t border-[var(--border-subtle)] mt-20">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[var(--ink-muted)]">
+          <p className="font-serif italic text-base text-[var(--ink-secondary)]">
+            Wizarding Examinations Authority
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-6 shrink-0">
+            <Link
+              href="/almanac"
+              className="font-sans text-xs underline decoration-[var(--accent-gold)] underline-offset-4 hover:text-[var(--ink-primary)]"
+            >
+              Almanac &amp; About
+            </Link>
+            <Link
+              href="/apothecary"
+              className="font-sans text-xs underline decoration-[var(--accent-gold)] underline-offset-4 hover:text-[var(--ink-primary)]"
+            >
+              Butterbeer &amp; Crafts
+            </Link>
+            <button
+              type="button"
+              onClick={() => setKnockerDialogOpen(true)}
+              className="font-sans text-xs underline decoration-[var(--accent-gold)] underline-offset-4 hover:text-[var(--ink-primary)] cursor-pointer"
+            >
+              Eagle Knocker
+            </button>
+            <button
+              type="button"
+              onClick={openMap}
+              className="font-sans text-xs underline decoration-[var(--accent-gold)] underline-offset-4 hover:text-[var(--ink-primary)] cursor-pointer"
+            >
+              Mischief managed
+            </button>
+          </div>
+        </div>
+      </footer>
+
+      {/* Modern Floating Pill Navigation Dock (placed after main so WebKit never paints scroll-animated content over it) */}
+      <header className="no-print fixed top-0 left-0 right-0 z-[60] px-3 sm:px-5 pt-3 sm:pt-4 pointer-events-none">
         <div
           data-scrolled={scrolled ? 'true' : 'false'}
-          className={`floating-nav-dock pointer-events-auto mx-auto max-w-[1160px] rounded-full flex items-center justify-between gap-2 sm:gap-4 transition-all ${
+          className={`floating-nav-dock pointer-events-auto mx-auto max-w-[1220px] rounded-full flex items-center justify-between gap-2 sm:gap-4 ${
             scrolled ? 'px-3 sm:px-4 py-1.5 mt-0' : 'px-3.5 sm:px-5 py-2 mt-0.5'
           }`}
         >
@@ -144,7 +207,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`px-3 py-1.5 rounded-full font-sans text-[0.78rem] tracking-wide whitespace-nowrap transition-all ${
+                  className={`px-3 py-1.5 rounded-full font-sans text-[0.78rem] tracking-wide whitespace-nowrap ${
                     active
                       ? 'nav-pill-active font-semibold opacity-100'
                       : 'opacity-78 hover:opacity-100'
@@ -258,62 +321,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </nav>
         )}
       </header>
-
-      {/* Edge-to-edge Main Canvas */}
-      <main className="relative flex-1 w-full">
-        {children}
-      </main>
-
-      {/* Toast stack */}
-      {toasts.length > 0 && (
-        <div
-          aria-live="polite"
-          className="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm"
-        >
-          {toasts.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => dismissToast(t.id)}
-              className="bg-[var(--bg-surface)] border-l-4 border-[var(--accent-gold)] px-4 py-3 text-left cursor-pointer shadow-2xl"
-            >
-              <p className="font-sans font-semibold text-sm text-[var(--ink-primary)]">{t.title}</p>
-              {t.detail && <p className="text-xs text-[var(--ink-muted)] mt-0.5">{t.detail}</p>}
-            </button>
-          ))}
-        </div>
-      )}
-
-      {/* Minimal Editorial Footer */}
-      <footer className="no-print relative border-t border-[var(--border-subtle)] mt-20">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[var(--ink-muted)]">
-          <p className="font-serif italic text-base text-[var(--ink-secondary)]">
-            Wizarding Examinations Authority
-          </p>
-          <div className="flex items-center gap-6 shrink-0">
-            <Link
-              href="/apothecary"
-              className="font-sans text-xs underline decoration-[var(--accent-gold)] underline-offset-4 hover:text-[var(--ink-primary)]"
-            >
-              Butterbeer &amp; Crafts
-            </Link>
-            <button
-              type="button"
-              onClick={() => setKnockerDialogOpen(true)}
-              className="font-sans text-xs underline decoration-[var(--accent-gold)] underline-offset-4 hover:text-[var(--ink-primary)] cursor-pointer"
-            >
-              Eagle Knocker
-            </button>
-            <button
-              type="button"
-              onClick={openMap}
-              className="font-sans text-xs underline decoration-[var(--accent-gold)] underline-offset-4 hover:text-[var(--ink-primary)] cursor-pointer"
-            >
-              Mischief managed
-            </button>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

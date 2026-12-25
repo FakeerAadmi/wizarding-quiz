@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { SUBJECT_META, type OwlGrade, type SubjectId } from '@/data/types';
 import { useWizarding } from '@/context/WizardingContext';
 import { downloadSvgAsPng } from '@/lib/exportSvg';
+import { assetPath } from '@/lib/assetPath';
 import { Download, Printer } from 'lucide-react';
 
 const CERT_SUBJECTS: Exclude<SubjectId, 'mixed'>[] = [
@@ -18,26 +19,12 @@ const CERT_SUBJECTS: Exclude<SubjectId, 'mixed'>[] = [
 
 /**
  * O.W.L. Results Parchment styled after Half-Blood Prince, Ch. 5,
- * finished with a bespoke scalloped crimson & embossed-gold Ministry of Magic wax seal.
+ * finished with the embossed antique-gold & deep royal-purple Ministry of Magic medallion seal.
  */
 export function OwlCertificate() {
   const { profile, pushToast } = useWizarding();
   const svgRef = useRef<SVGSVGElement>(null);
   const [downloading, setDownloading] = useState(false);
-
-  // Hand-pressed organic 20-lobe scalloped wax perimeter
-  const waxEdgePath = useMemo(() => {
-    const cx = 400;
-    const cy = 900;
-    const pts: string[] = [];
-    const total = 120;
-    for (let i = 0; i <= total; i++) {
-      const a = (i / total) * Math.PI * 2;
-      const r = 64 + 3.2 * Math.sin(18 * a) + 1.4 * Math.cos(7 * a + 0.6);
-      pts.push(`${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`);
-    }
-    return `M ${pts.join(' L ')} Z`;
-  }, []);
 
   const handleDownload = async () => {
     if (!svgRef.current) return;
@@ -96,20 +83,9 @@ export function OwlCertificate() {
               <stop offset="65%" stopColor="#F3E9CE" />
               <stop offset="100%" stopColor="#E4D2A7" />
             </radialGradient>
-            <radialGradient id="waxBody" cx="38%" cy="30%" r="72%">
-              <stop offset="0%" stopColor="#AD2538" />
-              <stop offset="48%" stopColor="#771220" />
-              <stop offset="86%" stopColor="#4A0912" />
-              <stop offset="100%" stopColor="#35050B" />
-            </radialGradient>
-            <linearGradient id="sealGold" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#F6E5A6" />
-              <stop offset="45%" stopColor="#CFA142" />
-              <stop offset="100%" stopColor="#8E671A" />
-            </linearGradient>
-            {/* Circular textPaths for the engraved Ministry seal ring */}
-            <path id="sealTopArc" d="M 353,900 A 47,47 0 1,1 447,900" fill="none" />
-            <path id="sealBotArc" d="M 353,900 A 47,47 0 1,0 447,900" fill="none" />
+            <clipPath id="ministrySealClip">
+              <circle cx="400" cy="892" r="58" />
+            </clipPath>
           </defs>
 
           <rect x="0" y="0" width="800" height="1060" fill="url(#owlParch)" />
@@ -181,54 +157,25 @@ export function OwlCertificate() {
             );
           })}
 
-          {/* Bespoke Scalloped Ministry of Magic Official Wax Seal */}
+          {/* Book-inspired deep royal-purple & antique-gold Ministry of Magic medallion seal */}
           <g>
-            {/* Subtle soft contact shadow under wax */}
-            <circle cx="402" cy="905" r="64" fill="#3B2214" fillOpacity="0.22" />
-            {/* Organic scalloped hand-pressed crimson wax */}
-            <path d={waxEdgePath} fill="url(#waxBody)" stroke="#3D060D" strokeWidth="1.6" />
-            {/* Embossed recessed outer ring */}
-            <circle cx="400" cy="900" r="56" fill="none" stroke="url(#sealGold)" strokeWidth="2.2" />
-            <circle cx="400" cy="900" r="39" fill="none" stroke="url(#sealGold)" strokeWidth="1.4" />
-            <circle cx="400" cy="900" r="35" fill="none" stroke="#EBC96E" strokeWidth="0.8" strokeDasharray="2 3" />
-
-            {/* Circular ring inscription */}
-            <text fontFamily="Georgia, serif" fontSize="7.4" fontWeight="bold" letterSpacing="1.8" fill="#F2DC9B">
-              <textPath href="#sealTopArc" startOffset="50%" textAnchor="middle">
-                MINISTRY OF MAGIC
-              </textPath>
-            </text>
-            <text fontFamily="Georgia, serif" fontSize="6.4" fontWeight="bold" letterSpacing="1.2" fill="#E8CE82">
-              <textPath href="#sealBotArc" startOffset="50%" textAnchor="middle">
-                EXAMINATIONS AUTHORITY
-              </textPath>
-            </text>
-
-            {/* Twin crossed engraved wands behind M crest */}
-            <line x1="378" y1="922" x2="422" y2="878" stroke="url(#sealGold)" strokeWidth="2.2" strokeLinecap="round" />
-            <line x1="422" y1="922" x2="378" y2="878" stroke="url(#sealGold)" strokeWidth="2.2" strokeLinecap="round" />
-
-            {/* Central ornate stylized M monogram */}
-            <text
-              x="400"
-              y="913"
-              textAnchor="middle"
-              fontFamily="Georgia, serif"
-              fontSize="38"
-              fontWeight="bold"
-              fill="url(#sealGold)"
-              stroke="#480912"
-              strokeWidth="0.8"
-            >
-              M
-            </text>
-
-            {/* Side four-point stars */}
-            <polygon points="354,900 356,897 359,900 356,903" fill="#F2DC9B" />
-            <polygon points="441,900 444,897 446,900 444,903" fill="#F2DC9B" />
+            <circle cx="402" cy="896" r="59" fill="#2A1710" fillOpacity="0.28" />
+            <image
+              href={assetPath('/emblems/ministry-seal.jpg')}
+              x="319"
+              y="811"
+              width="162"
+              height="162"
+              preserveAspectRatio="xMidYMid slice"
+              clipPath="url(#ministrySealClip)"
+            />
+            <circle cx="400" cy="892" r="58" fill="none" stroke="#9B772A" strokeWidth="1.8" />
           </g>
 
-          <text x="400" y="998" textAnchor="middle" fontFamily="Georgia, serif" fontStyle="italic" fontSize="14" fill="#5A4636">
+          <text x="400" y="976" textAnchor="middle" fontFamily="Georgia, serif" fontSize="10.5" fontWeight="bold" letterSpacing="2" fill="#5A4636">
+            MINISTRY OF MAGIC • WIZARDING EXAMINATIONS AUTHORITY
+          </text>
+          <text x="400" y="1004" textAnchor="middle" fontFamily="Georgia, serif" fontStyle="italic" fontSize="14" fill="#5A4636">
             Griselda Marchbanks, Chief Examiner
           </text>
         </svg>

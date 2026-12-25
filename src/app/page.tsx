@@ -23,7 +23,7 @@ const EXAM_INDEX = [
     num: 'II',
     href: '/skeeter',
     title: 'Quick-Quotes Quill',
-    subtitle: 'Separate authentic canon from Rita Skeeter’s fabrications and film myths.',
+    subtitle: 'Separate fact from Rita Skeeter’s fabrications and wizarding rumours.',
   },
   {
     num: 'III',
@@ -36,6 +36,12 @@ const EXAM_INDEX = [
     href: '/apothecary',
     title: 'Three Broomsticks & Crafts',
     subtitle: 'Brew Butterbeer at home, bake treacle tart, craft props, and browse the spellbook.',
+  },
+  {
+    num: 'V',
+    href: '/almanac',
+    title: 'Wizarding Almanac & About',
+    subtitle: 'Searchable encyclopedia of Hogwarts, founders, artefacts, creatures, and chronology.',
   },
 ];
 
