@@ -1,26 +1,610 @@
 @import "tailwindcss";
 
+/* ============================================================================
+   Modern Web Guidance: color-scheme mapping from <meta name="color-scheme">
+   Base stays "light dark" so system preference works even without JS.
+   ============================================================================ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  /* Editorial Parchment (Lumos) / Torchlit Obsidian (Nox) */
+  --bg-canvas: light-dark(#F2E9D6, #0E0B0D);
+  --bg-surface: light-dark(#FAF4E7, #161114);
+  --bg-surface-elevated: light-dark(#FCF8EE, #1F171B);
+  --bg-sunken: light-dark(#E7D9BE, #090708);
+
+  --ink-primary: light-dark(#1C120E, #F3E9D2);
+  --ink-secondary: light-dark(#48352A, #CAB89D);
+  --ink-muted: light-dark(#6B5445, #9D8A73);
+
+  --border-subtle: light-dark(rgba(84, 55, 26, 0.16), rgba(223, 180, 86, 0.18));
+  --border-strong: light-dark(rgba(107, 18, 32, 0.36), rgba(223, 180, 86, 0.42));
+
+  --accent-crimson: light-dark(#6B1220, #BD3A4E);
+  --accent-gold: light-dark(#9A6E1C, #E0B658);
+  --accent-gold-soft: light-dark(rgba(154, 110, 28, 0.10), rgba(224, 182, 88, 0.13));
+
+  /* House theme defaults (overridden by [data-house]) */
+  --house-primary: #6B1220;
+  --house-secondary: #D4A138;
+  --house-tint: light-dark(rgba(107, 18, 32, 0.08), rgba(189, 58, 78, 0.16));
+
+  /* Pointer spotlight coordinates */
+  --wand-x: 50vw;
+  --wand-y: 35vh;
+
+  --shadow-folio: light-dark(
+    0 24px 60px -28px rgba(42, 22, 16, 0.32),
+    0 28px 70px -26px rgba(0, 0, 0, 0.78)
+  );
+}
+
+/* Book-accurate House palettes */
+:root[data-house="gryffindor"] {
+  --house-primary: light-dark(#7D111E, #C13244);
+  --house-secondary: #D4A138;
+  --house-tint: light-dark(rgba(125, 17, 30, 0.08), rgba(193, 50, 68, 0.17));
+}
+:root[data-house="slytherin"] {
+  --house-primary: light-dark(#164A32, #2B8A5D);
+  --house-secondary: light-dark(#6E7A82, #BCC6CC);
+  --house-tint: light-dark(rgba(22, 74, 50, 0.08), rgba(43, 138, 93, 0.17));
+}
+:root[data-house="ravenclaw"] {
+  --house-primary: light-dark(#16325C, #4076BE);
+  --house-secondary: light-dark(#9B6131, #CE8F56);
+  --house-tint: light-dark(rgba(22, 50, 92, 0.08), rgba(64, 118, 190, 0.17));
+}
+:root[data-house="hufflepuff"] {
+  --house-primary: light-dark(#A6780E, #E3B226);
+  --house-secondary: light-dark(#221F1D, #E9DDC6);
+  --house-tint: light-dark(rgba(196, 147, 23, 0.11), rgba(227, 178, 38, 0.15));
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-seal: var(--font-cinzel-dec), Georgia, serif;
+  --font-serif: var(--font-eb-garamond), Georgia, serif;
+  --font-sans: var(--font-instrument), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-eb-garamond), Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100%;
+  scroll-padding-top: 84px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: clip;
+}
+
+/* Nox mode subtle wand-tip glow following pointer */
+.wand-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(
+    290px circle at var(--wand-x) var(--wand-y),
+    rgba(248, 214, 128, 0.10),
+    rgba(248, 214, 128, 0.025) 44%,
+    transparent 72%
+  );
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .wand-glow {
+    opacity: 1;
+  }
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .wand-glow {
+  opacity: 1;
+}
+
+/* ============================================================================
+   Theme-aware UI control icons
+   ============================================================================ */
+.theme-icon-moon,
+.theme-icon-sun {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.theme-icon-sun {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-moon {
+    display: none;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-sun {
+    display: inline-flex;
+  }
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-moon {
+  display: none;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-sun {
+  display: inline-flex;
+}
+
+/* ============================================================================
+   Gold Scroll Progress Beam (fixed top edge)
+   ============================================================================ */
+.scroll-progress-beam {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 60;
+  transform-origin: 0% 50%;
+  transform: scaleX(var(--scroll-progress, 0));
+  background: linear-gradient(90deg, #B58122 0%, #F4DA8A 55%, #C99635 100%);
+  box-shadow: 0 0 10px rgba(244, 218, 138, 0.55);
+  pointer-events: none;
+}
+
+@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+  @keyframes growProgress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  .scroll-progress-beam {
+    animation: growProgress auto linear both;
+    animation-timeline: scroll(block root);
+    animation-range: 0% 100%;
+  }
+}
+
+/* ============================================================================
+   Modern Floating Glass-Island Navigation Dock
+   ============================================================================ */
+.floating-nav-dock {
+  background: rgba(16, 11, 13, 0.42);
+  backdrop-filter: blur(18px) saturate(145%);
+  color: #F6ECD6;
+  border: 1px solid rgba(246, 236, 214, 0.16);
+  box-shadow:
+    0 14px 40px -18px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 244, 210, 0.16);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    padding 0.25s ease,
+    transform 0.25s ease;
+}
+
+.floating-nav-dock[data-scrolled="true"] {
+  background: light-dark(rgba(250, 244, 231, 0.88), rgba(20, 15, 18, 0.86));
+  color: var(--ink-primary);
+  border-color: var(--border-subtle);
+  box-shadow:
+    0 16px 42px -18px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 light-dark(rgba(255, 255, 255, 0.72), rgba(255, 244, 210, 0.14));
+}
+
+.nav-pill-active {
+  background: rgba(231, 194, 102, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(231, 194, 102, 0.42);
+}
+
+.floating-nav-dock[data-scrolled="true"] .nav-pill-active {
+  background: var(--house-tint);
+  color: var(--house-primary);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--house-primary) 30%, transparent);
+}
+
+/* ============================================================================
+   Full-Bleed Multi-Layer Parallax Hero (Scroll-Driven Animations)
+   ============================================================================ */
+.parallax-wrapper {
+  position: relative;
+  overflow: clip;
+  view-timeline: --parallax-hero block;
+}
+
+@keyframes heroBackdropParallax {
+  from { transform: translateY(-4%) scale(1.09); }
+  to { transform: translateY(14%) scale(1.13); }
+}
+
+@keyframes heroAstrolabeSpin {
+  from { transform: translateY(-6%) rotate(0deg); }
+  to { transform: translateY(10%) rotate(28deg); }
+}
+
+@keyframes heroContentDrift {
+  from { transform: translateY(0px); opacity: 1; }
+  to { transform: translateY(-28px); opacity: 0.72; }
+}
+
+@keyframes slowOrbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.astrolabe-ambient {
+  animation: slowOrbit 140s linear infinite;
+}
+
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  .parallax-backdrop {
+    animation: heroBackdropParallax linear both;
+    animation-timeline: --parallax-hero;
+    animation-range: entry 0% exit 100%;
+  }
+  .parallax-astrolabe {
+    animation: heroAstrolabeSpin linear both;
+    animation-timeline: --parallax-hero;
+    animation-range: entry 0% exit 100%;
+  }
+  .parallax-foreground {
+    animation: heroContentDrift linear both;
+    animation-timeline: --parallax-hero;
+    animation-range: exit 0% exit 85%;
+  }
+}
+
+/* Scroll-coupled counter-moving Kinetic Typography Ribbon */
+.kinetic-ribbon-wrap {
+  view-timeline: --ribbon-scroll block;
+}
+
+@keyframes ribbonLeft {
+  from { transform: translateX(2%); }
+  to { transform: translateX(-18%); }
+}
+@keyframes ribbonRight {
+  from { transform: translateX(-18%); }
+  to { transform: translateX(2%); }
+}
+
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  .kinetic-track-left {
+    animation: ribbonLeft linear both;
+    animation-timeline: --ribbon-scroll;
+    animation-range: entry 0% exit 100%;
+  }
+  .kinetic-track-right {
+    animation: ribbonRight linear both;
+    animation-timeline: --ribbon-scroll;
+    animation-range: entry 0% exit 100%;
+  }
+}
+
+/* Hero scrims dissolve painted scene seamlessly into --bg-canvas */
+.hero-scrim-bottom {
+  background: linear-gradient(
+    to bottom,
+    rgba(12, 8, 10, 0.34) 0%,
+    rgba(12, 8, 10, 0.22) 38%,
+    rgba(12, 8, 10, 0.56) 72%,
+    var(--bg-canvas) 100%
+  );
+}
+
+.hero-scrim-mid {
+  background: linear-gradient(
+    to bottom,
+    var(--bg-canvas) 0%,
+    rgba(14, 10, 12, 0.42) 22%,
+    rgba(14, 10, 12, 0.52) 78%,
+    var(--bg-canvas) 100%
+  );
+}
+
+/* Progressive-enhancement editorial scroll glide (NEVER hides at opacity 0!) */
+@keyframes editorialGlide {
+  from {
+    transform: translateY(20px);
+    opacity: 0.88;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.reveal-fade {
+  opacity: 1;
+  transform: none;
+}
+
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  .reveal-fade {
+    animation: editorialGlide linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 55%;
+  }
+}
+
+/* Cursor-tracked subtle radial row spotlight */
+.spotlight-row {
+  position: relative;
+  overflow: hidden;
+}
+.spotlight-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  background: radial-gradient(
+    420px circle at var(--row-x, 50%) var(--row-y, 50%),
+    light-dark(rgba(154, 110, 28, 0.11), rgba(224, 182, 88, 0.12)),
+    transparent 65%
+  );
+}
+.spotlight-row:hover::before {
+  opacity: 1;
+}
+
+.editorial-rule {
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent-gold), var(--border-subtle) 58%, transparent);
+  opacity: 0.72;
+}
+
+.brass-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-gold) 22%, var(--accent-gold) 78%, transparent);
+  opacity: 0.52;
+}
+
+.folio-sheet {
+  background: var(--bg-surface);
+  border-top: 2px solid var(--house-primary);
+  border-bottom: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-folio);
+}
+
+/* Foil tilt & gold specular shimmer for keepsakes */
+.foil-stage {
+  perspective: 1200px;
+}
+.foil-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.foil-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    420px circle at var(--foil-x, 50%) var(--foil-y, 50%),
+    rgba(255, 240, 185, 0.30),
+    rgba(218, 173, 72, 0.08) 40%,
+    transparent 68%
+  );
+  mix-blend-mode: soft-light;
+}
+.foil-stage:hover .foil-sheen {
+  opacity: 1;
+}
+
+/* Spell-spark burst */
+@keyframes sparkBurst {
+  0% { opacity: 1; transform: translate(-50%, -50%) translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) translate(var(--tx), var(--ty)) scale(0.2); }
+}
+
+.spell-spark {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: radial-gradient(circle, #FFF5C8 0%, #E5B94C 65%, transparent 100%);
+  pointer-events: none;
+  z-index: 70;
+  animation: sparkBurst 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Canon source pill badges */
+.canon-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-instrument), system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 0.18rem 0.58rem;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+
+.badge-book {
+  color: light-dark(#6B1220, #F2A3AE);
+  background: light-dark(rgba(107, 18, 32, 0.07), rgba(184, 53, 73, 0.16));
+}
+.badge-film {
+  color: light-dark(#1F4E5F, #8BD3E6);
+  background: light-dark(rgba(31, 78, 95, 0.08), rgba(139, 211, 230, 0.14));
+}
+.badge-pottermore {
+  color: light-dark(#4B2E6B, #C9A9F0);
+  background: light-dark(rgba(75, 46, 107, 0.08), rgba(201, 169, 240, 0.14));
+}
+.badge-legacy {
+  color: light-dark(#1C523B, #7FD4AA);
+  background: light-dark(rgba(28, 82, 59, 0.08), rgba(127, 212, 170, 0.14));
+}
+.badge-beasts {
+  color: light-dark(#7C5214, #F0C975);
+  background: light-dark(rgba(124, 82, 20, 0.09), rgba(240, 201, 117, 0.14));
+}
+
+/* Primary action buttons */
+.btn-crimson {
+  background: var(--house-primary);
+  color: #FAF2DF;
+  border: 1px solid color-mix(in srgb, var(--house-secondary) 55%, transparent);
+  font-family: var(--font-instrument), system-ui, sans-serif;
+  font-weight: 600;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+.btn-crimson:hover { filter: brightness(1.09); }
+.btn-crimson:active { transform: translateY(1px); }
+.btn-crimson:focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 2px; }
+
+.btn-hero-primary {
+  background: linear-gradient(135deg, #E7C266 0%, #C6932E 100%);
+  color: #21120B;
+  border: 1px solid #F7E5A8;
+  font-family: var(--font-instrument), system-ui, sans-serif;
+  font-weight: 600;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.btn-hero-primary:hover { filter: brightness(1.06); }
+
+.btn-hero-ghost {
+  background: rgba(246, 236, 214, 0.08);
+  color: #F6ECD6;
+  border: 1px solid rgba(246, 236, 214, 0.36);
+  backdrop-filter: blur(6px);
+  font-family: var(--font-instrument), system-ui, sans-serif;
+  font-weight: 500;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.btn-hero-ghost:hover {
+  background: rgba(246, 236, 214, 0.16);
+  border-color: #E7C266;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--ink-primary);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-instrument), system-ui, sans-serif;
+  font-weight: 500;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+.btn-outline:hover {
+  background: var(--accent-gold-soft);
+  border-color: var(--accent-gold);
+}
+.btn-outline:focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 2px; }
+
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  box-shadow: 0 28px 80px -20px rgba(0, 0, 0, 0.6);
+  max-width: min(560px, calc(100vw - 2rem));
+  width: 100%;
+  max-height: calc(100dvh - 2.5rem);
+  overflow: auto;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(14, 8, 10, 0.68);
+  backdrop-filter: blur(5px);
+}
+
+@keyframes footprintFade {
+  0% { opacity: 0; transform: scale(0.85); }
+  20% { opacity: 0.72; transform: scale(1); }
+  78% { opacity: 0.65; }
+  100% { opacity: 0.15; }
+}
+.footprint-step { animation: footprintFade 4.4s ease-in-out infinite; }
+
+@keyframes snitchDart {
+  0% { transform: translate(-80px, 24vh) rotate(-6deg); opacity: 0; }
+  8% { opacity: 1; }
+  25% { transform: translate(26vw, 15vh) rotate(8deg); }
+  48% { transform: translate(58vw, 34vh) rotate(-5deg); }
+  72% { transform: translate(82vw, 18vh) rotate(10deg); }
+  92% { opacity: 1; }
+  100% { transform: translate(calc(100vw + 90px), 28vh) rotate(-4deg); opacity: 0; }
+}
+@keyframes wingFlutter {
+  0%, 100% { transform: scaleY(1) rotate(0deg); }
+  50% { transform: scaleY(0.28) rotate(8deg); }
+}
+.snitch-flight { animation: snitchDart 11s cubic-bezier(0.37, 0, 0.63, 1) forwards; }
+.snitch-wing { transform-origin: center; animation: wingFlutter 0.11s linear infinite; }
+
+@keyframes scrollBob {
+  0%, 100% { transform: translateY(0); opacity: 0.65; }
+  50% { transform: translateY(5px); opacity: 1; }
+}
+.scroll-bob { animation: scrollBob 2.6s ease-in-out infinite; }
+
+.parchment-panel {
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.parchment-inset {
+  background: var(--bg-surface-elevated);
+  border-left: 2px solid var(--accent-gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wand-glow,
+  .astrolabe-ambient,
+  .parallax-backdrop,
+  .parallax-astrolabe,
+  .parallax-foreground,
+  .kinetic-track-left,
+  .kinetic-track-right,
+  .reveal-fade,
+  .footprint-step,
+  .snitch-flight,
+  .snitch-wing,
+  .scroll-bob,
+  .spell-spark,
+  .scroll-progress-beam {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .no-print,
+  .wand-glow,
+  .scroll-progress-beam {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
 }
