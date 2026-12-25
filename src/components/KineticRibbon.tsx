@@ -7,14 +7,14 @@ const LINE_A = [
   'Platform 9¾',
   'Wit Beyond Measure',
   'Hogwarts Express',
-  'UK Book Canon',
+  'Diagon Alley',
 ];
 
 const LINE_B = [
   'O.W.L.s & N.E.W.T.s',
-  'Bronze Eagle on Blue',
+  'Room of Requirement',
   'Three Broomsticks',
-  'Strict Lore Archive',
+  'Order of the Phoenix',
   'Mischief Managed',
 ];
 

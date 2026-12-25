@@ -38,7 +38,7 @@ const instrument = Instrument_Sans({
 export const metadata: Metadata = {
   title: 'Wizarding Examinations Authority — Harry Potter Quiz & House Cup',
   description:
-    'A canon-verified Harry Potter quiz hall, O.W.L. examination archive, Rita Skeeter myth-buster, live House Cup hourglasses, and personalized Hogwarts Express keepsakes.',
+    'A Harry Potter quiz hall, O.W.L. examinations, live House Cup hourglasses, Butterbeer recipes, and personalized Hogwarts Express keepsakes.',
 };
 
 const FOUC_SCRIPT = `(function(){try{var s=localStorage.getItem("color-scheme");var m=document.querySelector('meta[name="color-scheme"]');if(m){m.content=(s==="light"||s==="dark")?s:"light dark";}}catch(e){}})();`;

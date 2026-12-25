@@ -39,7 +39,7 @@ export function HouseCrest({
     >
       <img
         src={assetPath(`/emblems/${house}.jpg`)}
-        alt={`${meta.name} book-canon emblem (${meta.colorsLabel} ${meta.animal})`}
+        alt={`${meta.name} House emblem (${meta.colorsLabel} ${meta.animal})`}
         width={size}
         height={size}
         className="w-full h-full object-cover scale-[1.39]"

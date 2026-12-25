@@ -77,7 +77,7 @@ export default function ApothecaryPage() {
         imageSrc="/art/hero-three-broomsticks.jpg"
         imageAlt="Two glowing frothy glass tankards of butterbeer beside a candlelit hearth in snow"
         title="Three Broomsticks & Crafts"
-        subtitle="Brew authentic homemade Butterbeer, bake Mrs. Weasley’s treacle tart, craft your own wand & letter, and study the canon spellbook."
+        subtitle="Brew authentic homemade Butterbeer, bake Mrs. Weasley’s treacle tart, craft your own wand & letter, and browse the spellbook."
       />
 
       <div className="mx-auto max-w-5xl px-5 sm:px-8 pt-10 space-y-12">

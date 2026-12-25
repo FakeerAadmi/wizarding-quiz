@@ -118,10 +118,10 @@ export function computeOwlGrade(score: number, total: number): OwlGrade {
 }
 
 export const CANON_META: Record<CanonSource, { label: string; shortLabel: string; badgeClass: string }> = {
-  book: { label: 'UK Book Canon', shortLabel: 'Book Canon', badgeClass: 'badge-book' },
-  film: { label: 'Film Adaptation', shortLabel: 'Film', badgeClass: 'badge-film' },
-  pottermore: { label: 'Wizarding World / Pottermore', shortLabel: 'Pottermore', badgeClass: 'badge-pottermore' },
-  'hogwarts-legacy': { label: 'Hogwarts Legacy (1890)', shortLabel: 'Hogwarts Legacy', badgeClass: 'badge-legacy' },
+  book: { label: 'Books', shortLabel: 'Books', badgeClass: 'badge-book' },
+  film: { label: 'Films', shortLabel: 'Films', badgeClass: 'badge-film' },
+  pottermore: { label: 'Wizarding World', shortLabel: 'Wizarding World', badgeClass: 'badge-pottermore' },
+  'hogwarts-legacy': { label: 'Hogwarts Legacy', shortLabel: 'Hogwarts Legacy', badgeClass: 'badge-legacy' },
   'fantastic-beasts': { label: 'Fantastic Beasts', shortLabel: 'Fantastic Beasts', badgeClass: 'badge-beasts' },
 };
 

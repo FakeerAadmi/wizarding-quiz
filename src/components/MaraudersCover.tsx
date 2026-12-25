@@ -83,9 +83,8 @@ export function MaraudersCover() {
         />
 
         <p className="font-serif italic text-lg sm:text-xl leading-relaxed text-[#3E241A]">
-          Strict UK book canon alongside clearly labelled film, Pottermore,
-          Hogwarts Legacy, and Fantastic Beasts lore—complete with live House
-          Cup hourglasses and printable keepsakes.
+          Messrs Moony, Wormtail, Padfoot, and Prongs are proud to present the
+          Hogwarts Examinations Archive, House Cup, and Hogsmeade Recipe Book.
         </p>
 
         <button

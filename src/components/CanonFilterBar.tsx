@@ -34,7 +34,7 @@ export function CanonFilterBar({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-[var(--ink-secondary)]">
           <BookOpen className="h-4 w-4 text-[var(--accent-crimson)]" />
-          <span className="font-sans text-sm font-medium">Canon filter</span>
+          <span className="font-sans text-sm font-medium">Sources</span>
         </div>
 
         <button
@@ -47,7 +47,7 @@ export function CanonFilterBar({
               : 'border-[var(--border-strong)] text-[var(--ink-primary)] hover:bg-[var(--accent-gold-soft)]'
           }`}
         >
-          {strictBookOnly ? 'Strict UK Book Canon only' : 'Limit to UK Book Canon'}
+          Books only
         </button>
       </div>
 

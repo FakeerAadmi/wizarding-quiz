@@ -17,7 +17,7 @@ const EXAM_INDEX = [
     num: 'I',
     href: '/exams',
     title: 'O.W.L.s Examination Hall',
-    subtitle: 'Forty-five verified questions across all seven subjects, graded O through T.',
+    subtitle: 'Forty-five questions across all seven Hogwarts subjects, graded O through T.',
   },
   {
     num: 'II',
@@ -57,7 +57,7 @@ export default function GreatHallPage() {
         imageSrc="/art/hero-great-hall.jpg"
         imageAlt="Candlelit gothic Great Hall ceiling under an enchanted twilight sky"
         title={profile.sorted ? `Welcome back, ${profile.wizardName}` : 'Enter the Great Hall'}
-        subtitle="A canon-verified wizarding archive for fans who know Ravenclaw’s bronze eagle, Dobby’s Gillyweed, and how to brew a proper mug of Butterbeer."
+        subtitle="Test your knowledge across the halls of Hogwarts, earn points for your House, and brew a warm tankard of Butterbeer at home."
       >
         <div className="flex flex-wrap items-center gap-3.5">
           <MagneticButton>
@@ -123,17 +123,12 @@ export default function GreatHallPage() {
       {/* 3. Web3-Grade Counter-Scrolling Kinetic Typography Ribbon */}
       <KineticRibbon />
 
-      {/* 4. Bespoke Book-Canon Heraldry Strip */}
+      {/* 4. The Four Houses */}
       <section className="mx-auto max-w-6xl px-5 sm:px-8 pt-20 pb-12">
         <RevealOnScroll className="space-y-10">
-          <div className="max-w-2xl space-y-2">
-            <h2 className="font-display text-4xl sm:text-5xl font-semibold text-[var(--ink-primary)] leading-none">
-              Original Book-Canon Heraldry
-            </h2>
-            <p className="font-serif text-lg text-[var(--ink-secondary)]">
-              Illustrated from the novels rather than film merchandise—note Ravenclaw’s burnished bronze eagle on royal blue.
-            </p>
-          </div>
+          <h2 className="font-display text-4xl sm:text-5xl font-semibold text-[var(--ink-primary)] leading-none">
+            The Four Houses
+          </h2>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10">
             {HOUSE_ORDER.map((hId) => {
