@@ -54,7 +54,7 @@ export default function TrunkPage() {
         imageSrc="/art/hero-express-viaduct.jpg"
         imageAlt="Crimson steam locomotive crossing a misty Scottish stone viaduct at dusk"
         title="My Hogwarts Trunk"
-        subtitle={`${profile.wizardName} • ${profile.sorted ? meta.name : 'Not yet sorted'} • ${profile.housePoints} House Points`}
+        subtitle={profile.sorted ? `${profile.wizardName} — ${meta.name}` : profile.wizardName}
       >
         <div className="no-print">
           {supabaseEnabled && isAuthenticated ? (

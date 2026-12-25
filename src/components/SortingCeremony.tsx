@@ -84,9 +84,6 @@ export function SortingCeremony({ onSorted }: { onSorted?: () => void }) {
                 <p className="mt-2.5 font-display font-bold text-xl text-[var(--ink-primary)]">
                   {meta.name}
                 </p>
-                <p className="font-sans text-[0.7rem] text-[var(--ink-muted)]">
-                  {active ? 'Your House' : meta.colorsLabel}
-                </p>
               </button>
             );
           })}

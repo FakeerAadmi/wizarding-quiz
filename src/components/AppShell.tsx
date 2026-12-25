@@ -5,13 +5,13 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Moon, Sun, Volume2, VolumeX, KeyRound, Menu, X } from 'lucide-react';
 import { useWizarding } from '@/context/WizardingContext';
-import { HOUSES } from '@/data/inUniverse';
 import { HouseCrest } from './HouseCrest';
 import { MaraudersCover } from './MaraudersCover';
 import { GoldenSnitch } from './GoldenSnitch';
 import { RavenclawKnockerDialog } from './RavenclawKnockerDialog';
 import { AuthDialog } from './AuthDialog';
 import { SpellSparks } from './SpellSparks';
+import { WizardingCursor } from './WizardingCursor';
 
 const NAV_ITEMS = [
   { href: '/', label: 'Great Hall' },
@@ -109,12 +109,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const isActive = (href: string) =>
     href === '/' ? pathname === '/' : pathname.startsWith(href);
 
-  const houseMeta = HOUSES[profile.house];
-
   return (
     <div className="relative min-h-dvh flex flex-col">
       <div className="scroll-progress-beam no-print" aria-hidden="true" />
       <div className="wand-glow" aria-hidden="true" />
+      <WizardingCursor />
       <SpellSparks />
       <MaraudersCover />
       <GoldenSnitch />
@@ -132,18 +131,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           {/* Left brand badge with intricate book-canon medallion */}
           <Link href="/" className="flex items-center gap-2.5 shrink-0 pr-1">
             <HouseCrest house={profile.house} size={scrolled ? 28 : 32} />
-            <div className="leading-none">
-              <p className="font-display font-bold text-lg tracking-wide whitespace-nowrap">
-                Wizarding Exams
-              </p>
-              <p
-                className={`font-sans text-[0.62rem] mt-0.5 hidden xl:block whitespace-nowrap ${
-                  scrolled ? 'text-[var(--ink-muted)]' : 'text-[#F6ECD6]/72'
-                }`}
-              >
-                {houseMeta.name} • {profile.housePoints} pts
-              </p>
-            </div>
+            <p className="font-display font-bold text-lg tracking-wide whitespace-nowrap">
+              Wizarding Exams
+            </p>
           </Link>
 
           {/* Center pill navigation */}
@@ -294,18 +284,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       )}
 
-      {/* Quiet Editorial Footer */}
+      {/* Minimal Editorial Footer */}
       <footer className="no-print relative border-t border-[var(--border-subtle)] mt-20">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-5 text-sm text-[var(--ink-muted)]">
-          <div className="text-center sm:text-left">
-            <p className="font-serif italic text-base text-[var(--ink-secondary)]">
-              Celebration of UK Book Canon, Film, Pottermore, Hogwarts Legacy &amp; Fantastic Beasts.
-            </p>
-            <p className="font-sans text-xs mt-1">
-              All four House emblems are custom book-canon illustrations (blue &amp; bronze eagle for Ravenclaw).
-            </p>
-          </div>
-          <div className="flex items-center gap-5 shrink-0">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[var(--ink-muted)]">
+          <p className="font-serif italic text-base text-[var(--ink-secondary)]">
+            Wizarding Examinations Authority
+          </p>
+          <div className="flex items-center gap-6 shrink-0">
             <Link
               href="/apothecary"
               className="font-sans text-xs underline decoration-[var(--accent-gold)] underline-offset-4 hover:text-[var(--ink-primary)]"

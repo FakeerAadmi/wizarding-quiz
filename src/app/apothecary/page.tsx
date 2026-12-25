@@ -164,7 +164,6 @@ export default function ApothecaryPage() {
                   <Clock className="h-3.5 w-3.5 text-[var(--accent-gold)]" />
                   {activeBeer.prepTime}
                 </span>
-                <span>{activeBeer.citation}</span>
               </div>
             </div>
 

@@ -10,7 +10,7 @@ import { PageHero } from '@/components/PageHero';
 import { RevealOnScroll } from '@/components/RevealOnScroll';
 
 export default function HouseCupPage() {
-  const { houseTotals, leaderboard, ledger, profile, supabaseEnabled } = useWizarding();
+  const { houseTotals, leaderboard, ledger, profile } = useWizarding();
   const [filterHouse, setFilterHouse] = useState<HouseId | 'all'>('all');
 
   const leader = [...HOUSE_ORDER].sort((a, b) => houseTotals[b] - houseTotals[a])[0];
@@ -26,9 +26,7 @@ export default function HouseCupPage() {
         imageSrc="/art/hero-great-hall.jpg"
         imageAlt="Candlelit gothic Great Hall ceiling under twilight stars"
         title="The House Cup Hall"
-        subtitle={`${HOUSES[leader].name} currently leads with ${houseTotals[leader].toLocaleString()} points. ${
-          supabaseEnabled ? 'Synced live via Supabase Realtime.' : 'Showing local archive standings.'
-        }`}
+        subtitle={`${HOUSES[leader].name} leads with ${houseTotals[leader].toLocaleString()} points.`}
       />
 
       <div className="mx-auto max-w-6xl px-5 sm:px-8 pt-12 space-y-16">

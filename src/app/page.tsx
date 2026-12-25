@@ -17,36 +17,31 @@ const EXAM_INDEX = [
     num: 'I',
     href: '/exams',
     title: 'O.W.L.s Examination Hall',
-    subtitle: '45 verified questions across all seven subjects, graded O through T with exact book & chapter citations.',
-    meta: '7 subjects • Strict Book Canon toggle',
+    subtitle: 'Forty-five verified questions across all seven subjects, graded O through T.',
   },
   {
     num: 'II',
     href: '/skeeter',
     title: 'Quick-Quotes Quill',
-    subtitle: 'Separate authentic canon from Rita Skeeter’s fabrications and popular film-vs-book myths.',
-    meta: '16 fact-checks • Rapid streak',
+    subtitle: 'Separate authentic canon from Rita Skeeter’s fabrications and film myths.',
   },
   {
     num: 'III',
     href: '/quotes',
     title: 'Who Said It?',
-    subtitle: 'From Phineas Nigellus and Peeves to Newt Scamander and Luna Lovegood—identify the voice behind each line.',
-    meta: '14 quotes • Multi-canon',
+    subtitle: 'Identify the speaker behind iconic lines across the novels and expanded lore.',
   },
   {
     num: 'IV',
     href: '/apothecary',
     title: 'Three Broomsticks & Crafts',
-    subtitle: 'Brew hot or cold Butterbeer at home, bake Mrs. Weasley’s treacle tart, craft props, and search the spellbook.',
-    meta: 'Recipes • DIY • Spellbook',
+    subtitle: 'Brew Butterbeer at home, bake treacle tart, craft props, and browse the spellbook.',
   },
 ];
 
 export default function GreatHallPage() {
-  const { profile, houseTotals, ledger, setKnockerDialogOpen, openMap, supabaseEnabled } =
+  const { profile, houseTotals, ledger, setKnockerDialogOpen, openMap } =
     useWizarding();
-  const houseMeta = HOUSES[profile.house];
 
   const handleRowPointer = (e: React.PointerEvent<HTMLAnchorElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -84,34 +79,22 @@ export default function GreatHallPage() {
           </MagneticButton>
         </div>
 
-        <div className="mt-10 pt-5 border-t border-[#F6ECD6]/20 flex flex-wrap items-center justify-between gap-4 text-xs font-sans text-[#F6ECD6]/80">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-            <span>
-              {profile.sorted ? `${houseMeta.name} • ${houseMeta.colorsLabel}` : 'Unassigned First-Year'}
-            </span>
-            <span className="tabular-nums">{profile.housePoints} House points</span>
-            <span>
-              {Object.values(profile.bestGrades).filter((g) => g === 'O' || g === 'E' || g === 'A').length} / 7 O.W.L.s passed
-            </span>
-          </div>
-
-          <div className="flex items-center gap-5">
-            <button
-              type="button"
-              onClick={() => setKnockerDialogOpen(true)}
-              className="underline decoration-[#E3B85A]/70 underline-offset-4 hover:text-white cursor-pointer"
-            >
-              Eagle Knocker riddle
-            </button>
-            <button
-              type="button"
-              onClick={openMap}
-              className="underline decoration-[#E3B85A]/70 underline-offset-4 hover:text-white cursor-pointer"
-            >
-              Marauder’s Map
-            </button>
-            <ChevronDown className="h-4 w-4 scroll-bob hidden sm:block" aria-hidden="true" />
-          </div>
+        <div className="mt-10 pt-5 border-t border-[#F6ECD6]/20 flex items-center justify-end gap-6 text-xs font-sans text-[#F6ECD6]/80">
+          <button
+            type="button"
+            onClick={() => setKnockerDialogOpen(true)}
+            className="underline decoration-[#E3B85A]/70 underline-offset-4 hover:text-white cursor-pointer"
+          >
+            Eagle Knocker
+          </button>
+          <button
+            type="button"
+            onClick={openMap}
+            className="underline decoration-[#E3B85A]/70 underline-offset-4 hover:text-white cursor-pointer"
+          >
+            Marauder’s Map
+          </button>
+          <ChevronDown className="h-4 w-4 scroll-bob hidden sm:block" aria-hidden="true" />
         </div>
       </PageHero>
 
@@ -119,14 +102,9 @@ export default function GreatHallPage() {
       <section className="mx-auto max-w-6xl px-5 sm:px-8 pt-20 pb-16">
         <RevealOnScroll className="space-y-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="space-y-2">
-              <h2 className="font-display text-4xl sm:text-5xl font-semibold text-[var(--ink-primary)] leading-none">
-                The House Cup
-              </h2>
-              <p className="font-serif text-lg text-[var(--ink-secondary)]">
-                Every exam, myth exposed, quote, riddle, and Golden Snitch fills the glass below.
-              </p>
-            </div>
+            <h2 className="font-display text-4xl sm:text-5xl font-semibold text-[var(--ink-primary)] leading-none">
+              The House Cup
+            </h2>
             <Link
               href="/house-cup"
               className="font-sans text-sm font-medium text-[var(--accent-crimson)] inline-flex items-center gap-1.5 hover:underline underline-offset-4"
@@ -165,14 +143,9 @@ export default function GreatHallPage() {
                   <div className="transition-transform duration-500 ease-out group-hover:scale-[1.06] group-hover:-translate-y-1">
                     <HouseCrest house={hId} size={136} />
                   </div>
-                  <div>
-                    <h3 className="font-display text-2xl font-bold text-[var(--ink-primary)]">
-                      {meta.name}
-                    </h3>
-                    <p className="font-sans text-xs text-[var(--ink-muted)] mt-0.5">
-                      {meta.colorsLabel} • {meta.animal}
-                    </p>
-                  </div>
+                  <h3 className="font-display text-2xl font-bold text-[var(--ink-primary)]">
+                    {meta.name}
+                  </h3>
                 </div>
               );
             })}
@@ -205,8 +178,7 @@ export default function GreatHallPage() {
                 <p className="relative z-10 md:col-span-5 font-serif text-lg text-[var(--ink-secondary)] leading-relaxed">
                   {item.subtitle}
                 </p>
-                <div className="relative z-10 md:col-span-2 flex md:flex-col md:items-end justify-between gap-2 text-right">
-                  <span className="font-sans text-xs text-[var(--ink-muted)]">{item.meta}</span>
+                <div className="relative z-10 md:col-span-2 flex md:justify-end">
                   <span className="inline-flex items-center gap-1 font-sans text-sm font-semibold text-[var(--house-primary)] transition-transform group-hover:translate-x-1">
                     Enter <ArrowRight className="h-3.5 w-3.5" />
                   </span>
@@ -241,14 +213,9 @@ export default function GreatHallPage() {
       {/* 7. Open Archival Dispatch Ledger */}
       <section className="mx-auto max-w-6xl px-5 sm:px-8 pt-16 pb-4">
         <RevealOnScroll className="space-y-6">
-          <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[var(--ink-primary)]">
-              Great Hall Dispatch
-            </h2>
-            <span className="font-sans text-xs text-[var(--ink-muted)]">
-              {supabaseEnabled ? 'Live via Supabase Realtime' : 'Local archive ledger'}
-            </span>
-          </div>
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[var(--ink-primary)]">
+            Great Hall Dispatch
+          </h2>
 
           <ul className="divide-y divide-[var(--border-subtle)] border-t border-b border-[var(--border-subtle)]">
             {ledger.slice(0, 6).map((entry) => (
