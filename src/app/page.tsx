@@ -8,9 +8,11 @@ import { HOUSES, HOUSE_ORDER } from '@/data/inUniverse';
 import { HouseHourglasses } from '@/components/HouseHourglasses';
 import { HouseCrest } from '@/components/HouseCrest';
 import { PageHero } from '@/components/PageHero';
+import { PageLoreSection } from '@/components/PageLoreSection';
 import { RevealOnScroll } from '@/components/RevealOnScroll';
 import { KineticRibbon } from '@/components/KineticRibbon';
 import { MagneticButton } from '@/components/MagneticButton';
+import { assetPath } from '@/lib/assetPath';
 
 const EXAM_INDEX = [
   {
@@ -129,25 +131,61 @@ export default function GreatHallPage() {
       {/* 3. Web3-Grade Counter-Scrolling Kinetic Typography Ribbon */}
       <KineticRibbon />
 
-      {/* 4. The Four Houses */}
+      {/* 4. The Four Houses (clickable dossiers) + Hogwarts Crest Medallion */}
       <section className="mx-auto max-w-6xl px-5 sm:px-8 pt-20 pb-12">
         <RevealOnScroll className="space-y-10">
-          <h2 className="font-display text-4xl sm:text-5xl font-semibold text-[var(--ink-primary)] leading-none">
-            The Four Houses
-          </h2>
+          <div className="flex flex-wrap items-center justify-between gap-6">
+            <div className="space-y-2">
+              <h2 className="font-display text-4xl sm:text-5xl font-semibold text-[var(--ink-primary)] leading-none">
+                The Four Houses
+              </h2>
+              <p className="font-serif text-lg text-[var(--ink-secondary)]">
+                Select any House to explore its founder, centuries-long history, common room, notable alumni, and quirks.
+              </p>
+            </div>
+            <div className="flex items-center gap-3.5 shrink-0">
+              <span
+                className="relative inline-flex w-16 h-16 items-center justify-center rounded-full overflow-hidden shrink-0"
+                style={{ boxShadow: '0 10px 26px -8px rgba(0,0,0,0.48), inset 0 0 0 1px rgba(244,218,138,0.45)' }}
+                title="Hogwarts Crest — Lion, Serpent, Eagle & Badger around H"
+              >
+                <img
+                  src={assetPath('/emblems/hogwarts-crest.jpg')}
+                  alt="Hogwarts School crest medallion featuring the lion, serpent, eagle, and badger surrounding a gold H"
+                  className="w-full h-full object-cover scale-[1.39]"
+                  draggable={false}
+                />
+              </span>
+              <div className="text-left">
+                <p className="font-display text-xl font-semibold text-[var(--ink-primary)] leading-none">
+                  Hogwarts
+                </p>
+                <p className="font-serif italic text-xs text-[var(--ink-muted)] mt-1">
+                  Draco Dormiens Nunquam Titillandus
+                </p>
+              </div>
+            </div>
+          </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10">
             {HOUSE_ORDER.map((hId) => {
               const meta = HOUSES[hId];
               return (
-                <div key={hId} className="group flex flex-col items-center text-center space-y-3">
+                <Link
+                  key={hId}
+                  href={`/houses/${hId}`}
+                  className="group flex flex-col items-center text-center space-y-3 cursor-pointer"
+                >
                   <div className="transition-transform duration-500 ease-out group-hover:scale-[1.06] group-hover:-translate-y-1">
                     <HouseCrest house={hId} size={136} />
                   </div>
-                  <h3 className="font-display text-2xl font-bold text-[var(--ink-primary)]">
+                  <h3 className="font-display text-2xl font-bold text-[var(--ink-primary)] group-hover:text-[var(--house-primary)]">
                     {meta.name}
                   </h3>
-                </div>
+                  <span className="font-sans text-xs text-[var(--accent-gold)] opacity-80 group-hover:opacity-100 inline-flex items-center gap-1">
+                    Read history <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </Link>
               );
             })}
           </div>
@@ -190,13 +228,14 @@ export default function GreatHallPage() {
         </RevealOnScroll>
       </section>
 
-      {/* 6. Mid-Page Full-Bleed Parallax Express Window */}
+      {/* 6. Mid-Page Full-Bleed Real-Photo Parallax Window (Glenfinnan Viaduct) */}
       <div className="mt-14">
         <PageHero
           variant="window"
           align="center"
-          imageSrc="/art/hero-express-viaduct.jpg"
-          imageAlt="Crimson steam locomotive crossing a misty Scottish stone viaduct at twilight"
+          imageSrc="/art/hero-glenfinnan.jpg"
+          imagePosition="object-[50%_16%]"
+          imageAlt="The crimson Jacobite steam train crossing the curved stone arches of Glenfinnan Viaduct in the Scottish Highlands"
           title="“It is our choices, Harry, that show what we truly are, far more than our abilities.”"
           subtitle="Chamber of Secrets, Chapter 18 — Albus Dumbledore"
         >
@@ -210,6 +249,30 @@ export default function GreatHallPage() {
           </div>
         </PageHero>
       </div>
+
+      {/* 6b. About the Great Hall */}
+      <PageLoreSection
+        title="About the Great Hall"
+        intro="Modeled on the cavernous dining halls of medieval Oxford colleges, the Great Hall serves as Hogwarts’ communal heart—hosting the Sorting Ceremony, daily Owl Post, O.W.L. exams, and every end-of-year feast."
+        facts={[
+          {
+            label: 'Enchanted Ceiling',
+            text: 'Bewitched to mirror the exact weather outside—clear stars, thunderclouds, or falling snow—as noted in Hogwarts: A History.',
+          },
+          {
+            label: 'Floating Candles',
+            text: 'Hundreds of wax candles drift silently above four long oak House tables and the raised High Table for staff.',
+          },
+          {
+            label: 'The Kitchens Below',
+            text: 'Directly beneath the flagstones sits an identical hall where over a hundred house-elves send dishes straight up through the floor.',
+          },
+          {
+            label: 'Real-World Counterpart',
+            text: 'The films’ Great Hall set was directly inspired by Christ Church Hall in Oxford, founded in 1546.',
+          },
+        ]}
+      />
 
       {/* 7. Open Archival Dispatch Ledger */}
       <section className="mx-auto max-w-6xl px-5 sm:px-8 pt-16 pb-4">

@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, ChevronDown, Search, Sparkles } from 'lucide-react';
+import { ArrowRight, ChevronDown, MapPin, Search, Sparkles } from 'lucide-react';
 import {
   ALMANAC_CATEGORIES,
   ALMANAC_ENTRIES,
@@ -11,11 +11,12 @@ import {
 } from '@/data/almanac';
 import { PageHero } from '@/components/PageHero';
 import { RevealOnScroll } from '@/components/RevealOnScroll';
+import { assetPath } from '@/lib/assetPath';
 
 export default function AlmanacPage() {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<AlmanacCategory | 'all'>('all');
-  const [openId, setOpenId] = useState<string>('hogwarts-castle');
+  const [openId, setOpenId] = useState<string>('ministry-of-magic');
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -27,7 +28,14 @@ export default function AlmanacPage() {
         entry.summary.toLowerCase().includes(q) ||
         entry.eraOrLocation.toLowerCase().includes(q) ||
         entry.details.some((d) => d.toLowerCase().includes(q)) ||
-        entry.quickFacts.some((f) => f.toLowerCase().includes(q))
+        entry.quickFacts.some((f) => f.toLowerCase().includes(q)) ||
+        entry.quirks.some((k) => k.toLowerCase().includes(q)) ||
+        Boolean(
+          entry.realWorld &&
+            (entry.realWorld.place.toLowerCase().includes(q) ||
+              entry.realWorld.location.toLowerCase().includes(q) ||
+              entry.realWorld.note.toLowerCase().includes(q))
+        )
       );
     });
   }, [query, category]);
@@ -45,10 +53,10 @@ export default function AlmanacPage() {
   return (
     <div>
       <PageHero
-        imageSrc="/art/hero-exams-library.jpg"
-        imageAlt="Candlelit Hogwarts library filled with towering leather-bound volumes and floating lamps"
+        imageSrc="/art/hero-bodleian.jpg"
+        imageAlt="Duke Humfrey's Library inside the Bodleian Library at Oxford"
         title="The Wizarding Almanac"
-        subtitle="An archival guide to Hogwarts, its founders, magical artefacts, creatures, and wizarding history."
+        subtitle="An archival guide to Hogwarts, its founders, magical artefacts, creatures, real-world British landmarks, and wizarding curiosities."
       >
         <div className="flex flex-wrap items-center gap-3">
           <a
@@ -81,7 +89,7 @@ export default function AlmanacPage() {
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search Hogwarts, Pensieve, Thestrals…"
+                placeholder="Search Whitehall, Glenfinnan, Pensieve…"
                 className="w-full rounded-full border border-[var(--border-strong)] bg-transparent pl-10 pr-4 py-2.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent-gold)]"
               />
             </label>
@@ -133,6 +141,12 @@ export default function AlmanacPage() {
                           <span className="font-sans text-xs text-[var(--accent-gold)]">
                             {entry.categoryLabel}
                           </span>
+                          {entry.realWorld && (
+                            <span className="font-sans text-[0.72rem] text-[var(--ink-muted)] inline-flex items-center gap-1">
+                              <MapPin className="h-3 w-3 text-[var(--accent-gold)]" />
+                              Real-world location
+                            </span>
+                          )}
                         </div>
                         <p className="font-serif text-base sm:text-lg text-[var(--ink-secondary)] leading-relaxed max-w-3xl">
                           {entry.summary}
@@ -147,12 +161,47 @@ export default function AlmanacPage() {
 
                     {isOpen && (
                       <div className="mt-6 pt-6 border-t border-[var(--border-subtle)]/70 grid grid-cols-1 md:grid-cols-12 gap-8">
-                        <div className="md:col-span-8 space-y-4 font-serif text-[1.08rem] leading-relaxed text-[var(--ink-secondary)]">
+                        <div className="md:col-span-8 space-y-5 font-serif text-[1.08rem] leading-relaxed text-[var(--ink-secondary)]">
                           <p className="font-sans text-xs tracking-wide uppercase text-[var(--ink-muted)]">
                             {entry.eraOrLocation}
                           </p>
                           <p>{entry.details[0]}</p>
                           <p>{entry.details[1]}</p>
+
+                          {/* Real-World Tie-In Callout */}
+                          {entry.realWorld && (
+                            <div className="parchment-inset px-5 py-4 space-y-1.5">
+                              <p className="font-sans text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent-gold)] inline-flex items-center gap-1.5">
+                                <MapPin className="h-3.5 w-3.5" /> In the Muggle World
+                              </p>
+                              <p className="font-display text-xl font-semibold text-[var(--ink-primary)] leading-snug">
+                                {entry.realWorld.place} —{' '}
+                                <span className="font-sans text-xs font-normal text-[var(--ink-muted)]">
+                                  {entry.realWorld.location}
+                                </span>
+                              </p>
+                              <p className="font-serif text-base text-[var(--ink-secondary)] leading-relaxed">
+                                {entry.realWorld.note}
+                              </p>
+                            </div>
+                          )}
+
+                          {/* Quirks & Oddities */}
+                          {entry.quirks.length > 0 && (
+                            <div className="space-y-2 pt-1">
+                              <h4 className="font-sans text-xs font-semibold uppercase tracking-widest text-[var(--accent-gold)]">
+                                Quirks &amp; Oddities
+                              </h4>
+                              <ul className="space-y-2 text-base text-[var(--ink-secondary)] leading-relaxed">
+                                {entry.quirks.map((quirk, idx) => (
+                                  <li key={idx} className="flex items-start gap-2.5">
+                                    <span className="text-[var(--accent-gold)] mt-0.5">✦</span>
+                                    <span>{quirk}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
                         </div>
 
                         <div className="md:col-span-4 space-y-5">
@@ -233,16 +282,29 @@ export default function AlmanacPage() {
         </RevealOnScroll>
       </section>
 
-      {/* 3. About Section */}
+      {/* 3. About Section with Hogwarts Crest Medallion */}
       <section
         id="about"
         className="mx-auto max-w-5xl px-5 sm:px-8 pt-12 pb-8 border-t border-[var(--border-subtle)]"
       >
         <RevealOnScroll className="grid grid-cols-1 md:grid-cols-12 gap-10">
-          <div className="md:col-span-5 space-y-4">
-            <h2 className="font-display text-4xl sm:text-5xl font-semibold text-[var(--ink-primary)] leading-none">
-              About
-            </h2>
+          <div className="md:col-span-5 space-y-5">
+            <div className="flex items-center gap-4">
+              <span
+                className="relative inline-flex w-16 h-16 items-center justify-center rounded-full overflow-hidden shrink-0"
+                style={{ boxShadow: '0 10px 26px -8px rgba(0,0,0,0.48), inset 0 0 0 1px rgba(244,218,138,0.45)' }}
+              >
+                <img
+                  src={assetPath('/emblems/hogwarts-crest.jpg')}
+                  alt="Hogwarts School crest medallion"
+                  className="w-full h-full object-cover scale-[1.39]"
+                  draggable={false}
+                />
+              </span>
+              <h2 className="font-display text-4xl sm:text-5xl font-semibold text-[var(--ink-primary)] leading-none">
+                About
+              </h2>
+            </div>
             <p className="font-serif text-lg text-[var(--ink-secondary)] leading-relaxed">
               The Wizarding Examinations Authority is a fan-made interactive archive built for readers who care about the small details—from bronze eagles and purple wax seals to the warming foam on a proper mug of Butterbeer.
             </p>
@@ -254,7 +316,7 @@ export default function AlmanacPage() {
                 What Lives Here
               </h3>
               <p>
-                Sit forty-five Ordinary Wizarding Level questions across all seven Hogwarts subjects, untangle rumours in the Quick-Quotes Quill, test your memory on memorable lines, track the House Cup across the four hourglasses, try home Butterbeer recipes and crafts in the Three Broomsticks, and download personalized Hogwarts Express tickets and O.W.L. results parchments.
+                Sit forty-five Ordinary Wizarding Level questions across all seven Hogwarts subjects, untangle rumours in the Quick-Quotes Quill, test your memory on memorable lines, track the House Cup across the four hourglasses, explore all four Houses in detail, try home Butterbeer recipes and crafts, and download holographic Hogwarts Express tickets and O.W.L. results parchments.
               </p>
             </div>
 
@@ -267,17 +329,24 @@ export default function AlmanacPage() {
               </p>
             </div>
 
-            <div className="pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-4 text-sm font-sans text-[var(--ink-muted)]">
-              <p className="inline-flex items-center gap-1.5">
-                <Sparkles className="h-3.5 w-3.5 text-[var(--accent-gold)]" />
-                Unofficial non-commercial fan project. All wizarding characters and world elements belong to their respective owners.
+            <div className="pt-4 border-t border-[var(--border-subtle)] space-y-3 text-xs font-sans text-[var(--ink-muted)] leading-relaxed">
+              <p className="inline-flex items-start gap-1.5">
+                <Sparkles className="h-3.5 w-3.5 text-[var(--accent-gold)] shrink-0 mt-0.5" />
+                <span>
+                  Unofficial non-commercial fan project. All wizarding characters and world elements belong to their respective owners.
+                </span>
               </p>
-              <Link
-                href="/trunk"
-                className="underline decoration-[var(--accent-gold)] underline-offset-4 text-[var(--ink-primary)] hover:text-[var(--house-primary)] whitespace-nowrap"
-              >
-                Visit your Trunk
-              </Link>
+              <p>
+                Landmark hero photography via Wikimedia Commons: Duke Humfrey’s Library, Bodleian Library by Diliff (CC BY-SA 3.0); Gloucester Cathedral Cloisters (CC BY-SA 4.0); Leadenhall Market (CC BY-SA 4.0); Glenfinnan Viaduct &amp; Durham Cathedral Cloisters (Wikimedia Commons).
+              </p>
+              <div>
+                <Link
+                  href="/trunk"
+                  className="underline decoration-[var(--accent-gold)] underline-offset-4 text-[var(--ink-primary)] hover:text-[var(--house-primary)] whitespace-nowrap"
+                >
+                  Visit your Trunk
+                </Link>
+              </div>
             </div>
           </div>
         </RevealOnScroll>

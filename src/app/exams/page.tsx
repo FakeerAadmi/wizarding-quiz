@@ -16,6 +16,7 @@ import {
 import { useWizarding } from '@/context/WizardingContext';
 import { CanonBadge, CanonFilterBar } from '@/components/CanonFilterBar';
 import { PageHero } from '@/components/PageHero';
+import { PageLoreSection } from '@/components/PageLoreSection';
 import { playChime } from '@/lib/soundscape';
 import { CheckCircle2, XCircle, RotateCcw, Award } from 'lucide-react';
 
@@ -140,8 +141,8 @@ export default function ExamsPage() {
     <div>
       <PageHero
         variant="compact"
-        imageSrc="/art/hero-exams-library.jpg"
-        imageAlt="Candlelit ancient wizarding archive library with brass astrolabe and scrolls"
+        imageSrc="/art/hero-bodleian.jpg"
+        imageAlt="Duke Humfrey's Library inside the Bodleian Library, Oxford"
         title="O.W.L.s Examination Hall"
         subtitle="Sit a single subject paper or the full seven-subject examination. Every answer cites its exact chapter or source."
       />
@@ -398,6 +399,29 @@ export default function ExamsPage() {
           );
         })()}
       </div>
+
+      <PageLoreSection
+        title="About O.W.L. Examinations"
+        intro="Ordinary Wizarding Levels are sat in a student’s fifth year at Hogwarts and determine which subjects continue into N.E.W.T. level—administered by the independent Wizarding Examinations Authority."
+        facts={[
+          {
+            label: 'Anti-Cheating Quills',
+            text: 'Every parchment exam is taken with Ministry-issued quills charmed to reject concealed crib notes and Auto-Answer spells.',
+          },
+          {
+            label: 'The Six Grades',
+            text: 'Passing grades are Outstanding (O), Exceeds Expectations (E), and Acceptable (A); failing marks are Poor (P), Dreadful (D), and Troll (T).',
+          },
+          {
+            label: 'Visiting Examiners',
+            text: 'Chief Examiner Griselda Marchbanks oversaw Albus Dumbledore’s own N.E.W.T.s—recalling he “did things with a wand I’d never seen before.”',
+          },
+          {
+            label: 'Real-World Counterpart',
+            text: 'Pictured above: Duke Humfrey’s Library at Oxford’s Bodleian Library, which served as the real Hogwarts Library in the films.',
+          },
+        ]}
+      />
     </div>
   );
 }

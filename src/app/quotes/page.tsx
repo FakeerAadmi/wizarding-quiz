@@ -6,6 +6,7 @@ import type { CanonSource } from '@/data/types';
 import { useWizarding } from '@/context/WizardingContext';
 import { CanonBadge, CanonFilterBar } from '@/components/CanonFilterBar';
 import { PageHero } from '@/components/PageHero';
+import { PageLoreSection } from '@/components/PageLoreSection';
 import { playChime } from '@/lib/soundscape';
 import { MessageSquareQuote, CheckCircle2, XCircle, RotateCcw } from 'lucide-react';
 
@@ -82,8 +83,8 @@ export default function QuotesPage() {
     <div>
       <PageHero
         variant="compact"
-        imageSrc="/art/hero-great-hall.jpg"
-        imageAlt="Candlelit gothic Great Hall ceiling under twilight stars"
+        imageSrc="/art/hero-gloucester-cloisters.jpg"
+        imageAlt="Medieval fan-vaulted stone cloisters of Gloucester Cathedral"
         title="Who Said It?"
         subtitle="Test your ear for the voices of Hogwarts, Diagon Alley, the Forbidden Forest, and beyond."
       />
@@ -177,6 +178,29 @@ export default function QuotesPage() {
           </article>
         ) : null}
       </div>
+
+      <PageLoreSection
+        title="About Voices & Portraits"
+        intro="In the wizarding world, words linger long after they are spoken—imprinted onto moving portraits, bottled in silvery strands inside a Pensieve, and repeated down echoing stone corridors."
+        facts={[
+          {
+            label: 'Portrait Imprints',
+            text: 'Hogwarts Headmasters tutor their own portraits over decades so the painted figure faithfully preserves their mannerisms, sharp opinions, and favorite phrases.',
+          },
+          {
+            label: 'Pensieve Memories',
+            text: 'Unlike ordinary recall, a Pensieve replays every word spoken within earshot—even whispered asides the memory’s owner never consciously noticed.',
+          },
+          {
+            label: 'Howlers',
+            text: 'Enchanted scarlet envelopes that wait patiently until torn open, then bellow a relative’s words at shattering volume before bursting into ashes.',
+          },
+          {
+            label: 'Real-World Counterpart',
+            text: 'Pictured above: the 14th-century fan-vaulted cloisters of Gloucester Cathedral, where numerous Hogwarts corridor scenes were filmed.',
+          },
+        ]}
+      />
     </div>
   );
 }

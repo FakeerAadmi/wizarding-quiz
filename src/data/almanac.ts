@@ -5,6 +5,12 @@ export type AlmanacCategory =
   | 'creatures'
   | 'ministry';
 
+export interface RealWorldLink {
+  place: string;
+  location: string;
+  note: string;
+}
+
 export interface AlmanacEntry {
   id: string;
   title: string;
@@ -14,6 +20,8 @@ export interface AlmanacEntry {
   summary: string;
   details: [string, string];
   quickFacts: [string, string, string];
+  quirks: string[];
+  realWorld?: RealWorldLink;
   relatedIds: string[];
 }
 
@@ -51,6 +59,16 @@ export const ALMANAC_ENTRIES: AlmanacEntry[] = [
       'Motto: Draco Dormiens Nunquam Titillandus',
       'First term opens every year on 1 September',
     ],
+    quirks: [
+      'Hogwarts did not originally have plumbing—until Muggle bathrooms were added in the 18th century, witches and wizards simply Vanished the evidence on the spot.',
+      'Its poltergeist, Peeves, is not a ghost at all but an indestructible spirit of chaos born from centuries of student mischief.',
+      'The castle hosts 142 staircases—some wide and sweeping, others with a vanishing step halfway up that traps students who forget to jump.',
+    ],
+    realWorld: {
+      place: 'Alnwick Castle, Durham & Gloucester Cathedrals, Lacock Abbey',
+      location: 'Northumberland, Durham, Gloucester & Wiltshire, UK',
+      note: 'Film interiors and exteriors stitched together real British heritage sites—Alnwick hosted the first broomstick lesson, Gloucester and Durham supplied the vaulted cloisters, and Christ Church Hall inspired the Great Hall.',
+    },
     relatedIds: ['room-of-requirement', 'hogwarts-express', 'godric-gryffindor'],
   },
   {
@@ -70,6 +88,15 @@ export const ALMANAC_ENTRIES: AlmanacEntry[] = [
       'One-way railway authority tickets stamped for Platform 9¾',
       'Terminates at Hogsmeade Station overlooking the lake',
     ],
+    quirks: [
+      'The steam train actually was built by Muggles in Crewe—wizards simply borrowed it under a colossal Memory Charm orchestrated by Minister Ottaline Gambol.',
+      'Ministry officials quietly linger around King’s Cross each September to Obliviate any Muggle who happens to notice an owl in a birdcage vanish into brickwork.',
+    ],
+    realWorld: {
+      place: 'King’s Cross Station & Glenfinnan Viaduct',
+      location: 'London & Lochaber, Scottish Highlands',
+      note: 'Filming actually used the brick arch between Platforms 4 and 5 at King’s Cross (the modern half-trolley wall sits on the western concourse). Northbound, the real Jacobite Steam Train still crosses the 21-arch Glenfinnan Viaduct every summer.',
+    },
     relatedIds: ['hogwarts-castle', 'hogsmeade', 'ministry-of-magic'],
   },
   {
@@ -88,6 +115,10 @@ export const ALMANAC_ENTRIES: AlmanacEntry[] = [
       'Opposite the tapestry of Barnabas the Barmy teaching trolls ballet',
       'Requires pacing past the wall three times with focused intent',
       'Cannot produce food, one of Gamp’s Five Principal Exceptions',
+    ],
+    quirks: [
+      'Albus Dumbledore stumbled across the room accidentally at 5:30 a.m. needing a lavatory—and found a chamber full of magnificent chamber pots, only to lose the door again the next morning.',
+      'Dobby used it to let a sleep-deprived Winky sober up safely with an antidote tray and a roaring hearth.',
     ],
     relatedIds: ['hogwarts-castle', 'marauders-map', 'rowena-ravenclaw'],
   },
@@ -108,6 +139,15 @@ export const ALMANAC_ENTRIES: AlmanacEntry[] = [
       'Currency: 17 Sickles to a Galleon, 29 Knuts to a Sickle',
       'Gringotts vaults are guarded by goblins and enchanted defences',
     ],
+    quirks: [
+      'The street names are quiet puns: “Diagon Alley” sounds like “diagonally,” and “Knockturn Alley” echoes “nocturnally.”',
+      'Wizarding currency deliberately avoids base-10 arithmetic—1 Galleon equals 493 Knuts (17 × 29, both prime numbers!).',
+    ],
+    realWorld: {
+      place: 'Leadenhall Market, Australia House, The Shambles & Victoria Street',
+      location: 'London, York & Edinburgh',
+      note: 'The blue door in Bull’s Head Passage inside London’s Victorian Leadenhall Market played the Leaky Cauldron entrance. Gringotts’ gleaming marble interior was filmed inside Australia House on the Strand, while Edinburgh’s curving Victoria Street and York’s Shambles inspired the crooked storefronts.',
+    },
     relatedIds: ['hogwarts-express', 'hogsmeade', 'elder-wand'],
   },
   {
@@ -127,6 +167,15 @@ export const ALMANAC_ENTRIES: AlmanacEntry[] = [
       'Home to the Three Broomsticks and the Hog’s Head Inn',
       'Open to Hogwarts students from third year onward',
     ],
+    quirks: [
+      'The Hog’s Head Inn—run by Dumbledore’s brother Aberforth—smells permanently of goats and serves drinks in glasses so grimy no sensible student asks how they’re washed.',
+      'Honeydukes sells Acid Pops that literally burn holes right through unsuspecting tongues.',
+    ],
+    realWorld: {
+      place: 'Goathland Station (North Yorkshire Moors Railway)',
+      location: 'North Yorkshire, England',
+      note: 'Built in 1865, Goathland’s picturesque sandstone heritage station doubled as Hogsmeade Station in the early films—still running working vintage steam trains across the moors.',
+    },
     relatedIds: ['hogwarts-castle', 'hogwarts-express', 'marauders-map'],
   },
 
@@ -148,6 +197,15 @@ export const ALMANAC_ENTRIES: AlmanacEntry[] = [
       'Relics: The Sorting Hat and the Sword of Gryffindor',
       'House ghost: Sir Nicholas de Mimsy-Porpington',
     ],
+    quirks: [
+      'Goblins still insist King Ragnuk I never truly *sold* the sword—claiming Godric “stole” it under their very different rules of craftsmanship ownership.',
+      'Gryffindor Tower’s girls’ dormitory staircase turns into a smooth slide if boys attempt to climb it; the boys’ staircase carries no such safeguard.',
+    ],
+    realWorld: {
+      place: 'De Vere House, Lavenham',
+      location: 'Suffolk, England',
+      note: 'One of England’s best-preserved medieval timber-framed villages, Lavenham supplied the exterior of Godric’s Hollow—including the Potters’ cottage.',
+    },
     relatedIds: ['sorting-hat', 'salazar-slytherin', 'phoenix'],
   },
   {
@@ -167,6 +225,15 @@ export const ALMANAC_ENTRIES: AlmanacEntry[] = [
       'Relic: Rowena Ravenclaw’s Lost Diadem',
       'House ghost: Helena Ravenclaw, the Grey Lady',
     ],
+    quirks: [
+      'Because the knocker asks a brand-new riddle each time, locked-out students often gather on the landing debating philosophy together—making Ravenclaw arguably the least secretive common room.',
+      'Her portrait-bearing marble statue in the common room still wears the very diadem lost in Albania.',
+    ],
+    realWorld: {
+      place: 'Duke Humfrey’s Library, Bodleian Library',
+      location: 'University of Oxford, England',
+      note: 'Opened in 1488, Oxford’s oldest reading room still locks its rarest medieval manuscripts away—just like Hogwarts’ Restricted Section—and bans open flames entirely.',
+    },
     relatedIds: ['room-of-requirement', 'sorting-hat', 'godric-gryffindor'],
   },
   {
@@ -186,6 +253,10 @@ export const ALMANAC_ENTRIES: AlmanacEntry[] = [
       'Relic: A finely worked two-handled golden cup',
       'House ghost: The Fat Friar',
     ],
+    quirks: [
+      'Tapping the wrong barrel in the entrance stack triggers a lid pop that drenches the unlucky wizard in vinegar.',
+      'Hufflepuff has produced the fewest dark witches and wizards of any House in Hogwarts’ thousand-year history.',
+    ],
     relatedIds: ['house-elves', 'hogwarts-castle', 'sorting-hat'],
   },
   {
@@ -204,6 +275,10 @@ export const ALMANAC_ENTRIES: AlmanacEntry[] = [
       'House emblem: Silver serpent on green',
       'Relic: A heavy gold locket etched with a serpentine S',
       'House ghost: The Bloody Baron',
+    ],
+    quirks: [
+      'Merlin himself was sorted into Slytherin—which is why the Order of Merlin’s prestigious First Class ribbon is emerald green.',
+      'Slytherin’s submerged windows routinely give students passing glances of the Giant Squid drifting through kelp at twilight.',
     ],
     relatedIds: ['godric-gryffindor', 'hogwarts-castle', 'sorting-hat'],
   },
@@ -226,6 +301,10 @@ export const ALMANAC_ENTRIES: AlmanacEntry[] = [
       'Composes a brand-new song each year before Sorting',
       'Hatstalls occur when deliberation exceeds five minutes',
     ],
+    quirks: [
+      'The Hat spends nearly the entire year sitting silently on a shelf in the Headmaster’s office composing next September’s verses in its head.',
+      'It stubbornly refuses to admit it has ever made a mistake—even after Dumbledore gently suggested Hogwarts sometimes Sorts too soon.',
+    ],
     relatedIds: ['godric-gryffindor', 'rowena-ravenclaw', 'helga-hufflepuff'],
   },
   {
@@ -244,6 +323,10 @@ export const ALMANAC_ENTRIES: AlmanacEntry[] = [
       'Homonculous Charm tracks real-time footsteps across the grounds',
       'Shows seven secret passages leading out of Hogwarts',
       'Unable to display the interior of the Room of Requirement',
+    ],
+    quirks: [
+      'When Snape demanded the parchment reveal its secrets, “Mr. Moony” politely asked him to keep his abnormally large nose out of other people’s business.',
+      'Fred and George Weasley pinched the Map from Argus Filch’s office drawer labeled “Confiscated and Highly Dangerous.”',
     ],
     relatedIds: ['room-of-requirement', 'hogsmeade', 'hogwarts-castle'],
   },
@@ -264,6 +347,10 @@ export const ALMANAC_ENTRIES: AlmanacEntry[] = [
       'Stores silvery wisps resembling luminous liquid gas',
       'Preserves objective details even if the owner forgot them',
     ],
+    quirks: [
+      'The word “Pensieve” blends “pensive” (deeply thoughtful) with “sieve”—literally a basin for sifting stray thoughts.',
+      'Stepping in too eagerly feels like tipping headfirst into ice-cold moonlight.',
+    ],
     relatedIds: ['hogwarts-castle', 'time-turner', 'ministry-of-magic'],
   },
   {
@@ -283,6 +370,10 @@ export const ALMANAC_ENTRIES: AlmanacEntry[] = [
       'Governed by the Department of Mysteries Time Room',
       'Safe limit for travel is strictly around five hours',
     ],
+    quirks: [
+      'In 1899, Unspeakable Eloise Mintumble accidentally stayed trapped in 1402 for five days; on returning, she aged five centuries instantaneously and erased twenty-five descendants from history.',
+      'Every known Ministry Time-Turner was smashed during the 1996 Department of Mysteries skirmish—ending Hermione’s chaotic double-booked timetables forever.',
+    ],
     relatedIds: ['ministry-of-magic', 'pensieve', 'owl-exams'],
   },
   {
@@ -301,6 +392,10 @@ export const ALMANAC_ENTRIES: AlmanacEntry[] = [
       'Symbol: A triangle, circle, and vertical line',
       'Elder Wand core: A single tail hair of a Thestral',
       'Cloak resists wear, Summoning Charms, and ordinary fading',
+    ],
+    quirks: [
+      'Old wandlore superstition warns “Wand of elder, never prosper”—yet the Elder Wand remained faithful whenever a wizard simply disarmed its prior master, no bloodshed required.',
+      'Albus Dumbledore used the Deathly Hallows glyph as a young man before learning its darker association with Gellert Grindelwald.',
     ],
     relatedIds: ['thestral', 'diagon-alley', 'godric-gryffindor'],
   },
@@ -323,6 +418,10 @@ export const ALMANAC_ENTRIES: AlmanacEntry[] = [
       'Can carry loads vastly heavier than its own body weight',
       'Vanishes and reappears instantaneously in bursts of flame',
     ],
+    quirks: [
+      'Just before Burning Day, a phoenix looks utterly miserable—shedding patchy feathers and giving off tiny coughs of smoke.',
+      'Fawkes donated precisely two tail feathers to Garrick Ollivander: one inside Harry Potter’s holly wand, the other inside Tom Riddle’s yew wand.',
+    ],
     relatedIds: ['godric-gryffindor', 'thestral', 'hippogriff'],
   },
   {
@@ -341,6 +440,10 @@ export const ALMANAC_ENTRIES: AlmanacEntry[] = [
       'Pulls the Hogwarts carriages from Hogsmeade Station',
       'Remarkable sense of homing across vast distances',
       'Tail hair serves as the core of the Elder Wand',
+    ],
+    quirks: [
+      'Because Harry was only an infant when his parents died and hadn’t comprehended death, he couldn’t see the carriage-pulling Thestrals until his fifth year after witnessing Cedric Diggory’s death.',
+      'They adore raw dragon liver and poultry scraps—and Hagrid proudly insists his herd is completely harmless.',
     ],
     relatedIds: ['elder-wand', 'hippogriff', 'hogwarts-castle'],
   },
@@ -361,6 +464,10 @@ export const ALMANAC_ENTRIES: AlmanacEntry[] = [
       'Eye contact and a bow are essential before approaching',
       'Lays a single fragile, large egg hatching in twenty-four hours',
     ],
+    quirks: [
+      'While hiding from the Ministry under Sirius Black’s care, Buckbeak went under the cheerful pseudonym “Witherwings” and happily snacked on dead ferrets.',
+      'Their name originates from ancient Italian poetry (*Orlando Furioso*) depicting a beast supposedly born of a griffin and a mare.',
+    ],
     relatedIds: ['thestral', 'phoenix', 'hogwarts-castle'],
   },
   {
@@ -379,6 +486,10 @@ export const ALMANAC_ENTRIES: AlmanacEntry[] = [
       'Magic operates independently of wands or Apparition wards',
       'Over one hundred elves tend the kitchens of Hogwarts',
       'Freed immediately if handed an item of clothing by their master',
+    ],
+    quirks: [
+      'After gaining freedom, Dobby cheerfully insisted on mismatched socks—wearing a bright red sock alongside a mustard-striped one as a badge of independence.',
+      'The kitchen portrait painting features a bowl of fruit; tickling the green pear makes it giggle and turn into a door handle.',
     ],
     relatedIds: ['helga-hufflepuff', 'hogwarts-castle', 'ministry-of-magic'],
   },
@@ -401,6 +512,15 @@ export const ALMANAC_ENTRIES: AlmanacEntry[] = [
       'Visitors’ code: 62442 (spells MAGIC on the keypad)',
       'Formal decrees and Hogwarts letters bear deep purple wax seals',
     ],
+    quirks: [
+      'Interdepartmental owls grew so messy inside the lift shafts that the Ministry switched to enchanted pale-violet paper aeroplanes that zoom silently down corridors.',
+      'Flushing yourself down a public toilet in Whitehall is literally how employees report for work during the morning rush—using brass tokens shaped like coins.',
+    ],
+    realWorld: {
+      place: 'Scotland Place & Great Scotland Yard',
+      location: 'Off Whitehall, Westminster, London',
+      note: 'The iconic red phone-box visitor entrance scene was filmed right on Scotland Place—nestled beside the real Ministry of Defence and a stone’s throw from Trafalgar Square. (The box itself was a movie prop, though genuine K6 red booths stand nearby.)',
+    },
     relatedIds: ['owl-exams', 'time-turner', 'hogwarts-express'],
   },
   {
@@ -420,6 +540,15 @@ export const ALMANAC_ENTRIES: AlmanacEntry[] = [
       'Exam quills are charmed with Anti-Cheating spells',
       'Higher marks unlock N.E.W.T. tracks for Aurors, Healers, and more',
     ],
+    quirks: [
+      'During the 1996 Astronomy practical, Fred and George’s fireworks memory still lingered so vividly that everyone spent half the night watching Professor McGonagall race across the lawn defending Hagrid.',
+      'The acronyms gently parody Britain’s historical O-Levels and A-Levels (Ordinary and Advanced).',
+    ],
+    realWorld: {
+      place: 'Divinity School & Duke Humfrey’s Library',
+      location: 'Bodleian Library, Oxford, England',
+      note: 'Oxford’s medieval examination hall, the 15th-century Divinity School, doubled for both the Hogwarts Infirmary and Professor McGonagall’s Yule Ball dance classroom.',
+    },
     relatedIds: ['ministry-of-magic', 'time-turner', 'pensieve'],
   },
 ];

@@ -10,6 +10,7 @@ import {
 } from '@/data/apothecary';
 import { useWizarding } from '@/context/WizardingContext';
 import { PageHero } from '@/components/PageHero';
+import { PageLoreSection } from '@/components/PageLoreSection';
 import { RevealOnScroll } from '@/components/RevealOnScroll';
 import { playChime } from '@/lib/soundscape';
 import { Check, Clock, Flame, Search, Sparkles, Wand2 } from 'lucide-react';
@@ -74,8 +75,8 @@ export default function ApothecaryPage() {
     <div>
       <PageHero
         variant="compact"
-        imageSrc="/art/hero-three-broomsticks.jpg"
-        imageAlt="Two glowing frothy glass tankards of butterbeer beside a candlelit hearth in snow"
+        imageSrc="/art/hero-tavern.jpg"
+        imageAlt="Historic stone arches and courtyard cloisters of Durham Cathedral"
         title="Three Broomsticks & Crafts"
         subtitle="Brew authentic homemade Butterbeer, bake Mrs. Weasley’s treacle tart, craft your own wand & letter, and browse the spellbook."
       />
@@ -472,6 +473,29 @@ export default function ApothecaryPage() {
           </div>
         )}
       </div>
+
+      <PageLoreSection
+        title="About the Three Broomsticks & Kitchens"
+        intro="Owned and poured by the warm, sharp-witted Madam Rosmerta, the Three Broomsticks is Hogsmeade’s liveliest gathering inn—famous for foaming Butterbeer on frosty weekends."
+        facts={[
+          {
+            label: 'Real Butterbeer Strength',
+            text: 'In the novels, Butterbeer carries a faint touch of alcohol—barely noticed by wizards, yet potent enough to leave house-elves like Winky utterly tipsy.',
+          },
+          {
+            label: 'Hot or Cold',
+            text: 'Students sip steaming tankards in snowy Hogsmeade after Quidditch matches, though chilled foaming bottles are popular during warmer terms.',
+          },
+          {
+            label: 'Helga’s Recipes',
+            text: 'Nearly every staple of the Hogwarts feast—treacle tart, roast beef, pumpkin pasties, and steak-and-kidney pudding—traces back to Helga Hufflepuff.',
+          },
+          {
+            label: 'Real-World Counterpart',
+            text: 'Pictured above: Durham Cathedral’s stone cloister quadrangle, where Harry released Hedwig into the snowy sky and Ron’s slug-belching scene was filmed.',
+          },
+        ]}
+      />
     </div>
   );
 }

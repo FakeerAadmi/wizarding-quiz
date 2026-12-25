@@ -7,6 +7,7 @@ import { assetPath } from '@/lib/assetPath';
 interface PageHeroProps {
   imageSrc: string;
   imageAlt: string;
+  imagePosition?: string;
   title: string;
   subtitle?: string;
   variant?: 'home' | 'compact' | 'window';
@@ -22,6 +23,7 @@ interface PageHeroProps {
 export function PageHero({
   imageSrc,
   imageAlt,
+  imagePosition = 'object-center',
   title,
   subtitle,
   variant = 'compact',
@@ -146,7 +148,7 @@ export function PageHero({
           ref={backdropRef}
           src={assetPath(imageSrc)}
           alt={imageAlt}
-          className="parallax-backdrop absolute inset-0 h-full w-full object-cover object-center select-none pointer-events-none"
+          className={`parallax-backdrop absolute inset-0 h-full w-full object-cover ${imagePosition} select-none pointer-events-none`}
         />
       </div>
 

@@ -6,6 +6,7 @@ import type { CanonSource } from '@/data/types';
 import { useWizarding } from '@/context/WizardingContext';
 import { CanonBadge, CanonFilterBar } from '@/components/CanonFilterBar';
 import { PageHero } from '@/components/PageHero';
+import { PageLoreSection } from '@/components/PageLoreSection';
 import { playChime } from '@/lib/soundscape';
 import { Feather, Check, X, RotateCcw } from 'lucide-react';
 
@@ -86,8 +87,8 @@ export default function SkeeterPage() {
     <div>
       <PageHero
         variant="compact"
-        imageSrc="/art/hero-exams-library.jpg"
-        imageAlt="Candlelit wizarding library archives"
+        imageSrc="/art/hero-leadenhall.jpg"
+        imageAlt="Victorian glass-roofed arcade of Leadenhall Market in London"
         title="Quick-Quotes Quill"
         subtitle="Audit sensational claims and expose where Rita Skeeter—and Hollywood—rewrote the books."
       />
@@ -189,6 +190,29 @@ export default function SkeeterPage() {
           </article>
         ) : null}
       </div>
+
+      <PageLoreSection
+        title="About the Quick-Quotes Quill"
+        intro="A long, pointed, acid-green quill favored by Daily Prophet correspondent Rita Skeeter. Once sucked briefly, it races across parchment turning dry truth into breathless scandal."
+        facts={[
+          {
+            label: 'Unregistered Animagus',
+            text: 'Rita Skeeter secretly transformed into a tiny black beetle with glasses-shaped markings around her eyes to eavesdrop on private conversations.',
+          },
+          {
+            label: 'The Jar Incident',
+            text: 'Hermione Granger trapped Rita inside an unbreakable glass jar lined with twigs and threatened to expose her unless she stopped writing for a year.',
+          },
+          {
+            label: 'The Quibbler Rival',
+            text: 'While the Prophet chases sensational headlines, Xenophilius Lovegood’s Quibbler famously prints Crumple-Horned Snorkack sightings alongside uncomfortable truths.',
+          },
+          {
+            label: 'Real-World Counterpart',
+            text: 'Pictured above: London’s ornate Victorian Leadenhall Market, whose Bull’s Head Passage blue door served as the Leaky Cauldron entrance.',
+          },
+        ]}
+      />
     </div>
   );
 }

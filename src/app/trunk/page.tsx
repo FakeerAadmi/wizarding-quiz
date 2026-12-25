@@ -8,6 +8,7 @@ import { OwlCertificate } from '@/components/OwlCertificate';
 import { PersonalizedTicket } from '@/components/PersonalizedTicket';
 import { FoilTiltStage } from '@/components/FoilTiltStage';
 import { PageHero } from '@/components/PageHero';
+import { PageLoreSection } from '@/components/PageLoreSection';
 import { RevealOnScroll } from '@/components/RevealOnScroll';
 import { Database } from 'lucide-react';
 
@@ -51,8 +52,9 @@ export default function TrunkPage() {
     <div>
       <PageHero
         variant="compact"
-        imageSrc="/art/hero-express-viaduct.jpg"
-        imageAlt="Crimson steam locomotive crossing a misty Scottish stone viaduct at dusk"
+        imageSrc="/art/hero-glenfinnan.jpg"
+        imagePosition="object-[50%_14%]"
+        imageAlt="The crimson Jacobite steam train crossing the curved stone arches of Glenfinnan Viaduct"
         title="My Hogwarts Trunk"
         subtitle={profile.sorted ? `${profile.wizardName} — ${meta.name}` : profile.wizardName}
       >
@@ -160,11 +162,9 @@ export default function TrunkPage() {
           <SortingCeremony />
         </RevealOnScroll>
 
-        {/* Personalized Hogwarts Express Ticket with 3D foil tilt & gold shimmer */}
+        {/* Personalized Hogwarts Express Ticket with dedicated holographic embossed foil tilt */}
         <RevealOnScroll>
-          <FoilTiltStage>
-            <PersonalizedTicket />
-          </FoilTiltStage>
+          <PersonalizedTicket />
         </RevealOnScroll>
 
         {/* Downloadable O.W.L. Certificate with subtle 3D foil sheen */}
@@ -173,6 +173,29 @@ export default function TrunkPage() {
             <OwlCertificate />
           </FoilTiltStage>
         </RevealOnScroll>
+
+        <PageLoreSection
+          title="About Platform 9¾ & Student Trunks"
+          intro="Every September first, Hogwarts students pack pewter cauldrons, brass scales, telescopes, and three plain sets of black robes before passing briskly through the King’s Cross barrier."
+          facts={[
+            {
+              label: 'The Ticket Aesthetic',
+              text: 'Issued under the authority of the Hogwarts Express Railway Authorities, the banknote-engraved ivory and gold ticket serves as a one-way pass from London to Hogsmeade.',
+            },
+            {
+              label: 'King’s Cross Barrier',
+              text: 'First-years must walk straight at the brick column separating platforms nine and ten—best done at a brisk pace when Muggles aren’t watching.',
+            },
+            {
+              label: 'Undetectable Extension',
+              text: 'Experienced wizards expand trunks with Extension Charms (tightly regulated by the Ministry to prevent stray suitcases holding dragon pens).',
+            },
+            {
+              label: 'Real-World Counterpart',
+              text: 'Pictured above: Glenfinnan Viaduct in Lochaber, Scotland—a 21-arch Victorian concrete bridge crossed daily by the Jacobite Steam Train.',
+            },
+          ]}
+        />
 
         {/* Quiet collapsible backend note */}
         <details className="no-print border-t border-[var(--border-subtle)] pt-6 text-sm">

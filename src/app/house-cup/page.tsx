@@ -7,6 +7,7 @@ import { useWizarding } from '@/context/WizardingContext';
 import { HouseHourglasses } from '@/components/HouseHourglasses';
 import { HouseCrest } from '@/components/HouseCrest';
 import { PageHero } from '@/components/PageHero';
+import { PageLoreSection } from '@/components/PageLoreSection';
 import { RevealOnScroll } from '@/components/RevealOnScroll';
 
 export default function HouseCupPage() {
@@ -23,8 +24,8 @@ export default function HouseCupPage() {
     <div>
       <PageHero
         variant="compact"
-        imageSrc="/art/hero-great-hall.jpg"
-        imageAlt="Candlelit gothic Great Hall ceiling under twilight stars"
+        imageSrc="/art/hero-gloucester-cloisters.jpg"
+        imageAlt="Medieval fan-vaulted stone cloisters of Gloucester Cathedral"
         title="The House Cup Hall"
         subtitle={`${HOUSES[leader].name} leads with ${houseTotals[leader].toLocaleString()} points.`}
       />
@@ -127,6 +128,29 @@ export default function HouseCupPage() {
           </section>
         </RevealOnScroll>
       </div>
+
+      <PageLoreSection
+        title="About the House Cup"
+        intro="Awarded at the Leaving Feast every June, the House Cup honours whichever of Hogwarts’ four Houses earns the highest point tally across academics, courage, and Quidditch."
+        facts={[
+          {
+            label: 'Entrance Hall Hourglasses',
+            text: 'Four giant enchanted hourglasses measure points instantaneously using rubies (Gryffindor), sapphires (Ravenclaw), yellow diamonds (Hufflepuff), and emeralds (Slytherin).',
+          },
+          {
+            label: 'Prefect Authority',
+            text: 'Ordinary prefects may deduct points from classmates—except other prefects—a loophole that briefly rattled Hermione in fifth year.',
+          },
+          {
+            label: 'The 1992 Turnaround',
+            text: 'Slytherin held a six-year winning streak until Dumbledore’s last-minute points to Harry, Ron, Hermione, and Neville tipped the Cup to Gryffindor.',
+          },
+          {
+            label: 'Real-World Counterpart',
+            text: 'The house-point tradition mirrors British boarding-school systems where academic diligence and sportsmanship feed a shared annual trophy.',
+          },
+        ]}
+      />
     </div>
   );
 }

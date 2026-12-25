@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { HOUSES, HOUSE_ORDER } from '@/data/inUniverse';
 import type { HouseId } from '@/data/types';
 import { assetPath } from '@/lib/assetPath';
@@ -76,9 +77,10 @@ export function HouseHourglasses({
         const bump = bumps[houseId];
 
         return (
-          <div
+          <Link
             key={houseId}
-            className="group relative py-8 px-5 sm:px-7 flex flex-col items-center text-center transition-transform duration-300 hover:-translate-y-1"
+            href={`/houses/${houseId}`}
+            className="group relative py-8 px-5 sm:px-7 flex flex-col items-center text-center transition-transform duration-300 hover:-translate-y-1 cursor-pointer"
           >
             {/* Matching circular gilded hourglass medallion */}
             <div className="relative mb-5" style={{ width: size, height: size }}>
@@ -111,7 +113,7 @@ export function HouseHourglasses({
             </div>
 
             <span
-              className={`font-display font-bold text-2xl leading-none ${
+              className={`font-display font-bold text-2xl leading-none group-hover:text-[var(--accent-gold)] ${
                 isActive ? 'text-[var(--house-primary)]' : 'text-[var(--ink-primary)]'
               }`}
             >
@@ -149,7 +151,7 @@ export function HouseHourglasses({
                 }}
               />
             </div>
-          </div>
+          </Link>
         );
       })}
     </div>
