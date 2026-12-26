@@ -16,7 +16,7 @@ import { ChocolateFrogCardView } from '@/components/ChocolateFrogCard';
 import { PageHero } from '@/components/PageHero';
 import { PageLoreSection } from '@/components/PageLoreSection';
 import { RevealOnScroll } from '@/components/RevealOnScroll';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
 
 const RARITY_FILTERS: Array<{ value: 'all' | CardRarity; label: string }> = [
   { value: 'all', label: 'All' },
@@ -30,6 +30,7 @@ export default function CardsPage() {
   const [cards, setCards] = useState<ChocolateFrogCard[]>(() => getLocalCards());
   const [rarityFilter, setRarityFilter] = useState<'all' | CardRarity>('all');
   const [sortBy, setSortBy] = useState<CardSortBy>('illustrated');
+  const [searchQuery, setSearchQuery] = useState('');
   const [selectedId, setSelectedId] = useState<string>('albus-dumbledore');
   const stageRef = useRef<HTMLElement>(null);
 
@@ -53,8 +54,13 @@ export default function CardsPage() {
   const queuedCount = cards.length - readyCards.length;
 
   const displayedCards = useMemo(
-    () => filterAndSortCards(cards, { rarity: rarityFilter, sortBy }),
-    [cards, rarityFilter, sortBy]
+    () =>
+      filterAndSortCards(cards, {
+        rarity: rarityFilter,
+        sortBy,
+        search: searchQuery,
+      }),
+    [cards, rarityFilter, sortBy, searchQuery]
   );
 
   const selectedIndex = Math.max(
@@ -189,61 +195,91 @@ export default function CardsPage() {
             </p>
           </div>
 
-          {/* Minimal Rarity Filter & Sort Strip */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4 no-print">
-            <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter cards by rarity">
-              {RARITY_FILTERS.map((f) => {
-                const active = rarityFilter === f.value;
-                const dotColor =
-                  f.value === 'all' ? undefined : RARITY_META[f.value].dotColor;
-                return (
+          {/* Minimal Search, Rarity Filter & Sort Strip */}
+          <div className="space-y-4 border-b border-[var(--border-subtle)] pb-4 no-print">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter cards by rarity">
+                {RARITY_FILTERS.map((f) => {
+                  const active = rarityFilter === f.value;
+                  const dotColor =
+                    f.value === 'all' ? undefined : RARITY_META[f.value].dotColor;
+                  return (
+                    <button
+                      key={f.value}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setRarityFilter(f.value)}
+                      className={`rounded-full px-3.5 py-1.5 font-sans text-xs tracking-[0.1em] uppercase inline-flex items-center gap-1.5 border cursor-pointer ${
+                        active
+                          ? 'border-[var(--accent-gold)] text-[var(--ink-primary)] bg-[var(--accent-gold)]/12 font-semibold'
+                          : 'border-[var(--border-subtle)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
+                      }`}
+                    >
+                      {dotColor && (
+                        <span
+                          className="h-1.5 w-1.5 rounded-full"
+                          style={{ backgroundColor: dotColor }}
+                          aria-hidden="true"
+                        />
+                      )}
+                      {f.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="inline-flex items-center gap-2 font-sans text-xs text-[var(--ink-muted)]">
+                <span className="tracking-[0.12em] uppercase">Sort:</span>
+                {(
+                  [
+                    { value: 'illustrated', label: 'Illustrated' },
+                    { value: 'number', label: 'Card #' },
+                    { value: 'rarity', label: 'Rarity' },
+                  ] as Array<{ value: CardSortBy; label: string }>
+                ).map((opt) => (
                   <button
-                    key={f.value}
+                    key={opt.value}
                     type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => setRarityFilter(f.value)}
-                    className={`rounded-full px-3.5 py-1.5 font-sans text-xs tracking-[0.1em] uppercase inline-flex items-center gap-1.5 border cursor-pointer ${
-                      active
-                        ? 'border-[var(--accent-gold)] text-[var(--ink-primary)] bg-[var(--accent-gold)]/12 font-semibold'
-                        : 'border-[var(--border-subtle)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
+                    onClick={() => setSortBy(opt.value)}
+                    className={`px-2 py-1 rounded cursor-pointer ${
+                      sortBy === opt.value
+                        ? 'text-[var(--accent-gold)] font-semibold underline underline-offset-4'
+                        : 'hover:text-[var(--ink-primary)]'
                     }`}
                   >
-                    {dotColor && (
-                      <span
-                        className="h-1.5 w-1.5 rounded-full"
-                        style={{ backgroundColor: dotColor }}
-                        aria-hidden="true"
-                      />
-                    )}
-                    {f.label}
+                    {opt.label}
                   </button>
-                );
-              })}
+                ))}
+              </div>
             </div>
 
-            <div className="inline-flex items-center gap-2 font-sans text-xs text-[var(--ink-muted)]">
-              <span className="tracking-[0.12em] uppercase">Sort:</span>
-              {(
-                [
-                  { value: 'illustrated', label: 'Illustrated' },
-                  { value: 'number', label: 'Card #' },
-                  { value: 'rarity', label: 'Rarity' },
-                ] as Array<{ value: CardSortBy; label: string }>
-              ).map((opt) => (
-                <button
-                  key={opt.value}
-                  type="button"
-                  onClick={() => setSortBy(opt.value)}
-                  className={`px-2 py-1 rounded cursor-pointer ${
-                    sortBy === opt.value
-                      ? 'text-[var(--accent-gold)] font-semibold underline underline-offset-4'
-                      : 'hover:text-[var(--ink-primary)]'
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              ))}
+            <div className="flex items-center justify-between gap-4">
+              <label className="relative flex items-center w-full max-w-sm border-b border-[var(--border-subtle)] focus-within:border-[var(--accent-gold)]">
+                <Search className="h-3.5 w-3.5 text-[var(--ink-muted)] shrink-0" aria-hidden="true" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder={`Search ${cards.length} witches & wizards or #...`}
+                  aria-label="Search Chocolate Frog card catalogue"
+                  className="w-full bg-transparent px-2.5 py-2 font-sans text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]/70 focus:outline-none"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    aria-label="Clear search"
+                    className="p-1 text-[var(--ink-muted)] hover:text-[var(--ink-primary)] cursor-pointer"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                )}
+              </label>
+
+              <p className="font-sans text-xs text-[var(--ink-muted)] whitespace-nowrap hidden sm:block">
+                Showing {displayedCards.length} of {cards.length}
+              </p>
             </div>
           </div>
 

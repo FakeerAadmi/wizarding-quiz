@@ -80,12 +80,21 @@ export async function fetchChocolateFrogCards(): Promise<ChocolateFrogCard[]> {
 
 export function filterAndSortCards(
   cards: ChocolateFrogCard[],
-  options: { rarity?: 'all' | CardRarity; sortBy?: CardSortBy } = {}
+  options: { rarity?: 'all' | CardRarity; sortBy?: CardSortBy; search?: string } = {}
 ): ChocolateFrogCard[] {
-  const { rarity = 'all', sortBy = 'illustrated' } = options;
+  const { rarity = 'all', sortBy = 'illustrated', search = '' } = options;
+  const query = search.trim().toLowerCase().replace(/^#/, '');
 
-  const filtered =
-    rarity === 'all' ? [...cards] : cards.filter((c) => c.rarity === rarity);
+  const filtered = cards.filter((c) => {
+    if (rarity !== 'all' && c.rarity !== rarity) return false;
+    if (!query) return true;
+    return (
+      c.name.toLowerCase().includes(query) ||
+      c.title.toLowerCase().includes(query) ||
+      c.house.toLowerCase().includes(query) ||
+      String(c.cardNumber).includes(query)
+    );
+  });
 
   filtered.sort((a, b) => {
     if (sortBy === 'illustrated') {
