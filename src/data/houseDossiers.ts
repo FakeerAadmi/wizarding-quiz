@@ -22,6 +22,7 @@ export interface HouseDossier {
     name: string;
     maker: string;
     history: string;
+    imagePath: string;
   };
   historyTimeline: HouseHistoryEvent[];
   commonRoom: {
@@ -47,6 +48,7 @@ export const HOUSE_DOSSIERS: Record<HouseId, HouseDossier> = {
     relic: {
       name: 'The Sword of Gryffindor',
       maker: 'Forged by goblins under King Ragnuk the First',
+      imagePath: '/relics/sword-of-gryffindor.png',
       history:
         'Wrought in gleaming pure goblin silver studded with egg-sized rubies and engraved with Godric’s name beneath the hilt. Because goblin-made silver absorbs only what makes it stronger, the blade grew capable of destroying Horcruxes after Harry Potter plunged it into the Basilisk’s roof of the mouth. It presents itself out of the Sorting Hat solely to a true Gryffindor in dire need.',
     },
@@ -132,6 +134,7 @@ export const HOUSE_DOSSIERS: Record<HouseId, HouseDossier> = {
     relic: {
       name: 'Rowena Ravenclaw’s Lost Diadem',
       maker: 'Forged & enchanted by Rowena Ravenclaw',
+      imagePath: '/relics/ravenclaw-diadem.png',
       history:
         'A delicate silver tiara etched with Rowena’s motto, “Wit beyond measure is man’s greatest treasure,” reputed to sharpen the intelligence of its wearer. Hidden inside a hollow tree in Albania by Helena, it was discovered centuries later by Tom Riddle, turned into a Horcrux, concealed in the Room of Hidden Things, and destroyed by Fiendfyre in 1998.',
     },
@@ -217,6 +220,7 @@ export const HOUSE_DOSSIERS: Record<HouseId, HouseDossier> = {
     relic: {
       name: 'Helga Hufflepuff’s Cup',
       maker: 'Crafted in hammered antique gold',
+      imagePath: '/relics/hufflepuff-cup.png',
       history:
         'A small two-handled golden chalice engraved with a neat badger emblem, said to possess subtle magical properties long prized by Helga’s descendants. Passed down to wealthy witch Hepzibah Smith, it was stolen by Tom Riddle, turned into a Horcrux, locked in the Lestrange vault at Gringotts, and destroyed in the Chamber of Secrets by Hermione Granger with a Basilisk fang.',
     },
@@ -303,6 +307,7 @@ export const HOUSE_DOSSIERS: Record<HouseId, HouseDossier> = {
     relic: {
       name: 'Salazar Slytherin’s Locket',
       maker: 'Forged in heavy antique gold',
+      imagePath: '/relics/slytherin-locket.png',
       history:
         'A chunky gold locket inlaid with tiny emeralds forming a serpentine “S”, opening only to a spoken command in Parseltongue. Sold cheaply to Borgin & Burkes by Merope Gaunt, later purchased by Hepzibah Smith and turned into a Horcrux by Tom Riddle, it was secretly replaced in the seaside cave by Regulus Black (“R.A.B.”) and finally shattered by Ron Weasley with the Sword of Gryffindor.',
     },

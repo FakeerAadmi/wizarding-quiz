@@ -9,6 +9,8 @@ import {
   WIZARDING_TIMELINE,
   type AlmanacCategory,
 } from '@/data/almanac';
+import { HOUSES, HOUSE_ORDER } from '@/data/inUniverse';
+import { HOUSE_DOSSIERS } from '@/data/houseDossiers';
 import { PageHero } from '@/components/PageHero';
 import { RevealOnScroll } from '@/components/RevealOnScroll';
 import { assetPath } from '@/lib/assetPath';
@@ -253,6 +255,56 @@ export default function AlmanacPage() {
         </RevealOnScroll>
       </section>
 
+      {/* 1b. Relics of the Four Founders Gallery */}
+      <section className="mx-auto max-w-6xl px-5 sm:px-8 py-14 border-t border-[var(--border-subtle)]">
+        <RevealOnScroll className="space-y-10">
+          <div className="space-y-2">
+            <h2 className="font-display text-4xl sm:text-5xl font-semibold text-[var(--ink-primary)] leading-none">
+              Relics of the Four Founders
+            </h2>
+            <p className="font-serif text-lg text-[var(--ink-secondary)]">
+              The four heirloom artefacts forged by—or for—the founders of Hogwarts. Select any relic to read its full history.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border-subtle)] border-t border-b border-[var(--border-subtle)]">
+            {HOUSE_ORDER.map((hId) => {
+              const meta = HOUSES[hId];
+              const relic = HOUSE_DOSSIERS[hId].relic;
+              return (
+                <Link
+                  key={hId}
+                  href={`/houses/${hId}#relic`}
+                  className="group py-8 px-4 sm:px-6 flex flex-col items-center text-center space-y-4 cursor-pointer"
+                >
+                  <div className="relative h-44 sm:h-48 w-full flex items-center justify-center">
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none h-32 w-32 rounded-full opacity-25 transition-opacity group-hover:opacity-45"
+                      style={{ background: `radial-gradient(circle, ${meta.secondary} 0%, transparent 72%)` }}
+                    />
+                    <img
+                      src={assetPath(relic.imagePath)}
+                      alt={relic.name}
+                      className="absolute h-44 sm:h-48 w-auto object-contain select-none transition-transform duration-500 ease-out group-hover:scale-[1.06] group-hover:-translate-y-1"
+                      draggable={false}
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <p className="font-sans text-[0.7rem] uppercase tracking-[0.14em] text-[var(--accent-gold)]">
+                      {meta.founder}
+                    </p>
+                    <h3 className="font-display text-xl sm:text-2xl font-semibold text-[var(--ink-primary)] group-hover:text-[var(--house-primary)] leading-snug">
+                      {relic.name}
+                    </h3>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </RevealOnScroll>
+      </section>
+
       {/* 2. Wizarding Chronology */}
       <section className="mx-auto max-w-5xl px-5 sm:px-8 py-14">
         <RevealOnScroll className="space-y-10">
@@ -290,17 +342,12 @@ export default function AlmanacPage() {
         <RevealOnScroll className="grid grid-cols-1 md:grid-cols-12 gap-10">
           <div className="md:col-span-5 space-y-5">
             <div className="flex items-center gap-4">
-              <span
-                className="relative inline-flex w-16 h-16 items-center justify-center rounded-full overflow-hidden shrink-0"
-                style={{ boxShadow: '0 10px 26px -8px rgba(0,0,0,0.48), inset 0 0 0 1px rgba(244,218,138,0.45)' }}
-              >
-                <img
-                  src={assetPath('/emblems/hogwarts-crest.jpg')}
-                  alt="Hogwarts School crest medallion"
-                  className="w-full h-full object-cover scale-[1.39]"
-                  draggable={false}
-                />
-              </span>
+              <img
+                src={assetPath('/emblems/hogwarts-crest.png')}
+                alt="Hogwarts School Baroque shield crest"
+                className="h-24 w-auto shrink-0 select-none"
+                draggable={false}
+              />
               <h2 className="font-display text-4xl sm:text-5xl font-semibold text-[var(--ink-primary)] leading-none">
                 About
               </h2>

@@ -114,12 +114,6 @@ export function OwlCertificate() {
               <stop offset="50%" stopColor="#C9A249" />
               <stop offset="100%" stopColor="#7E5D1A" />
             </linearGradient>
-            <clipPath id="owlTopCrestClip">
-              <circle cx="400" cy="96" r="32" />
-            </clipPath>
-            <clipPath id="owlWatermarkClip">
-              <circle cx="400" cy="610" r="154" />
-            </clipPath>
             <clipPath id="ministrySealClip">
               <circle cx="400" cy="918" r="58" />
             </clipPath>
@@ -160,36 +154,32 @@ export function OwlCertificate() {
           <polygon points="400,26 410,34 400,42 390,34" fill="#9E7E36" />
           <polygon points="400,1058 410,1066 400,1074 390,1066" fill="#9E7E36" />
 
-          {/* Recessed archival Hogwarts Crest security watermark behind grade table */}
-          <g opacity="0.075">
+          {/* Recessed archival Baroque Hogwarts Shield watermark behind grade table */}
+          <g opacity="0.08">
             <image
-              href={assetPath('/emblems/hogwarts-crest.jpg')}
-              x="186"
-              y="396"
-              width="428"
-              height="428"
-              preserveAspectRatio="xMidYMid slice"
-              clipPath="url(#owlWatermarkClip)"
+              href={assetPath('/emblems/hogwarts-crest.png')}
+              x="230"
+              y="404"
+              width="340"
+              height="384"
+              preserveAspectRatio="xMidYMid meet"
             />
           </g>
 
-          {/* Official Top Hogwarts Crest Medallion */}
+          {/* Official Top Unclipped Baroque Hogwarts Shield Crest */}
           <g>
-            <line x1="150" y1="96" x2="352" y2="96" stroke="url(#owlGold)" strokeWidth="1.4" />
-            <line x1="448" y1="96" x2="650" y2="96" stroke="url(#owlGold)" strokeWidth="1.4" />
-            <polygon points="348,96 355,91 362,96 355,101" fill="#9E7E36" />
-            <polygon points="438,96 445,91 452,96 445,101" fill="#9E7E36" />
-            <circle cx="401" cy="98" r="33" fill="#2A1710" fillOpacity="0.18" />
+            <line x1="150" y1="96" x2="348" y2="96" stroke="url(#owlGold)" strokeWidth="1.4" />
+            <line x1="452" y1="96" x2="650" y2="96" stroke="url(#owlGold)" strokeWidth="1.4" />
+            <polygon points="344,96 351,91 358,96 351,101" fill="#9E7E36" />
+            <polygon points="442,96 449,91 456,96 449,101" fill="#9E7E36" />
             <image
-              href={assetPath('/emblems/hogwarts-crest.jpg')}
-              x="355"
-              y="51"
-              width="90"
-              height="90"
-              preserveAspectRatio="xMidYMid slice"
-              clipPath="url(#owlTopCrestClip)"
+              href={assetPath('/emblems/hogwarts-crest.png')}
+              x="358"
+              y="48"
+              width="84"
+              height="94"
+              preserveAspectRatio="xMidYMid meet"
             />
-            <circle cx="400" cy="96" r="32" fill="none" stroke="#9B772A" strokeWidth="2.0" />
           </g>
 
           {/* Authority Heading & Registry Reference */}

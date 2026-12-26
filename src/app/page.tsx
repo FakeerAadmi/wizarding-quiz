@@ -144,18 +144,12 @@ export default function GreatHallPage() {
               </p>
             </div>
             <div className="flex items-center gap-3.5 shrink-0">
-              <span
-                className="relative inline-flex w-16 h-16 items-center justify-center rounded-full overflow-hidden shrink-0"
-                style={{ boxShadow: '0 10px 26px -8px rgba(0,0,0,0.48), inset 0 0 0 1px rgba(244,218,138,0.45)' }}
-                title="Hogwarts Crest — Lion, Serpent, Eagle & Badger around H"
-              >
-                <img
-                  src={assetPath('/emblems/hogwarts-crest.jpg')}
-                  alt="Hogwarts School crest medallion featuring the lion, serpent, eagle, and badger surrounding a gold H"
-                  className="w-full h-full object-cover scale-[1.39]"
-                  draggable={false}
-                />
-              </span>
+              <img
+                src={assetPath('/emblems/hogwarts-crest.png')}
+                alt="Hogwarts School Baroque shield crest featuring the lion, serpent, badger, and eagle around H"
+                className="h-24 w-auto shrink-0 select-none"
+                draggable={false}
+              />
               <div className="text-left">
                 <p className="font-display text-xl font-semibold text-[var(--ink-primary)] leading-none">
                   Hogwarts

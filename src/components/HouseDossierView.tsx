@@ -113,26 +113,27 @@ export function HouseDossierView({ houseId }: { houseId: HouseId }) {
             </p>
           </div>
 
-          <aside className="lg:col-span-5 parchment-inset px-6 py-6 space-y-4">
-            <div className="flex items-center gap-4">
-              <span
-                className="relative inline-flex w-16 h-16 items-center justify-center rounded-full overflow-hidden shrink-0"
-                style={{ boxShadow: '0 8px 22px -8px rgba(0,0,0,0.48), inset 0 0 0 1px rgba(244,218,138,0.45)' }}
-              >
-                <img
-                  src={assetPath(`/hourglasses/${houseId}.jpg`)}
-                  alt={`${meta.name} hourglass medallion`}
-                  className="w-full h-full object-cover scale-[1.39]"
-                />
-              </span>
+          <aside id="relic" className="lg:col-span-5 parchment-inset px-6 py-7 space-y-5 scroll-mt-24">
+            <div className="relative flex flex-col items-center text-center space-y-3">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-4 h-44 w-44 rounded-full opacity-35"
+                style={{ background: `radial-gradient(circle, ${meta.secondary} 0%, transparent 72%)` }}
+              />
+              <img
+                src={assetPath(dossier.relic.imagePath)}
+                alt={dossier.relic.name}
+                className="relative h-48 sm:h-52 w-auto object-contain select-none transition-transform duration-500 ease-out hover:scale-[1.04]"
+                draggable={false}
+              />
               <div>
                 <p className="font-sans text-xs uppercase tracking-[0.14em] text-[var(--accent-gold)]">
                   Founder Relic
                 </p>
-                <h3 className="font-display text-2xl font-semibold text-[var(--ink-primary)] leading-tight">
+                <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[var(--ink-primary)] leading-tight mt-0.5">
                   {dossier.relic.name}
                 </h3>
-                <p className="font-sans text-xs text-[var(--ink-muted)] mt-0.5">
+                <p className="font-sans text-xs text-[var(--ink-muted)] mt-1">
                   {dossier.relic.maker}
                 </p>
               </div>
