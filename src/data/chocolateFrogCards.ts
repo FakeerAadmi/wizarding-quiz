@@ -7,6 +7,7 @@ export interface ChocolateFrogCard {
   house: string;
   distinction: string;
   patronus: string;
+  portraitQuirk: string;
   bio: string;
   notableFacts: string[];
   portraitPath?: string;
@@ -24,6 +25,8 @@ export const CHOCOLATE_FROG_CARDS: ChocolateFrogCard[] = [
     house: 'Gryffindor',
     distinction: 'Order of Merlin, First Class',
     patronus: 'Phoenix',
+    portraitQuirk:
+      'Sidelong twinkling glance over half-moon spectacles, one arched brow, and a wry knowing smirk beneath his moustache.',
     bio: 'Considered by many the greatest wizard of modern times, Professor Dumbledore is particularly famous for his defeat of the dark wizard Grindelwald in 1945, for the discovery of the twelve uses of dragon’s blood, and for his work on alchemy with his partner, Nicolas Flamel. He enjoys chamber music and tenpin bowling.',
     notableFacts: [
       'Awarded Order of Merlin, First Class',
@@ -44,6 +47,8 @@ export const CHOCOLATE_FROG_CARDS: ChocolateFrogCard[] = [
     house: 'Gryffindor',
     distinction: 'The Boy Who Lived',
     patronus: 'Stag',
+    portraitQuirk:
+      'Skeptical half-smirk, untidy raven hair parting over the lightning scar, crooked round glasses, and a faint Golden Snitch glint.',
     bio: 'Famous across the wizarding world from infancy, later noted as the youngest Seeker in a century, Triwizard Champion, and leader of Dumbledore’s Army.',
     notableFacts: ['Gryffindor House', 'Stag Patronus', 'Holly & phoenix feather wand'],
     accentHex: '#A62C37',
@@ -58,6 +63,8 @@ export const CHOCOLATE_FROG_CARDS: ChocolateFrogCard[] = [
     house: 'Gryffindor',
     distinction: 'Brightest Witch of Her Age',
     patronus: 'Otter',
+    portraitQuirk:
+      'Exasperated raised-eyebrow side-eye, wild chestnut curls, sharp knowing look, holding an open leather-bound spellbook.',
     bio: 'Celebrated for her prodigious grasp of spellwork, ancient runes, and potion-making, as well as her advocacy for the rights of magical creatures.',
     notableFacts: ['Gryffindor House', 'Otter Patronus', 'Vine & dragon heartstring wand'],
     accentHex: '#A62C37',
@@ -72,6 +79,8 @@ export const CHOCOLATE_FROG_CARDS: ChocolateFrogCard[] = [
     house: 'Gryffindor',
     distinction: 'Keeper & Chess Tactician',
     patronus: 'Jack Russell Terrier',
+    portraitQuirk:
+      'Lopsided amused grin and freckled sidelong glance, windblown ginger hair, maroon knitted ‘R’ collar, and a chess knight silhouette.',
     bio: 'Renowned for his tactical brilliance on the enchanted chessboard, steadfast loyalty, and impressive collection of roughly five hundred Chocolate Frog cards.',
     notableFacts: ['Gryffindor House', 'Jack Russell Terrier Patronus', 'Missing Agrippa & Ptolemy'],
     accentHex: '#A62C37',
@@ -86,6 +95,8 @@ export const CHOCOLATE_FROG_CARDS: ChocolateFrogCard[] = [
     house: 'Gryffindor',
     distinction: 'Hogwarts Founder',
     patronus: 'Historic Era',
+    portraitQuirk:
+      'Bold jovial grin with leonine pride, tousled auburn hair and beard, resting a hand by a ruby-studded silver pommel.',
     bio: 'One of the four founders of Hogwarts, celebrated as the most accomplished duellist of his age and remembered for his ruby-encrusted goblin-silver sword.',
     notableFacts: ['Original owner of the Sorting Hat', 'Born in Godric’s Hollow', 'Valued daring & chivalry'],
     accentHex: '#A62C37',
@@ -100,6 +111,8 @@ export const CHOCOLATE_FROG_CARDS: ChocolateFrogCard[] = [
     house: 'Ravenclaw',
     distinction: 'Hogwarts Founder',
     patronus: 'Historic Era',
+    portraitQuirk:
+      'Cool, sharp sidelong appraisal with a faint enigmatic smile beneath the silver sapphire-set eagle diadem.',
     bio: 'Renowned for her keen intellect and creativity, said to have conceived the ever-shifting floor plan of Hogwarts and forged the fabled wisdom-granting diadem.',
     notableFacts: ['Hailed from the Scottish glens', 'Eagle heraldic emblem', 'Valued wit & learning'],
     accentHex: '#2C5697',
@@ -114,6 +127,8 @@ export const CHOCOLATE_FROG_CARDS: ChocolateFrogCard[] = [
     house: 'Hufflepuff',
     distinction: 'Hogwarts Founder',
     patronus: 'Historic Era',
+    portraitQuirk:
+      'Warm rosy-cheeked chuckle with crinkling kind eyes, braided hair, holding the gleaming two-handled badger cup.',
     bio: 'Revered for her warmth, fairness, and unmatched skill with food-related charms; many recipes served at Hogwarts feasts originate with her.',
     notableFacts: ['From the broad valleys of Wales', 'Badger heraldic emblem', 'Two-handled golden cup'],
     accentHex: '#C99B2E',
@@ -128,6 +143,8 @@ export const CHOCOLATE_FROG_CARDS: ChocolateFrogCard[] = [
     house: 'Slytherin',
     distinction: 'Hogwarts Founder',
     patronus: 'Historic Era',
+    portraitQuirk:
+      'Narrowed calculating side-eye and austere half-sneer, sharp cheekbones, dark hooded cloak, and emerald-glinting serpentine locket.',
     bio: 'A famed Parselmouth and accomplished Legilimens from the fens, noted for his cunning, fierce ambition, and the heavy gold serpentine locket.',
     notableFacts: ['Builder of the Chamber of Secrets', 'Serpent heraldic emblem', 'Valued resourcefulness'],
     accentHex: '#2B6E4E',
@@ -142,6 +159,8 @@ export const CHOCOLATE_FROG_CARDS: ChocolateFrogCard[] = [
     house: 'Slytherin',
     distinction: 'Half-Blood Prince',
     patronus: 'Doe',
+    portraitQuirk:
+      'Withering deadpan side-eye and subtle curled lip behind a curtain of sleek black hair, with a faint wisp of silver potion vapour.',
     bio: 'An extraordinarily gifted potioneer and Occlumens who authored numerous ingenious spell inventions under the pseudonym the Half-Blood Prince.',
     notableFacts: ['Slytherin Head of House', 'Doe Patronus', 'Master of the Dark Arts'],
     accentHex: '#2B6E4E',
@@ -156,6 +175,8 @@ export const CHOCOLATE_FROG_CARDS: ChocolateFrogCard[] = [
     house: 'Gryffindor',
     distinction: 'Head of Gryffindor',
     patronus: 'Cat',
+    portraitQuirk:
+      'Arch, sternly amused glance over square spectacles, restrained almost-smile, tight bun beneath a crooked tartan-trimmed hat.',
     bio: 'A registered tabby-cat Animagus, formidable duellist, and fiercely fair Head of Gryffindor House known for her razor wit and mastery of Transfiguration.',
     notableFacts: ['Gryffindor House', 'Fir & dragon heartstring wand', 'Cat Animagus'],
     accentHex: '#A62C37',
@@ -170,6 +191,8 @@ export const CHOCOLATE_FROG_CARDS: ChocolateFrogCard[] = [
     house: 'Gryffindor',
     distinction: 'Keeper of Keys & Grounds',
     patronus: 'Unrecorded',
+    portraitQuirk:
+      'Beaming beetle-black eyes crinkling with warmth, wild tangled beard, moleskin coat, and a pink umbrella handle peeking over his shoulder.',
     bio: 'Beloved Care of Magical Creatures professor with a lifelong devotion to rare and misunderstood beasts—from hippogriffs and Nifflers to dragon eggs.',
     notableFacts: ['Gryffindor House', 'Flowery pink umbrella', 'Accompanied first-years by boat'],
     accentHex: '#8C6239',
@@ -184,6 +207,8 @@ export const CHOCOLATE_FROG_CARDS: ChocolateFrogCard[] = [
     house: 'Gryffindor',
     distinction: 'Marauder · Padfoot',
     patronus: 'Unrecorded',
+    portraitQuirk:
+      'Reckless aristocratic smirk and roguish sidelong gaze, swept dark shoulder-length hair, and a defiant spark in grey eyes.',
     bio: 'Known as Padfoot among the Marauders, an unregistered black-dog Animagus who helped chart the enchanted Marauder’s Map during his school years.',
     notableFacts: ['Gryffindor House', 'First to break Azkaban unassisted', 'Grimmauld Place heirloom'],
     accentHex: '#4C5A73',
@@ -198,6 +223,8 @@ export const CHOCOLATE_FROG_CARDS: ChocolateFrogCard[] = [
     house: 'Gryffindor',
     distinction: 'Marauder · Moony',
     patronus: 'Wolf',
+    portraitQuirk:
+      'Gentle, weary-yet-kind lopsided smile, silver-streaked hair, faint facial scars, worn tweed collar, and subtle moonlight rim glow.',
     bio: 'Widely regarded as one of the finest Defence teachers Hogwarts ever saw, remembered for his kindness, chocolate remedies, and steadfast courage.',
     notableFacts: ['Known as Moony', 'Wolf Patronus', 'Co-creator of the Marauder’s Map'],
     accentHex: '#6E5A47',
@@ -212,6 +239,8 @@ export const CHOCOLATE_FROG_CARDS: ChocolateFrogCard[] = [
     house: 'Ravenclaw',
     distinction: 'Magizoologist',
     patronus: 'Hare',
+    portraitQuirk:
+      'Dreamy wide-eyed upward gaze with serene half-smile, radish earrings, wand tucked behind her ear, and Spectrespecs perched on her nose.',
     bio: 'Unshakably honest, imaginative, and fearless, remembered for her Spectrespecs, lion-headed Quidditch hat, and later expeditions studying rare creatures.',
     notableFacts: ['Ravenclaw House', 'Hare Patronus', 'Contributor to The Quibbler'],
     accentHex: '#2C5697',
@@ -226,6 +255,8 @@ export const CHOCOLATE_FROG_CARDS: ChocolateFrogCard[] = [
     house: 'Gryffindor',
     distinction: 'Professor of Herbology',
     patronus: 'Unrecorded',
+    portraitQuirk:
+      'Quietly proud determined half-smile with warm humble eyes, holding a small sprig of Mimbulus mimbletonia.',
     bio: 'Celebrated for his remarkable courage and botanical mastery, wielding the Sword of Gryffindor with quiet resolve before returning to teach Herbology.',
     notableFacts: ['Gryffindor House', 'Cherry & unicorn hair wand', 'Owner of Trevor the toad'],
     accentHex: '#4D7B52',
@@ -240,6 +271,8 @@ export const CHOCOLATE_FROG_CARDS: ChocolateFrogCard[] = [
     house: 'Ravenclaw',
     distinction: 'Master Wandmaker',
     patronus: 'Unrecorded',
+    portraitQuirk:
+      'Intense unblinking pale silvery eyes peering curiously sideways with an eerie delighted half-smile, wispy white hair, and a slender wand in long fingers.',
     bio: 'Proprietor of the famed wand shop established in 382 B.C., known throughout Britain for remembering every single wand he has ever sold.',
     notableFacts: ['Ravenclaw House', 'Hornbeam & dragon heartstring wand', 'Pioneer of the Three Supreme Cores'],
     accentHex: '#7A5EA8',

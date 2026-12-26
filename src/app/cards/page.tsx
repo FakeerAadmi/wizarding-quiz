@@ -104,6 +104,9 @@ export default function CardsPage() {
                     <p className="font-sans text-xs text-[var(--ink-muted)] truncate">
                       {card.title}
                     </p>
+                    <p className="font-serif italic text-sm text-[var(--ink-secondary)] opacity-85 leading-snug mt-0.5">
+                      {card.portraitQuirk}
+                    </p>
                   </div>
                 </div>
                 <span
