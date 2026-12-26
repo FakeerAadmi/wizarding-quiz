@@ -21,6 +21,7 @@ const NAV_ITEMS = [
   { href: '/house-cup', label: 'House Cup' },
   { href: '/apothecary', label: 'Brews & Crafts' },
   { href: '/almanac', label: 'Almanac' },
+  { href: '/cards', label: 'Cards' },
   { href: '/trunk', label: 'Trunk' },
 ];
 
