@@ -1,14 +1,43 @@
 'use client';
 
-import React from 'react';
-import { CHOCOLATE_FROG_CARDS } from '@/data/chocolateFrogCards';
+import React, { useMemo, useRef, useState } from 'react';
+import { CHOCOLATE_FROG_CARDS, RARITY_META } from '@/data/chocolateFrogCards';
 import { ChocolateFrogCardView } from '@/components/ChocolateFrogCard';
 import { PageHero } from '@/components/PageHero';
 import { PageLoreSection } from '@/components/PageLoreSection';
 import { RevealOnScroll } from '@/components/RevealOnScroll';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 export default function CardsPage() {
-  const featured = CHOCOLATE_FROG_CARDS[0];
+  const readyCards = useMemo(
+    () => CHOCOLATE_FROG_CARDS.filter((c) => c.status === 'ready'),
+    []
+  );
+  const queuedCount = CHOCOLATE_FROG_CARDS.length - readyCards.length;
+
+  const [selectedId, setSelectedId] = useState(readyCards[0].id);
+  const stageRef = useRef<HTMLElement>(null);
+
+  const selectedIndex = Math.max(
+    0,
+    readyCards.findIndex((c) => c.id === selectedId)
+  );
+  const selected = readyCards[selectedIndex];
+  const rarity = RARITY_META[selected.rarity];
+
+  const selectCard = (id: string, shouldScroll = false) => {
+    setSelectedId(id);
+    if (shouldScroll && stageRef.current) {
+      const top =
+        stageRef.current.getBoundingClientRect().top + window.scrollY - 108;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
+  };
+
+  const stepCard = (delta: number) => {
+    const nextIdx = (selectedIndex + delta + readyCards.length) % readyCards.length;
+    setSelectedId(readyCards[nextIdx].id);
+  };
 
   return (
     <div>
@@ -22,30 +51,69 @@ export default function CardsPage() {
 
       <div className="mx-auto max-w-6xl px-5 sm:px-8 pt-14 space-y-20">
         {/* Open Editorial Featured Card Showcase */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+        <section
+          ref={stageRef}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center"
+        >
           <div className="lg:col-span-7 flex justify-center">
-            <ChocolateFrogCardView card={featured} />
+            <ChocolateFrogCardView key={selected.id} card={selected} />
           </div>
 
           <div className="lg:col-span-5 space-y-7">
             <div className="space-y-3 border-b border-[var(--border-subtle)] pb-6">
-              <p className="font-sans text-xs tracking-[0.22em] uppercase text-[var(--accent-gold)]">
-                Prototype · Card No. {featured.number} of 16
-              </p>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <p className="font-sans text-xs tracking-[0.2em] uppercase text-[var(--ink-muted)] inline-flex items-center gap-2.5">
+                  <span>
+                    Card No. {selected.number} of {CHOCOLATE_FROG_CARDS.length}
+                  </span>
+                  <span aria-hidden="true" className="opacity-40">·</span>
+                  <span
+                    className="inline-flex items-center gap-1.5 font-semibold"
+                    style={{ color: rarity.color }}
+                  >
+                    <span
+                      className="h-2 w-2 rounded-full"
+                      style={{ backgroundColor: rarity.dotColor }}
+                      aria-hidden="true"
+                    />
+                    {rarity.label}
+                  </span>
+                </p>
+
+                <div className="inline-flex items-center gap-1.5 no-print">
+                  <button
+                    type="button"
+                    onClick={() => stepCard(-1)}
+                    aria-label="Previous illustrated card"
+                    className="h-8 w-8 rounded-full border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] inline-flex items-center justify-center text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer"
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => stepCard(1)}
+                    aria-label="Next illustrated card"
+                    className="h-8 w-8 rounded-full border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] inline-flex items-center justify-center text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer"
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+
               <h2 className="font-display text-4xl sm:text-5xl font-semibold text-[var(--ink-primary)] leading-tight">
-                {featured.name}
+                {selected.name}
               </h2>
               <p className="font-serif italic text-xl text-[var(--ink-secondary)]">
-                {featured.title}
+                {selected.title}
               </p>
             </div>
 
             <p className="font-serif text-lg leading-relaxed text-[var(--ink-secondary)]">
-              {featured.bio}
+              {selected.bio}
             </p>
 
             <ul className="space-y-2.5 border-t border-[var(--border-subtle)] pt-5">
-              {featured.notableFacts.map((fact) => (
+              {selected.notableFacts.map((fact) => (
                 <li
                   key={fact}
                   className="font-sans text-sm text-[var(--ink-secondary)] flex items-baseline gap-3"
@@ -72,54 +140,95 @@ export default function CardsPage() {
                 The Sixteen-Card Series
               </h2>
               <p className="font-serif text-lg text-[var(--ink-secondary)] max-w-2xl">
-                Card No. 01 establishes the upright pentagonal architecture, Gothic framing, and
-                stylized caricature portrait style for the remaining fifteen witches and wizards.
+                Select any illustrated card below to inspect its portrait, reverse biography, and
+                high-resolution downloads.
               </p>
             </div>
             <p className="font-sans text-xs tracking-[0.18em] uppercase text-[var(--ink-muted)] whitespace-nowrap">
-              1 illustrated · 15 queued
+              {readyCards.length} illustrated · {queuedCount} queued
             </p>
           </div>
 
           <ol className="grid grid-cols-1 md:grid-cols-2 gap-x-14">
-            {CHOCOLATE_FROG_CARDS.map((card) => (
-              <li
-                key={card.id}
-                className="flex items-baseline justify-between gap-4 border-b border-[var(--border-subtle)] py-4"
-              >
-                <div className="flex items-baseline gap-4 min-w-0">
-                  <span className="font-sans text-xs tracking-[0.14em] text-[var(--accent-gold)] w-7 shrink-0">
-                    {card.number}
-                  </span>
-                  <div className="min-w-0">
-                    <p
-                      className={`font-display text-xl leading-snug truncate ${
-                        card.status === 'ready'
-                          ? 'text-[var(--ink-primary)] font-semibold'
-                          : 'text-[var(--ink-secondary)]'
+            {CHOCOLATE_FROG_CARDS.map((card) => {
+              const cardRarity = RARITY_META[card.rarity];
+              const isReady = card.status === 'ready';
+              const isSelected = card.id === selected.id;
+
+              const rowContent = (
+                <>
+                  <div className="flex items-baseline gap-4 min-w-0 text-left">
+                    <span className="font-sans text-xs tracking-[0.14em] text-[var(--accent-gold)] w-7 shrink-0">
+                      {card.number}
+                    </span>
+                    <div className="min-w-0">
+                      <p
+                        className={`font-display text-xl leading-snug truncate ${
+                          isSelected
+                            ? 'text-[var(--accent-gold)] font-semibold'
+                            : isReady
+                              ? 'text-[var(--ink-primary)] font-semibold'
+                              : 'text-[var(--ink-secondary)]'
+                        }`}
+                      >
+                        {card.name}
+                      </p>
+                      <p className="font-sans text-xs text-[var(--ink-muted)] truncate">
+                        {card.title}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col items-end gap-0.5 shrink-0">
+                    <span
+                      className="font-sans text-[11px] tracking-[0.14em] uppercase inline-flex items-center gap-1.5 font-semibold"
+                      style={{ color: cardRarity.color }}
+                    >
+                      <span
+                        className="h-1.5 w-1.5 rounded-full"
+                        style={{ backgroundColor: cardRarity.dotColor }}
+                        aria-hidden="true"
+                      />
+                      {cardRarity.label}
+                    </span>
+                    {!isReady && (
+                      <span className="font-sans text-[10px] tracking-[0.16em] uppercase text-[var(--ink-muted)] opacity-70">
+                        Queued
+                      </span>
+                    )}
+                    {isSelected && (
+                      <span className="font-sans text-[10px] tracking-[0.16em] uppercase text-[var(--accent-gold)]">
+                        Viewing
+                      </span>
+                    )}
+                  </div>
+                </>
+              );
+
+              return (
+                <li
+                  key={card.id}
+                  className="border-b border-[var(--border-subtle)]"
+                >
+                  {isReady ? (
+                    <button
+                      type="button"
+                      onClick={() => selectCard(card.id, true)}
+                      aria-current={isSelected ? 'true' : undefined}
+                      className={`w-full flex items-center justify-between gap-4 py-4 cursor-pointer hover:bg-[var(--accent-gold)]/5 ${
+                        isSelected ? 'px-2 -mx-2 bg-[var(--accent-gold)]/10 rounded-sm' : ''
                       }`}
                     >
-                      {card.name}
-                    </p>
-                    <p className="font-sans text-xs text-[var(--ink-muted)] truncate">
-                      {card.title}
-                    </p>
-                    <p className="font-serif italic text-sm text-[var(--ink-secondary)] opacity-85 leading-snug mt-0.5">
-                      {card.portraitQuirk}
-                    </p>
-                  </div>
-                </div>
-                <span
-                  className={`font-sans text-[11px] tracking-[0.16em] uppercase shrink-0 ${
-                    card.status === 'ready'
-                      ? 'text-[var(--accent-gold)] font-semibold'
-                      : 'text-[var(--ink-muted)] opacity-70'
-                  }`}
-                >
-                  {card.status === 'ready' ? 'Ready' : 'Queued'}
-                </span>
-              </li>
-            ))}
+                      {rowContent}
+                    </button>
+                  ) : (
+                    <div className="w-full flex items-center justify-between gap-4 py-4 opacity-75">
+                      {rowContent}
+                    </div>
+                  )}
+                </li>
+              );
+            })}
           </ol>
         </RevealOnScroll>
 
