@@ -70,42 +70,74 @@ function wrapSvgText(text: string, maxChars: number): string[] {
 export function ChocolateFrogCardView({ card }: { card: CardData }) {
   const [flipped, setFlipped] = useState(false);
   const [shownSide, setShownSide] = useState<'front' | 'back'>('front');
-  const [isTurning, setIsTurning] = useState(false);
+  const [flipPhase, setFlipPhase] = useState<'idle' | 'out' | 'in'>('idle');
+  const [flipDir, setFlipDir] = useState<1 | -1>(1);
+  const [turnToken, setTurnToken] = useState(0);
+  const [hoverTilt, setHoverTilt] = useState<{ active: boolean; px: number; py: number }>({
+    active: false,
+    px: 0.5,
+    py: 0.5,
+  });
   const [downloading, setDownloading] = useState<'front' | 'back' | null>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const frontSvgRef = useRef<SVGSVGElement>(null);
   const backSvgRef = useRef<SVGSVGElement>(null);
-  const swapTimerRef = useRef<number | null>(null);
-  const doneTimerRef = useRef<number | null>(null);
+  const timersRef = useRef<number[]>([]);
+
+  const clearFlipTimers = () => {
+    timersRef.current.forEach((id) => window.clearTimeout(id));
+    timersRef.current = [];
+  };
 
   useEffect(() => {
-    return () => {
-      if (swapTimerRef.current !== null) window.clearTimeout(swapTimerRef.current);
-      if (doneTimerRef.current !== null) window.clearTimeout(doneTimerRef.current);
-    };
+    return () => clearFlipTimers();
   }, []);
 
   const handleToggleFlip = () => {
+    if (flipPhase !== 'idle') return;
     const nextFlipped = !flipped;
     const nextSide: 'front' | 'back' = nextFlipped ? 'back' : 'front';
+    const dir: 1 | -1 = nextFlipped ? 1 : -1;
+
     if (
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
     ) {
       setFlipped(nextFlipped);
       setShownSide(nextSide);
-      setIsTurning(false);
+      setFlipPhase('idle');
       return;
     }
-    if (swapTimerRef.current !== null) window.clearTimeout(swapTimerRef.current);
-    if (doneTimerRef.current !== null) window.clearTimeout(doneTimerRef.current);
+
+    clearFlipTimers();
+    setHoverTilt({ active: false, px: 0.5, py: 0.5 });
     setFlipped(nextFlipped);
-    setIsTurning(true);
-    swapTimerRef.current = window.setTimeout(() => {
+    setFlipDir(dir);
+    setTurnToken((n) => n + 1);
+    setFlipPhase('out');
+
+    const t1 = window.setTimeout(() => {
       setShownSide(nextSide);
-      doneTimerRef.current = window.setTimeout(() => {
-        setIsTurning(false);
-      }, 220);
-    }, 180);
+      setFlipPhase('in');
+      const t2 = window.setTimeout(() => {
+        setFlipPhase('idle');
+      }, 390);
+      timersRef.current.push(t2);
+    }, 240);
+    timersRef.current.push(t1);
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (flipPhase !== 'idle' || !stageRef.current) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const rect = stageRef.current.getBoundingClientRect();
+    const px = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    const py = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+    setHoverTilt({ active: true, px, py });
+  };
+
+  const handlePointerLeave = () => {
+    setHoverTilt({ active: false, px: 0.5, py: 0.5 });
   };
 
   // Concentric upright pentagon rings
@@ -258,7 +290,7 @@ export function ChocolateFrogCardView({ card }: { card: CardData }) {
     [364, 152, 1.5], [436, 152, 1.5], [146, 336, 1.5], [654, 336, 1.5],
   ];
 
-  const bioLines = useMemo(() => wrapSvgText(card.bio, 46), [card.bio]);
+  const bioLines = useMemo(() => wrapSvgText(card.bio, 54), [card.bio]);
 
   const handleDownload = async (side: 'front' | 'back') => {
     const svgEl = side === 'front' ? frontSvgRef.current : backSvgRef.current;
@@ -539,19 +571,19 @@ export function ChocolateFrogCardView({ card }: { card: CardData }) {
 
             {/* Portrait Aperture inside Gothic Ogee Arch */}
             <g clipPath={`url(#${prefix}-aperture-clip)`}>
-              <rect x="244" y="188" width="312" height="444" fill="#130C1E" />
+              <rect x="244" y="188" width="312" height="444" fill="#0C0515" />
               {card.portraitPath ? (
                 <image
                   href={assetPath(card.portraitPath)}
-                  x="236"
-                  y="198"
-                  width="328"
-                  height="437"
+                  x="248"
+                  y="232"
+                  width="304"
+                  height="402"
                   preserveAspectRatio="xMidYMin slice"
                 />
               ) : null}
               <rect x="244" y="188" width="312" height="444" fill={g('arch-vignette')} />
-              <path d={aperturePath} fill="none" stroke="#0C0716" strokeWidth="6" opacity="0.58" />
+              <path d={aperturePath} fill="none" stroke="#0C0515" strokeWidth="6" opacity="0.58" />
             </g>
 
             {/* Ornate Gold Gothic Ogee Arch Frame */}
@@ -674,7 +706,6 @@ export function ChocolateFrogCardView({ card }: { card: CardData }) {
         ref={svgRef}
         viewBox="0 0 800 780"
         className="w-full h-full overflow-visible"
-        style={{ filter: 'drop-shadow(0 28px 46px rgba(10, 6, 26, 0.56))' }}
         role="img"
         aria-label={`${card.name} pentagonal Chocolate Frog collector card reverse`}
       >
@@ -683,7 +714,43 @@ export function ChocolateFrogCardView({ card }: { card: CardData }) {
           <path d={outerPath} fill="#2B1C63" />
           <g clipPath={`url(#${prefix}-field-clip)`}>
             <rect x="0" y="0" width="800" height="780" fill={g('sky')} />
-            <path d={guillochePath} fill="none" stroke="#E4C16B" strokeWidth="0.85" opacity="0.11" />
+            {/* Enriched banknote guilloché backdrop */}
+            <path d={guillochePath} fill="none" stroke="#E4C16B" strokeWidth="0.9" opacity="0.15" />
+
+            {/* Subtle spandrel constellation hairlines connecting the 5 stars */}
+            <g stroke="#E4C16B" strokeWidth="0.8" strokeDasharray="3 5" opacity="0.34" fill="none">
+              <path d="M 400,106 L 194,262 L 142,514 M 400,106 L 606,262 L 658,514" />
+            </g>
+
+            {/* Symmetrical curled Gothic corner flourishes inside outer spandrels */}
+            {[
+              { x: 400, y: 106, s: 1 },
+              { x: 194, y: 262, s: 0.85 },
+              { x: 606, y: 262, s: 0.85 },
+              { x: 142, y: 514, s: 0.85 },
+              { x: 658, y: 514, s: 0.85 },
+            ].map((sp, i) => (
+              <g key={`fl-${i}`} transform={`translate(${sp.x},${sp.y}) scale(${sp.s})`} opacity="0.78">
+                <path
+                  d="M -28,0 C -22,-10 -16,-14 -12,-6 M 28,0 C 22,-10 16,-14 12,-6"
+                  fill="none"
+                  stroke={g('gold-hi')}
+                  strokeWidth="1.25"
+                  strokeLinecap="round"
+                />
+                <circle cx="-31" cy="2" r="2" fill={g('gold-hi')} />
+                <circle cx="31" cy="2" r="2" fill={g('gold-hi')} />
+              </g>
+            ))}
+
+            {/* Small gilded 4-point sparkles scattered in outer indigo sky */}
+            {[
+              [318, 128, 6], [482, 128, 6], [116, 336, 7], [684, 336, 7],
+              [122, 434, 5], [678, 434, 5], [176, 616, 6], [624, 616, 6],
+              [262, 694, 5], [538, 694, 5], [400, 62, 5],
+            ].map(([sx, sy, sr], idx) => (
+              <path key={`spk-${idx}`} d={starPath(sx, sy, sr, sr * 0.3, 4, 0)} fill={g('gold-hi')} opacity="0.75" />
+            ))}
 
             {/* Five crimson-gold stars in the outer spandrels */}
             {[
@@ -693,7 +760,7 @@ export function ChocolateFrogCardView({ card }: { card: CardData }) {
               [142, 514, 15],
               [658, 514, 15],
             ].map(([sx, sy, sr], idx) => (
-              <path key={idx} d={starPath(sx, sy, sr, sr * 0.42, 5)} fill={g('frog-crimson')} stroke={g('gold-main')} strokeWidth="1.2" />
+              <path key={idx} d={starPath(sx, sy, sr, sr * 0.42, 5)} fill={g('frog-crimson')} stroke={g('gold-main')} strokeWidth="1.35" />
             ))}
 
             {/* Spacious multi-lobed gold biography cartouche */}
@@ -710,10 +777,10 @@ export function ChocolateFrogCardView({ card }: { card: CardData }) {
                 'C 166,296 228,240 318,232 ' +
                 'C 320,192 348,152 400,152 Z'
               }
-              fill="#1C1245"
-              fillOpacity="0.90"
+              fill="#1A1142"
+              fillOpacity="0.93"
               stroke={g('gold-main')}
-              strokeWidth="4.2"
+              strokeWidth="4.4"
             />
             <path
               d={
@@ -730,54 +797,126 @@ export function ChocolateFrogCardView({ card }: { card: CardData }) {
               }
               fill="none"
               stroke={g('gold-hi')}
-              strokeWidth="1.2"
-              opacity="0.72"
+              strokeWidth="1.25"
+              opacity="0.78"
+            />
+            {/* Fine dotted pearl-bead trace inside the cartouche moulding */}
+            <path
+              d={
+                'M 400,170 ' +
+                'C 438,170 462,204 464,244 ' +
+                'C 550,252 608,304 606,374 ' +
+                'C 636,416 622,490 574,536 ' +
+                'C 580,594 522,648 458,642 ' +
+                'C 426,668 374,668 342,642 ' +
+                'C 278,648 220,594 226,536 ' +
+                'C 178,490 164,416 194,374 ' +
+                'C 192,304 250,252 336,244 ' +
+                'C 338,204 362,170 400,170 Z'
+              }
+              fill="none"
+              stroke="#EED38C"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeDasharray="0.8 7.5"
+              opacity="0.58"
             />
 
-            {/* Ornamental corner gold studs around cartouche lobes */}
-            {[[318, 232], [482, 232], [168, 374], [632, 374], [204, 554], [596, 554], [330, 668], [470, 668]].map(([bx, by], i) => (
-              <circle key={i} cx={bx} cy={by} r="10.5" fill={g('gold-main')} stroke="#5E4012" strokeWidth="1.3" />
-            ))}
-
-            {/* Leaping Crimson-Gold Chocolate Frog Crest */}
-            <g transform="translate(400,222) scale(0.95)">
-              {/* Rear bent legs */}
-              <path d="M -14,8 C -26,12 -32,20 -26,28 C -21,34 -16,28 -20,23 C -22,20 -18,16 -10,13 Z" fill={g('frog-crimson')} stroke={g('gold-hi')} strokeWidth="1.4" />
-              <path d="M 14,8 C 26,12 32,20 26,28 C 21,34 16,28 20,23 C 22,20 18,16 10,13 Z" fill={g('frog-crimson')} stroke={g('gold-hi')} strokeWidth="1.4" />
-              {/* Front outstretched arms */}
-              <path d="M -13,-8 C -22,-16 -30,-16 -33,-9 C -34,-6 -29,-5 -25,-8 C -22,-10 -18,-8 -13,-3 Z" fill={g('frog-crimson')} stroke={g('gold-hi')} strokeWidth="1.4" />
-              <path d="M 13,-8 C 22,-16 30,-16 33,-9 C 34,-6 29,-5 25,-8 C 22,-10 18,-8 13,-3 Z" fill={g('frog-crimson')} stroke={g('gold-hi')} strokeWidth="1.4" />
-              {/* Torso & head */}
-              <path d="M 0,-28 C 11,-28 17,-18 16,-4 C 15,8 9,17 0,18 C -9,17 -15,8 -16,-4 C -17,-18 -11,-28 0,-28 Z" fill={g('frog-crimson')} stroke={g('gold-hi')} strokeWidth="1.6" />
-              <path d="M 0,-18 C 5,-10 5,4 0,12 C -5,4 -5,-10 0,-18 Z" fill={g('gold-hi')} opacity="0.24" />
-              <circle cx="-7" cy="-18" r="2.6" fill="#FFF0BC" stroke="#5E4012" strokeWidth="0.6" />
-              <circle cx="7" cy="-18" r="2.6" fill="#FFF0BC" stroke="#5E4012" strokeWidth="0.6" />
+            {/* Subtle recessed astrolabe / starburst watermark behind bio */}
+            <g transform="translate(400,455)" opacity="0.065" stroke="#F4DC94" fill="none">
+              <circle cx="0" cy="0" r="108" strokeWidth="1.2" />
+              <circle cx="0" cy="0" r="88" strokeWidth="0.9" strokeDasharray="3 5" />
+              <circle cx="0" cy="0" r="62" strokeWidth="1.1" />
+              {Array.from({ length: 16 }).map((_, i) => {
+                const a = (i / 16) * Math.PI * 2;
+                return (
+                  <line
+                    key={i}
+                    x1={(Math.cos(a) * 28).toFixed(1)}
+                    y1={(Math.sin(a) * 28).toFixed(1)}
+                    x2={(Math.cos(a) * 108).toFixed(1)}
+                    y2={(Math.sin(a) * 108).toFixed(1)}
+                    strokeWidth={i % 2 === 0 ? '1' : '0.6'}
+                  />
+                );
+              })}
+              <path d={starPath(0, 0, 52, 20, 8, -90)} strokeWidth="1.2" />
             </g>
 
+            {/* Ornamental corner gold studs with small recessed rings */}
+            {[[318, 232], [482, 232], [168, 374], [632, 374], [204, 554], [596, 554], [330, 668], [470, 668]].map(([bx, by], i) => (
+              <g key={i}>
+                <circle cx={bx} cy={by} r="11" fill={g('gold-main')} stroke="#5E4012" strokeWidth="1.35" />
+                <circle cx={bx} cy={by} r="6.2" fill="none" stroke="#5E4012" strokeWidth="0.8" opacity="0.65" />
+                <circle cx={bx} cy={by} r="2.2" fill="#FFF0BC" />
+              </g>
+            ))}
+
+            {/* Beaded gold Honeydukes medallion with radiating sunburst */}
+            <g transform="translate(400,218)">
+              <circle cx="0" cy="0" r="42" fill="#231654" stroke={g('gold-main')} strokeWidth="2.4" />
+              <circle cx="0" cy="0" r="36" fill="none" stroke={g('gold-hi')} strokeWidth="1" strokeDasharray="1.5 4.2" opacity="0.85" />
+              {Array.from({ length: 12 }).map((_, i) => {
+                const a = (i / 12) * Math.PI * 2;
+                return (
+                  <line
+                    key={i}
+                    x1={(Math.cos(a) * 18).toFixed(1)}
+                    y1={(Math.sin(a) * 18).toFixed(1)}
+                    x2={(Math.cos(a) * 33).toFixed(1)}
+                    y2={(Math.sin(a) * 33).toFixed(1)}
+                    stroke="#F4DC94"
+                    strokeWidth="0.8"
+                    opacity="0.32"
+                  />
+                );
+              })}
+
+              {/* Leaping Crimson-Gold Chocolate Frog Crest */}
+              <g transform="translate(0,2) scale(0.86)">
+                <path d="M -14,8 C -26,12 -32,20 -26,28 C -21,34 -16,28 -20,23 C -22,20 -18,16 -10,13 Z" fill={g('frog-crimson')} stroke={g('gold-hi')} strokeWidth="1.4" />
+                <path d="M 14,8 C 26,12 32,20 26,28 C 21,34 16,28 20,23 C 22,20 18,16 10,13 Z" fill={g('frog-crimson')} stroke={g('gold-hi')} strokeWidth="1.4" />
+                <path d="M -13,-8 C -22,-16 -30,-16 -33,-9 C -34,-6 -29,-5 -25,-8 C -22,-10 -18,-8 -13,-3 Z" fill={g('frog-crimson')} stroke={g('gold-hi')} strokeWidth="1.4" />
+                <path d="M 13,-8 C 22,-16 30,-16 33,-9 C 34,-6 29,-5 25,-8 C 22,-10 18,-8 13,-3 Z" fill={g('frog-crimson')} stroke={g('gold-hi')} strokeWidth="1.4" />
+                <path d="M 0,-28 C 11,-28 17,-18 16,-4 C 15,8 9,17 0,18 C -9,17 -15,8 -16,-4 C -17,-18 -11,-28 0,-28 Z" fill={g('frog-crimson')} stroke={g('gold-hi')} strokeWidth="1.6" />
+                <path d="M 0,-18 C 5,-10 5,4 0,12 C -5,4 -5,-10 0,-18 Z" fill={g('gold-hi')} opacity="0.24" />
+                <circle cx="-7" cy="-18" r="2.6" fill="#FFF0BC" stroke="#5E4012" strokeWidth="0.6" />
+                <circle cx="7" cy="-18" r="2.6" fill="#FFF0BC" stroke="#5E4012" strokeWidth="0.6" />
+              </g>
+            </g>
+
+            {/* Engraved Honeydukes Scroll Banner */}
+            <g transform="translate(400,279)">
+              <path
+                d="M -94,-11 L 94,-11 L 106,0 L 94,11 L -94,11 L -106,0 Z"
+                fill="#241654"
+                stroke={g('gold-main')}
+                strokeWidth="1.35"
+              />
+              <path d={starPath(-88, 0, 3.6, 1.5, 4, 0)} fill={g('gold-hi')} />
+              <path d={starPath(88, 0, 3.6, 1.5, 4, 0)} fill={g('gold-hi')} />
+              <text
+                x="0"
+                y="4.8"
+                textAnchor="middle"
+                fill={g('gold-hi')}
+                fontFamily="Cinzel, Cormorant Garamond, Georgia, serif"
+                fontSize="13.5"
+                fontWeight="700"
+                letterSpacing="4.6"
+              >
+                HONEYDUKES
+              </text>
+            </g>
+
+            {/* Character Display Title & Distinction */}
             <text
               x="400"
-              y="278"
+              y="334"
               textAnchor="middle"
               fill={g('gold-hi')}
               fontFamily="Cinzel, Cormorant Garamond, Georgia, serif"
-              fontSize="16"
-              fontWeight="700"
-              letterSpacing="5"
-            >
-              HONEYDUKES
-            </text>
-
-            <line x1="264" y1="296" x2="386" y2="296" stroke={g('gold-main')} strokeWidth="1" opacity="0.7" />
-            <path d={starPath(400, 296, 5.5, 2.2, 4, 0)} fill={g('gold-hi')} />
-            <line x1="414" y1="296" x2="536" y2="296" stroke={g('gold-main')} strokeWidth="1" opacity="0.7" />
-
-            <text
-              x="400"
-              y="344"
-              textAnchor="middle"
-              fill={g('gold-hi')}
-              fontFamily="Cinzel, Cormorant Garamond, Georgia, serif"
-              fontSize="30"
+              fontSize="29"
               fontWeight="700"
               letterSpacing="0.8"
             >
@@ -786,45 +925,93 @@ export function ChocolateFrogCardView({ card }: { card: CardData }) {
 
             <text
               x="400"
-              y="372"
+              y="360"
               textAnchor="middle"
-              fill="#DFC78B"
+              fill="#E5CD92"
               fontFamily="Cormorant Garamond, Georgia, serif"
-              fontSize="16.5"
+              fontSize="16"
               fontStyle="italic"
               letterSpacing="0.6"
             >
-              {`${card.years}  ·  Card No. ${card.number}`}
+              {card.distinction}
             </text>
 
+            {/* Ornamental divider */}
+            <line x1="258" y1="378" x2="386" y2="378" stroke={g('gold-main')} strokeWidth="1" opacity="0.72" />
+            <path d={starPath(400, 378, 5, 2, 4, 0)} fill={g('gold-hi')} />
+            <line x1="414" y1="378" x2="542" y2="378" stroke={g('gold-main')} strokeWidth="1" opacity="0.72" />
+
+            {/* Well-spaced biography copy */}
             <text
               x="400"
-              y="412"
+              y="404"
               textAnchor="middle"
-              fill="#F4E9D2"
+              fill="#F5EBD6"
               fontFamily="Cormorant Garamond, Georgia, serif"
-              fontSize="19"
+              fontSize="16.5"
               fontWeight="500"
             >
               {bioLines.map((line, i) => (
-                <tspan key={i} x="400" dy={i === 0 ? 0 : 25.5}>
+                <tspan key={i} x="400" dy={i === 0 ? 0 : 21.5}>
                   {line}
                 </tspan>
               ))}
             </text>
 
+            {/* 3-Column Micro-Engraved Collector Ledger */}
+            <g transform="translate(0,542)">
+              <line x1="252" y1="0" x2="548" y2="0" stroke={g('gold-main')} strokeWidth="1.05" opacity="0.7" />
+              <line x1="252" y1="48" x2="548" y2="48" stroke={g('gold-main')} strokeWidth="1.05" opacity="0.7" />
+              <line x1="350" y1="7" x2="350" y2="41" stroke={g('gold-main')} strokeWidth="0.9" opacity="0.52" />
+              <line x1="450" y1="7" x2="450" y2="41" stroke={g('gold-main')} strokeWidth="0.9" opacity="0.52" />
+
+              {[
+                { x: 301, label: 'HOUSE', value: card.house },
+                { x: 400, label: 'PATRONUS', value: card.patronus },
+                { x: 499, label: 'ERA', value: card.years },
+              ].map((col) => (
+                <g key={col.label}>
+                  <text
+                    x={col.x}
+                    y="16.5"
+                    textAnchor="middle"
+                    fill="#D4B365"
+                    fontFamily="Cinzel, Cormorant Garamond, Georgia, serif"
+                    fontSize="8.8"
+                    fontWeight="600"
+                    letterSpacing="2"
+                    opacity="0.9"
+                  >
+                    {col.label}
+                  </text>
+                  <text
+                    x={col.x}
+                    y="36.5"
+                    textAnchor="middle"
+                    fill="#F5EBD6"
+                    fontFamily="Cormorant Garamond, Georgia, serif"
+                    fontSize="14.5"
+                    fontWeight="600"
+                  >
+                    {col.value}
+                  </text>
+                </g>
+              ))}
+            </g>
+
+            {/* Footer Legend */}
             <text
               x="400"
-              y="632"
+              y="620"
               textAnchor="middle"
-              fill="#D4B56C"
+              fill="#D9BC73"
               fontFamily="Cinzel, Cormorant Garamond, Georgia, serif"
-              fontSize="11.5"
+              fontSize="9.5"
               fontWeight="600"
-              letterSpacing="3.4"
-              opacity="0.85"
+              letterSpacing="2.2"
+              opacity="0.9"
             >
-              FAMOUS WITCHES &amp; WIZARDS
+              {`FAMOUS WITCHES & WIZARDS · NO. ${card.number}`}
             </text>
           </g>
 
@@ -836,12 +1023,43 @@ export function ChocolateFrogCardView({ card }: { card: CardData }) {
 
   const inactiveSide: 'front' | 'back' = shownSide === 'front' ? 'back' : 'front';
 
+  // Resting tactile hover tilt (when idle) + pure-CSS continuous physical turn keyframes
+  const hoverRx = hoverTilt.active ? (0.5 - hoverTilt.py) * 11 : 0;
+  const hoverRy = hoverTilt.active ? (hoverTilt.px - 0.5) * 11 : 0;
+
+  const flipAnimClass =
+    flipPhase === 'out'
+      ? flipDir === 1
+        ? 'cf-flip-out-fwd'
+        : 'cf-flip-out-rev'
+      : flipPhase === 'in'
+        ? flipDir === 1
+          ? 'cf-flip-in-fwd'
+          : 'cf-flip-in-rev'
+        : '';
+
+  const idleTransform = `perspective(1400px) rotateX(${hoverRx.toFixed(2)}deg) rotateY(${hoverRy.toFixed(2)}deg) scale(1)`;
+  const idleTransition = hoverTilt.active
+    ? 'transform 90ms ease-out'
+    : 'transform 380ms cubic-bezier(0.22, 1, 0.36, 1)';
+  const idleShadow = hoverTilt.active
+    ? `drop-shadow(${((0.5 - hoverTilt.px) * 18).toFixed(1)}px ${(26 + (0.5 - hoverTilt.py) * 12).toFixed(1)}px 44px rgba(10, 6, 26, 0.58))`
+    : 'drop-shadow(0 28px 46px rgba(10, 6, 26, 0.56))';
+
+  // Subtle warm metallic glare sweep clipped strictly to the upright pentagon
+  const glareClip = `polygon(${outerVerts
+    .map((p) => `${((p.x / 800) * 100).toFixed(2)}% ${((p.y / 780) * 100).toFixed(2)}%`)
+    .join(', ')})`;
+
   return (
     <div className="flex flex-col items-center gap-6">
-      {/* WebKit/Safari-safe midpoint flip stage (zero preserve-3d mirroring bleed-through) */}
+      {/* Continuous physical 3D turn stage (zero preserve-3d WebKit mirroring) */}
       <div
+        ref={stageRef}
         className="w-full max-w-[460px] sm:max-w-[500px] aspect-[800/780] cursor-pointer select-none"
         onClick={handleToggleFlip}
+        onPointerMove={handlePointerMove}
+        onPointerLeave={handlePointerLeave}
         role="button"
         tabIndex={0}
         aria-label={`Flip ${card.name} Chocolate Frog trading card to view ${flipped ? 'front portrait' : 'reverse biography'}`}
@@ -853,17 +1071,34 @@ export function ChocolateFrogCardView({ card }: { card: CardData }) {
         }}
       >
         <div
-          className="w-full h-full motion-reduce:transition-none"
-          style={{
-            transform: isTurning
-              ? 'perspective(1200px) rotateY(88deg) scale(0.97)'
-              : 'perspective(1200px) rotateY(0deg) scale(1)',
-            transition: isTurning
-              ? 'transform 180ms cubic-bezier(0.4, 0, 1, 1)'
-              : 'transform 220ms cubic-bezier(0, 0, 0.2, 1)',
-          }}
+          className={`relative w-full h-full motion-reduce:transition-none motion-reduce:animate-none ${flipAnimClass}`}
+          style={
+            flipPhase === 'idle'
+              ? {
+                  transform: idleTransform,
+                  transition: idleTransition,
+                  filter: idleShadow,
+                  willChange: 'transform, filter',
+                }
+              : { willChange: 'transform, filter' }
+          }
         >
           {renderCard(shownSide)}
+
+          {/* Warm antique-gold directional light sheen during card flip */}
+          <div
+            key={turnToken}
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-0 ${flipPhase !== 'idle' ? 'cf-glare-active' : 'opacity-0'}`}
+            style={{
+              clipPath: glareClip,
+              WebkitClipPath: glareClip,
+              background:
+                'linear-gradient(112deg, transparent 22%, rgba(255, 238, 184, 0.28) 44%, rgba(255, 248, 224, 0.58) 50%, rgba(226, 188, 96, 0.22) 56%, transparent 78%)',
+              backgroundSize: '220% 100%',
+              mixBlendMode: 'screen',
+            }}
+          />
         </div>
       </div>
 
