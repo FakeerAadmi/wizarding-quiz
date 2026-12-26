@@ -299,7 +299,7 @@ export function ChocolateFrogCardView({ card }: { card: CardData }) {
     try {
       await downloadSvgAsPng(
         svgEl,
-        `chocolate-frog-${card.number}-${card.id}-${side}.png`,
+        `chocolate-frog-${card.cardNumber}-${card.id}-${side}.png`,
         1600,
         1560
       );
@@ -692,7 +692,7 @@ export function ChocolateFrogCardView({ card }: { card: CardData }) {
               letterSpacing="4"
               opacity="0.94"
             >
-              {`NO. ${card.number}  ·  ${card.years.toUpperCase()}`}
+              {`#${card.cardNumber}  ·  ${card.years.toUpperCase()}`}
             </text>
 
             {renderPentagonFrame()}
@@ -1011,7 +1011,7 @@ export function ChocolateFrogCardView({ card }: { card: CardData }) {
               letterSpacing="2.2"
               opacity="0.9"
             >
-              {`FAMOUS WITCHES & WIZARDS · NO. ${card.number}`}
+              {`FAMOUS WITCHES & WIZARDS · #${card.cardNumber}`}
             </text>
           </g>
 

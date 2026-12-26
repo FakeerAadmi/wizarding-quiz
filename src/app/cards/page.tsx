@@ -1,28 +1,67 @@
 'use client';
 
-import React, { useMemo, useRef, useState } from 'react';
-import { CHOCOLATE_FROG_CARDS, RARITY_META } from '@/data/chocolateFrogCards';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  RARITY_META,
+  type CardRarity,
+  type ChocolateFrogCard,
+} from '@/data/chocolateFrogCards';
+import {
+  fetchChocolateFrogCards,
+  filterAndSortCards,
+  getLocalCards,
+  type CardSortBy,
+} from '@/lib/cardsDb';
 import { ChocolateFrogCardView } from '@/components/ChocolateFrogCard';
 import { PageHero } from '@/components/PageHero';
 import { PageLoreSection } from '@/components/PageLoreSection';
 import { RevealOnScroll } from '@/components/RevealOnScroll';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-export default function CardsPage() {
-  const readyCards = useMemo(
-    () => CHOCOLATE_FROG_CARDS.filter((c) => c.status === 'ready'),
-    []
-  );
-  const queuedCount = CHOCOLATE_FROG_CARDS.length - readyCards.length;
+const RARITY_FILTERS: Array<{ value: 'all' | CardRarity; label: string }> = [
+  { value: 'all', label: 'All' },
+  { value: 'common', label: RARITY_META.common.label },
+  { value: 'uncommon', label: RARITY_META.uncommon.label },
+  { value: 'rare', label: RARITY_META.rare.label },
+  { value: 'ultra_rare', label: RARITY_META.ultra_rare.label },
+];
 
-  const [selectedId, setSelectedId] = useState(readyCards[0].id);
+export default function CardsPage() {
+  const [cards, setCards] = useState<ChocolateFrogCard[]>(() => getLocalCards());
+  const [rarityFilter, setRarityFilter] = useState<'all' | CardRarity>('all');
+  const [sortBy, setSortBy] = useState<CardSortBy>('illustrated');
+  const [selectedId, setSelectedId] = useState<string>('albus-dumbledore');
   const stageRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetchChocolateFrogCards().then((loaded) => {
+      if (active && loaded.length > 0) setCards(loaded);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const readyCards = useMemo(
+    () =>
+      cards
+        .filter((c) => c.status === 'ready')
+        .sort((a, b) => a.cardNumber - b.cardNumber),
+    [cards]
+  );
+  const queuedCount = cards.length - readyCards.length;
+
+  const displayedCards = useMemo(
+    () => filterAndSortCards(cards, { rarity: rarityFilter, sortBy }),
+    [cards, rarityFilter, sortBy]
+  );
 
   const selectedIndex = Math.max(
     0,
     readyCards.findIndex((c) => c.id === selectedId)
   );
-  const selected = readyCards[selectedIndex];
+  const selected = readyCards[selectedIndex] ?? cards[0];
   const rarity = RARITY_META[selected.rarity];
 
   const selectCard = (id: string, shouldScroll = false) => {
@@ -63,9 +102,7 @@ export default function CardsPage() {
             <div className="space-y-3 border-b border-[var(--border-subtle)] pb-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <p className="font-sans text-xs tracking-[0.2em] uppercase text-[var(--ink-muted)] inline-flex items-center gap-2.5">
-                  <span>
-                    Card No. {selected.number} of {CHOCOLATE_FROG_CARDS.length}
-                  </span>
+                  <span>Card #{selected.cardNumber}</span>
                   <span aria-hidden="true" className="opacity-40">·</span>
                   <span
                     className="inline-flex items-center gap-1.5 font-semibold"
@@ -106,6 +143,9 @@ export default function CardsPage() {
               <p className="font-serif italic text-xl text-[var(--ink-secondary)]">
                 {selected.title}
               </p>
+              <p className="font-sans text-xs text-[var(--ink-muted)] leading-relaxed pt-1">
+                {selected.rarityLore}
+              </p>
             </div>
 
             <p className="font-serif text-lg leading-relaxed text-[var(--ink-secondary)]">
@@ -132,12 +172,12 @@ export default function CardsPage() {
           </div>
         </section>
 
-        {/* Minimalist Two-Column 16-Card Series Index */}
+        {/* Minimalist Two-Column Scalable Card Database Index */}
         <RevealOnScroll className="border-t border-[var(--border-subtle)] pt-14 space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-2">
               <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[var(--ink-primary)]">
-                The Sixteen-Card Series
+                Card Catalogue
               </h2>
               <p className="font-serif text-lg text-[var(--ink-secondary)] max-w-2xl">
                 Select any illustrated card below to inspect its portrait, reverse biography, and
@@ -149,8 +189,66 @@ export default function CardsPage() {
             </p>
           </div>
 
+          {/* Minimal Rarity Filter & Sort Strip */}
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4 no-print">
+            <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter cards by rarity">
+              {RARITY_FILTERS.map((f) => {
+                const active = rarityFilter === f.value;
+                const dotColor =
+                  f.value === 'all' ? undefined : RARITY_META[f.value].dotColor;
+                return (
+                  <button
+                    key={f.value}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setRarityFilter(f.value)}
+                    className={`rounded-full px-3.5 py-1.5 font-sans text-xs tracking-[0.1em] uppercase inline-flex items-center gap-1.5 border cursor-pointer ${
+                      active
+                        ? 'border-[var(--accent-gold)] text-[var(--ink-primary)] bg-[var(--accent-gold)]/12 font-semibold'
+                        : 'border-[var(--border-subtle)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
+                    }`}
+                  >
+                    {dotColor && (
+                      <span
+                        className="h-1.5 w-1.5 rounded-full"
+                        style={{ backgroundColor: dotColor }}
+                        aria-hidden="true"
+                      />
+                    )}
+                    {f.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="inline-flex items-center gap-2 font-sans text-xs text-[var(--ink-muted)]">
+              <span className="tracking-[0.12em] uppercase">Sort:</span>
+              {(
+                [
+                  { value: 'illustrated', label: 'Illustrated' },
+                  { value: 'number', label: 'Card #' },
+                  { value: 'rarity', label: 'Rarity' },
+                ] as Array<{ value: CardSortBy; label: string }>
+              ).map((opt) => (
+                <button
+                  key={opt.value}
+                  type="button"
+                  onClick={() => setSortBy(opt.value)}
+                  className={`px-2 py-1 rounded cursor-pointer ${
+                    sortBy === opt.value
+                      ? 'text-[var(--accent-gold)] font-semibold underline underline-offset-4'
+                      : 'hover:text-[var(--ink-primary)]'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
           <ol className="grid grid-cols-1 md:grid-cols-2 gap-x-14">
-            {CHOCOLATE_FROG_CARDS.map((card) => {
+            {displayedCards.map((card) => {
               const cardRarity = RARITY_META[card.rarity];
               const isReady = card.status === 'ready';
               const isSelected = card.id === selected.id;
@@ -158,8 +256,8 @@ export default function CardsPage() {
               const rowContent = (
                 <>
                   <div className="flex items-baseline gap-4 min-w-0 text-left">
-                    <span className="font-sans text-xs tracking-[0.14em] text-[var(--accent-gold)] w-7 shrink-0">
-                      {card.number}
+                    <span className="font-sans text-xs tracking-[0.08em] text-[var(--accent-gold)] w-9 shrink-0 font-semibold">
+                      #{card.cardNumber}
                     </span>
                     <div className="min-w-0">
                       <p
@@ -242,7 +340,7 @@ export default function CardsPage() {
             },
             {
               label: 'Ron’s Collection',
-              text: 'By his first year at Hogwarts, Ron Weasley had amassed roughly five hundred cards, still hoping to track down elusive portraits of Agrippa and Ptolemy.',
+              text: 'By his first year at Hogwarts, Ron Weasley had amassed roughly five hundred cards, still hoping to track down elusive portraits of Agrippa and Ptolemy—while already owning about six Dumbledores.',
             },
             {
               label: 'Honeydukes Origins',

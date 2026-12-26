@@ -1,19 +1,21 @@
-export type CardRarity = 'founders' | 'legendary' | 'rare' | 'uncommon';
+import rawCards from './chocolateFrogCards.json';
+
+export type CardRarity = 'common' | 'uncommon' | 'rare' | 'ultra_rare';
 
 export const RARITY_META: Record<
   CardRarity,
   { label: string; color: string; dotColor: string; order: number }
 > = {
-  founders: {
-    label: 'Founder’s Relic',
-    color: 'light-dark(#9A6B12, #F0C65E)',
-    dotColor: 'light-dark(#B88218, #F0C65E)',
+  common: {
+    label: 'Common',
+    color: 'light-dark(#8C6214, #D9B066)',
+    dotColor: 'light-dark(#A6761C, #D9B066)',
     order: 0,
   },
-  legendary: {
-    label: 'Order of Merlin',
-    color: 'light-dark(#9E1D2F, #F06D7E)',
-    dotColor: 'light-dark(#B82438, #F06D7E)',
+  uncommon: {
+    label: 'Uncommon',
+    color: 'light-dark(#1B6B4A, #52CC94)',
+    dotColor: 'light-dark(#228058, #52CC94)',
     order: 1,
   },
   rare: {
@@ -22,17 +24,17 @@ export const RARITY_META: Record<
     dotColor: 'light-dark(#265EB0, #6DAEFF)',
     order: 2,
   },
-  uncommon: {
-    label: 'Uncommon',
-    color: 'light-dark(#1B6B4A, #52CC94)',
-    dotColor: 'light-dark(#228058, #52CC94)',
+  ultra_rare: {
+    label: 'Ultra Rare',
+    color: 'light-dark(#9E1D2F, #F06D7E)',
+    dotColor: 'light-dark(#B82438, #F06D7E)',
     order: 3,
   },
 };
 
 export interface ChocolateFrogCard {
   id: string;
-  number: string;
+  cardNumber: number;
   name: string;
   years: string;
   title: string;
@@ -40,6 +42,7 @@ export interface ChocolateFrogCard {
   distinction: string;
   patronus: string;
   rarity: CardRarity;
+  rarityLore: string;
   portraitQuirk: string;
   bio: string;
   notableFacts: string[];
@@ -48,287 +51,4 @@ export interface ChocolateFrogCard {
   status: 'ready' | 'queued';
 }
 
-export const CHOCOLATE_FROG_CARDS: ChocolateFrogCard[] = [
-  {
-    id: 'albus-dumbledore',
-    number: '01',
-    name: 'Albus Dumbledore',
-    years: '1881 – 1997',
-    title: 'Headmaster of Hogwarts School of Witchcraft and Wizardry',
-    house: 'Gryffindor',
-    distinction: 'Order of Merlin, First Class',
-    patronus: 'Phoenix',
-    rarity: 'legendary',
-    portraitQuirk:
-      'Sidelong twinkling glance over half-moon spectacles, one arched brow, and a wry knowing smirk beneath his moustache.',
-    bio: 'Considered by many the greatest wizard of modern times, Professor Dumbledore is particularly famous for his defeat of the dark wizard Grindelwald in 1945, for the discovery of the twelve uses of dragon’s blood, and for his work on alchemy with his partner, Nicolas Flamel. He enjoys chamber music and tenpin bowling.',
-    notableFacts: [
-      'Awarded Order of Merlin, First Class',
-      'Chief Warlock of the Wizengamot & Supreme Mugwump',
-      'Former Professor of Transfiguration at Hogwarts',
-      'Known for keeping a phoenix companion named Fawkes',
-    ],
-    portraitPath: '/cards/portraits/albus-dumbledore.jpg',
-    accentHex: '#C9A24B',
-    status: 'ready',
-  },
-  {
-    id: 'harry-potter',
-    number: '02',
-    name: 'Harry Potter',
-    years: 'b. 1980',
-    title: 'The Boy Who Lived',
-    house: 'Gryffindor',
-    distinction: 'The Boy Who Lived',
-    patronus: 'Stag',
-    rarity: 'legendary',
-    portraitQuirk:
-      'Skeptical half-smirk, untidy raven hair parting over the lightning scar, crooked round glasses, and a faint Golden Snitch glint.',
-    bio: 'Famous across the wizarding world from infancy, later noted as the youngest Seeker in a century, Triwizard Champion, and leader of Dumbledore’s Army.',
-    notableFacts: ['Gryffindor House', 'Stag Patronus', 'Holly & phoenix feather wand'],
-    accentHex: '#A62C37',
-    status: 'queued',
-  },
-  {
-    id: 'hermione-granger',
-    number: '03',
-    name: 'Hermione Granger',
-    years: 'b. 1979',
-    title: 'Witch & Co-Founder of Dumbledore’s Army',
-    house: 'Gryffindor',
-    distinction: 'Brightest Witch of Her Age',
-    patronus: 'Otter',
-    rarity: 'rare',
-    portraitQuirk:
-      'Exasperated raised-eyebrow side-eye, wild chestnut curls, sharp knowing look, holding an open leather-bound spellbook.',
-    bio: 'Celebrated for her prodigious grasp of spellwork, ancient runes, and potion-making, as well as her advocacy for the rights of magical creatures.',
-    notableFacts: ['Gryffindor House', 'Otter Patronus', 'Vine & dragon heartstring wand'],
-    portraitPath: '/cards/portraits/hermione-granger.jpg',
-    accentHex: '#A62C37',
-    status: 'ready',
-  },
-  {
-    id: 'ron-weasley',
-    number: '04',
-    name: 'Ron Weasley',
-    years: 'b. 1980',
-    title: 'Master of Wizard’s Chess & Gryffindor Keeper',
-    house: 'Gryffindor',
-    distinction: 'Keeper & Chess Tactician',
-    patronus: 'Jack Russell Terrier',
-    rarity: 'uncommon',
-    portraitQuirk:
-      'Lopsided amused grin and freckled sidelong glance, windblown ginger hair, maroon knitted ‘R’ collar, and a chess knight silhouette.',
-    bio: 'Renowned for his tactical brilliance on the enchanted chessboard, steadfast loyalty, and impressive collection of roughly five hundred Chocolate Frog cards.',
-    notableFacts: ['Gryffindor House', 'Jack Russell Terrier Patronus', 'Missing Agrippa & Ptolemy'],
-    portraitPath: '/cards/portraits/ron-weasley.jpg',
-    accentHex: '#A62C37',
-    status: 'ready',
-  },
-  {
-    id: 'godric-gryffindor',
-    number: '05',
-    name: 'Godric Gryffindor',
-    years: 'c. 10th century',
-    title: 'Founder of Gryffindor House',
-    house: 'Gryffindor',
-    distinction: 'Hogwarts Founder',
-    patronus: 'Historic Era',
-    rarity: 'founders',
-    portraitQuirk:
-      'Bold jovial grin with leonine pride, tousled auburn hair and beard, resting a hand by a ruby-studded silver pommel.',
-    bio: 'One of the four founders of Hogwarts, celebrated as the most accomplished duellist of his age and remembered for his ruby-encrusted goblin-silver sword.',
-    notableFacts: ['Original owner of the Sorting Hat', 'Born in Godric’s Hollow', 'Valued daring & chivalry'],
-    portraitPath: '/cards/portraits/godric-gryffindor.jpg',
-    accentHex: '#A62C37',
-    status: 'ready',
-  },
-  {
-    id: 'rowena-ravenclaw',
-    number: '06',
-    name: 'Rowena Ravenclaw',
-    years: 'c. 10th century',
-    title: 'Founder of Ravenclaw House',
-    house: 'Ravenclaw',
-    distinction: 'Hogwarts Founder',
-    patronus: 'Historic Era',
-    rarity: 'founders',
-    portraitQuirk:
-      'Cool, sharp sidelong appraisal with a faint enigmatic smile beneath the silver sapphire-set eagle diadem.',
-    bio: 'Renowned for her keen intellect and creativity, said to have conceived the ever-shifting floor plan of Hogwarts and forged the fabled wisdom-granting diadem.',
-    notableFacts: ['Hailed from the Scottish glens', 'Eagle heraldic emblem', 'Valued wit & learning'],
-    portraitPath: '/cards/portraits/rowena-ravenclaw.jpg',
-    accentHex: '#2C5697',
-    status: 'ready',
-  },
-  {
-    id: 'helga-hufflepuff',
-    number: '07',
-    name: 'Helga Hufflepuff',
-    years: 'c. 10th century',
-    title: 'Founder of Hufflepuff House',
-    house: 'Hufflepuff',
-    distinction: 'Hogwarts Founder',
-    patronus: 'Historic Era',
-    rarity: 'founders',
-    portraitQuirk:
-      'Warm rosy-cheeked chuckle with crinkling kind eyes, braided hair, holding the gleaming two-handled badger cup.',
-    bio: 'Revered for her warmth, fairness, and unmatched skill with food-related charms; many recipes served at Hogwarts feasts originate with her.',
-    notableFacts: ['From the broad valleys of Wales', 'Badger heraldic emblem', 'Two-handled golden cup'],
-    accentHex: '#C99B2E',
-    status: 'queued',
-  },
-  {
-    id: 'salazar-slytherin',
-    number: '08',
-    name: 'Salazar Slytherin',
-    years: 'c. 10th century',
-    title: 'Founder of Slytherin House',
-    house: 'Slytherin',
-    distinction: 'Hogwarts Founder',
-    patronus: 'Historic Era',
-    rarity: 'founders',
-    portraitQuirk:
-      'Narrowed calculating side-eye and austere half-sneer, sharp cheekbones, dark hooded cloak, and emerald-glinting serpentine locket.',
-    bio: 'A famed Parselmouth and accomplished Legilimens from the fens, noted for his cunning, fierce ambition, and the heavy gold serpentine locket.',
-    notableFacts: ['Builder of the Chamber of Secrets', 'Serpent heraldic emblem', 'Valued resourcefulness'],
-    accentHex: '#2B6E4E',
-    status: 'queued',
-  },
-  {
-    id: 'severus-snape',
-    number: '09',
-    name: 'Severus Snape',
-    years: '1960 – 1998',
-    title: 'Potions Master & Former Headmaster',
-    house: 'Slytherin',
-    distinction: 'Half-Blood Prince',
-    patronus: 'Doe',
-    rarity: 'rare',
-    portraitQuirk:
-      'Withering deadpan side-eye and subtle curled lip behind a curtain of sleek black hair, with a faint wisp of silver potion vapour.',
-    bio: 'An extraordinarily gifted potioneer and Occlumens who authored numerous ingenious spell inventions under the pseudonym the Half-Blood Prince.',
-    notableFacts: ['Slytherin Head of House', 'Doe Patronus', 'Master of the Dark Arts'],
-    accentHex: '#2B6E4E',
-    status: 'queued',
-  },
-  {
-    id: 'minerva-mcgonagall',
-    number: '10',
-    name: 'Minerva McGonagall',
-    years: 'b. 1935',
-    title: 'Transfiguration Master & Headmistress',
-    house: 'Gryffindor',
-    distinction: 'Head of Gryffindor',
-    patronus: 'Cat',
-    rarity: 'rare',
-    portraitQuirk:
-      'Arch, sternly amused glance over square spectacles, restrained almost-smile, tight bun beneath a crooked tartan-trimmed hat.',
-    bio: 'A registered tabby-cat Animagus, formidable duellist, and fiercely fair Head of Gryffindor House known for her razor wit and mastery of Transfiguration.',
-    notableFacts: ['Gryffindor House', 'Fir & dragon heartstring wand', 'Cat Animagus'],
-    accentHex: '#A62C37',
-    status: 'queued',
-  },
-  {
-    id: 'rubeus-hagrid',
-    number: '11',
-    name: 'Rubeus Hagrid',
-    years: 'b. 1928',
-    title: 'Keeper of Keys and Grounds',
-    house: 'Gryffindor',
-    distinction: 'Keeper of Keys & Grounds',
-    patronus: 'Unrecorded',
-    rarity: 'uncommon',
-    portraitQuirk:
-      'Beaming beetle-black eyes crinkling with warmth, wild tangled beard, moleskin coat, and a pink umbrella handle peeking over his shoulder.',
-    bio: 'Beloved Care of Magical Creatures professor with a lifelong devotion to rare and misunderstood beasts—from hippogriffs and Nifflers to dragon eggs.',
-    notableFacts: ['Gryffindor House', 'Flowery pink umbrella', 'Accompanied first-years by boat'],
-    accentHex: '#8C6239',
-    status: 'queued',
-  },
-  {
-    id: 'sirius-black',
-    number: '12',
-    name: 'Sirius Black',
-    years: '1959 – 1996',
-    title: 'Marauder & Order of the Phoenix Member',
-    house: 'Gryffindor',
-    distinction: 'Marauder · Padfoot',
-    patronus: 'Unrecorded',
-    rarity: 'rare',
-    portraitQuirk:
-      'Reckless aristocratic smirk and roguish sidelong gaze, swept dark shoulder-length hair, and a defiant spark in grey eyes.',
-    bio: 'Known as Padfoot among the Marauders, an unregistered black-dog Animagus who helped chart the enchanted Marauder’s Map during his school years.',
-    notableFacts: ['Gryffindor House', 'First to break Azkaban unassisted', 'Grimmauld Place heirloom'],
-    accentHex: '#4C5A73',
-    status: 'queued',
-  },
-  {
-    id: 'remus-lupin',
-    number: '13',
-    name: 'Remus Lupin',
-    years: '1960 – 1998',
-    title: 'Defence Against the Dark Arts Professor',
-    house: 'Gryffindor',
-    distinction: 'Marauder · Moony',
-    patronus: 'Wolf',
-    rarity: 'uncommon',
-    portraitQuirk:
-      'Gentle, weary-yet-kind lopsided smile, silver-streaked hair, faint facial scars, worn tweed collar, and subtle moonlight rim glow.',
-    bio: 'Widely regarded as one of the finest Defence teachers Hogwarts ever saw, remembered for his kindness, chocolate remedies, and steadfast courage.',
-    notableFacts: ['Known as Moony', 'Wolf Patronus', 'Co-creator of the Marauder’s Map'],
-    accentHex: '#6E5A47',
-    status: 'queued',
-  },
-  {
-    id: 'luna-lovegood',
-    number: '14',
-    name: 'Luna Lovegood',
-    years: 'b. 1981',
-    title: 'Magizoologist & Editor’s Daughter',
-    house: 'Ravenclaw',
-    distinction: 'Magizoologist',
-    patronus: 'Hare',
-    rarity: 'uncommon',
-    portraitQuirk:
-      'Dreamy wide-eyed upward gaze with serene half-smile, radish earrings, wand tucked behind her ear, and Spectrespecs perched on her nose.',
-    bio: 'Unshakably honest, imaginative, and fearless, remembered for her Spectrespecs, lion-headed Quidditch hat, and later expeditions studying rare creatures.',
-    notableFacts: ['Ravenclaw House', 'Hare Patronus', 'Contributor to The Quibbler'],
-    accentHex: '#2C5697',
-    status: 'queued',
-  },
-  {
-    id: 'neville-longbottom',
-    number: '15',
-    name: 'Neville Longbottom',
-    years: 'b. 1980',
-    title: 'Professor of Herbology at Hogwarts',
-    house: 'Gryffindor',
-    distinction: 'Professor of Herbology',
-    patronus: 'Unrecorded',
-    rarity: 'uncommon',
-    portraitQuirk:
-      'Quietly proud determined half-smile with warm humble eyes, holding a small sprig of Mimbulus mimbletonia.',
-    bio: 'Celebrated for his remarkable courage and botanical mastery, wielding the Sword of Gryffindor with quiet resolve before returning to teach Herbology.',
-    notableFacts: ['Gryffindor House', 'Cherry & unicorn hair wand', 'Owner of Trevor the toad'],
-    accentHex: '#4D7B52',
-    status: 'queued',
-  },
-  {
-    id: 'garrick-ollivander',
-    number: '16',
-    name: 'Garrick Ollivander',
-    years: 'b. 1909',
-    title: 'Master Wandmaker of Diagon Alley',
-    house: 'Ravenclaw',
-    distinction: 'Master Wandmaker',
-    patronus: 'Unrecorded',
-    rarity: 'rare',
-    portraitQuirk:
-      'Intense unblinking pale silvery eyes peering curiously sideways with an eerie delighted half-smile, wispy white hair, and a slender wand in long fingers.',
-    bio: 'Proprietor of the famed wand shop established in 382 B.C., known throughout Britain for remembering every single wand he has ever sold.',
-    notableFacts: ['Ravenclaw House', 'Hornbeam & dragon heartstring wand', 'Pioneer of the Three Supreme Cores'],
-    accentHex: '#7A5EA8',
-    status: 'queued',
-  },
-];
+export const CHOCOLATE_FROG_CARDS: ChocolateFrogCard[] = rawCards as ChocolateFrogCard[];

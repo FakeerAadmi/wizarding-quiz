@@ -264,3 +264,56 @@ from (values
   ('Severus Snape', 'slytherin', 150, 'Opening term award — textbook Draught of Peace')
 ) as v(wizard_name, house, points, reason)
 where not exists (select 1 from public.house_points_ledger limit 1);
+
+-- -----------------------------------------------------------------------------
+-- 8. Chocolate Frog Collector Cards Catalog & User Collection
+-- -----------------------------------------------------------------------------
+
+create table if not exists public.chocolate_frog_cards (
+  id text primary key,
+  card_number integer not null unique check (card_number > 0),
+  name text not null,
+  years text not null,
+  title text not null,
+  house text not null,
+  distinction text not null,
+  patronus text not null,
+  rarity text not null check (rarity in ('common', 'uncommon', 'rare', 'ultra_rare')),
+  rarity_lore text not null,
+  portrait_quirk text not null,
+  bio text not null,
+  notable_facts jsonb not null default '[]'::jsonb,
+  portrait_path text,
+  accent_hex text not null default '#C9A24B',
+  status text not null default 'queued' check (status in ('ready', 'queued')),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists idx_cfc_number on public.chocolate_frog_cards (card_number asc);
+create index if not exists idx_cfc_rarity on public.chocolate_frog_cards (rarity);
+create index if not exists idx_cfc_status on public.chocolate_frog_cards (status);
+
+create table if not exists public.user_card_collection (
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  card_id text not null references public.chocolate_frog_cards(id) on delete cascade,
+  unlocked_at timestamptz not null default now(),
+  primary key (user_id, card_id)
+);
+
+alter table public.chocolate_frog_cards enable row level security;
+alter table public.user_card_collection enable row level security;
+
+drop policy if exists "Chocolate Frog cards are publicly readable" on public.chocolate_frog_cards;
+create policy "Chocolate Frog cards are publicly readable"
+  on public.chocolate_frog_cards for select using (true);
+
+drop policy if exists "Users can view own card collection" on public.user_card_collection;
+create policy "Users can view own card collection"
+  on public.user_card_collection for select
+  using (auth.uid() = user_id);
+
+drop policy if exists "Users can add cards to own collection" on public.user_card_collection;
+create policy "Users can add cards to own collection"
+  on public.user_card_collection for insert
+  with check (auth.uid() = user_id);
