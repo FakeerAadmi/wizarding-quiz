@@ -99,16 +99,15 @@
     "patronus": "Historic Era",
     "rarity": "ultra_rare",
     "rarityLore": "Millennium-old Hogwarts Founder edition—among the most prized vintage collector cards.",
-    "portraitQuirk": "Bold jovial grin with leonine pride, tousled auburn hair and beard, resting a hand by a ruby-studded silver pommel.",
+    "portraitQuirk": "Book-only 10th-century West Country moorland wizard wearing his original crumpled dark pointed wizard’s hat (the future Sorting Hat), wind-whipped unbraided auburn hair and rugged weathered beard, daring fearless gaze and half-grin, plain heavy scarlet-and-ochre woven wool cloak fastened with a hammered gold clasp (no Viking fur), and the gleaming goblin-silver hilt set with egg-sized rubies.",
     "bio": "One of the four founders of Hogwarts, celebrated as the most accomplished duellist of his age and remembered for his ruby-encrusted goblin-silver sword.",
     "notableFacts": [
       "Original owner of the Sorting Hat",
       "Born in Godric’s Hollow",
       "Valued daring & chivalry"
     ],
-    "portraitPath": "/cards/portraits/godric-gryffindor.jpg",
     "accentHex": "#A62C37",
-    "status": "ready"
+    "status": "queued"
   },
   {
     "id": "rowena-ravenclaw",
@@ -231,7 +230,7 @@
     "patronus": "Unrecorded",
     "rarity": "common",
     "rarityLore": "A beloved, frequently pulled Hogwarts household card treasured by younger students.",
-    "portraitQuirk": "Beaming beetle-black eyes crinkling with warmth, wild tangled beard, moleskin coat, and a pink umbrella handle peeking over his shoulder.",
+    "portraitQuirk": "Book-only towering silhouette with a colossal wild tangle of pitch-black bushy hair and coal-black beard hiding nearly his entire face—only a broad weathered nose, warm crinkling grin, and tiny beetle-black eyes glinting out from beneath shaggy black brows—bundled in a vast battered black moleskin overcoat (no plaid vest) with a flowery pink umbrella handle tucked at his shoulder.",
     "bio": "Beloved Care of Magical Creatures professor with a lifelong devotion to rare and misunderstood beasts—from hippogriffs and Nifflers to dragon eggs.",
     "notableFacts": [
       "Gryffindor House",
@@ -239,8 +238,7 @@
       "Accompanied first-years by boat"
     ],
     "accentHex": "#8C6239",
-    "status": "ready",
-    "portraitPath": "/cards/portraits/rubeus-hagrid.jpg"
+    "status": "queued"
   },
   {
     "id": "sirius-black",
