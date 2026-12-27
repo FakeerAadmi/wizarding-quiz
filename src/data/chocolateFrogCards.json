@@ -41,7 +41,8 @@
       "Holly & phoenix feather wand"
     ],
     "accentHex": "#A62C37",
-    "status": "queued"
+    "status": "ready",
+    "portraitPath": "/cards/portraits/harry-potter.jpg"
   },
   {
     "id": "hermione-granger",
