@@ -656,6 +656,26 @@ dialog::backdrop {
 .cf-flip-in-rev  { animation: cfFlipInRev 380ms cubic-bezier(0.16, 1, 0.3, 1) both; }
 .cf-glare-active { animation: cfGlareSweep 620ms ease-out both; }
 
+/* Tiered holographic foil ambient shimmer & starlight sparkles (Ultra Rare only) */
+@keyframes cfUltraShimmer {
+  0%   { background-position: 0% 35%; opacity: 0.16; }
+  50%  { background-position: 100% 65%; opacity: 0.30; }
+  100% { background-position: 0% 35%; opacity: 0.16; }
+}
+@keyframes cfStarGlint {
+  0%, 100% { opacity: 0.15; transform: scale(0.55) rotate(0deg); }
+  45%      { opacity: 0.95; transform: scale(1.22) rotate(12deg); }
+  70%      { opacity: 0.3; transform: scale(0.72) rotate(20deg); }
+}
+.cf-ultra-shimmer {
+  animation: cfUltraShimmer 7s ease-in-out infinite;
+}
+.cf-star-glint {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cfStarGlint 3.4s ease-in-out infinite;
+}
+
 .parchment-panel {
   background: var(--bg-surface);
   border-top: 1px solid var(--border-subtle);
@@ -680,7 +700,9 @@ dialog::backdrop {
   .snitch-wing,
   .scroll-bob,
   .spell-spark,
-  .scroll-progress-beam {
+  .scroll-progress-beam,
+  .cf-ultra-shimmer,
+  .cf-star-glint {
     animation: none !important;
     transition: none !important;
   }

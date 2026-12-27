@@ -348,31 +348,155 @@ export function ChocolateFrogCardView({ card }: { card: CardData }) {
           <stop offset="100%" stopColor="#180F3E" />
         </radialGradient>
 
-        {/* Modular antique-gold gradients (swap stops later for holographic foil mode) */}
-        <linearGradient id={`${prefix}-gold-main`} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#F5DC8E" />
-          <stop offset="32%" stopColor="#D7AE4C" />
-          <stop offset="56%" stopColor="#F2D785" />
-          <stop offset="82%" stopColor="#AE8028" />
-          <stop offset="100%" stopColor="#DFBA60" />
-        </linearGradient>
-        <linearGradient id={`${prefix}-gold-hi`} x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#FFF2C2" />
-          <stop offset="48%" stopColor="#E4BE5E" />
-          <stop offset="100%" stopColor="#AC7E26" />
-        </linearGradient>
-        <linearGradient id={`${prefix}-gold-deep`} x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#8E641B" />
-          <stop offset="50%" stopColor="#CFA544" />
-          <stop offset="100%" stopColor="#7B5414" />
-        </linearGradient>
-        <linearGradient id={`${prefix}-gold-col`} x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#8A6118" />
-          <stop offset="28%" stopColor="#F6DF96" />
-          <stop offset="54%" stopColor="#D6AD49" />
-          <stop offset="82%" stopColor="#9A6D1F" />
-          <stop offset="100%" stopColor="#6D4B12" />
-        </linearGradient>
+        {/* Rarity-tiered metallic antique-gold & holographic foil gradients */}
+        {(() => {
+          const isStatic = card.rarity === 'common';
+          const px = hoverTilt.active ? hoverTilt.px : 0.5;
+          const py = hoverTilt.active ? hoverTilt.py : 0.35;
+          const x1 = isStatic ? '0%' : `${(px * 45 - 12).toFixed(1)}%`;
+          const y1 = isStatic ? '0%' : `${(py * 45 - 12).toFixed(1)}%`;
+          const x2 = isStatic ? '100%' : `${(58 + px * 52).toFixed(1)}%`;
+          const y2 = isStatic ? '100%' : `${(58 + py * 52).toFixed(1)}%`;
+          const sCenter = Math.max(20, Math.min(80, px * 100));
+          const off = (d: number) => `${Math.max(0, Math.min(100, sCenter + d)).toFixed(0)}%`;
+
+          if (card.rarity === 'uncommon') {
+            return (
+              <>
+                <linearGradient id={`${prefix}-gold-main`} x1={x1} y1={y1} x2={x2} y2={y2}>
+                  <stop offset="0%" stopColor="#D7AE4C" />
+                  <stop offset={off(-24)} stopColor="#B8882C" />
+                  <stop offset={off(-4)} stopColor="#FFF5CC" />
+                  <stop offset={off(12)} stopColor="#FFE48F" />
+                  <stop offset={off(30)} stopColor="#C49434" />
+                  <stop offset="100%" stopColor="#E4BF64" />
+                </linearGradient>
+                <linearGradient id={`${prefix}-gold-hi`} x1={x1} y1="0%" x2={x2} y2="100%">
+                  <stop offset="0%" stopColor="#FFF5CE" />
+                  <stop offset={off(0)} stopColor="#FFFDF0" />
+                  <stop offset="60%" stopColor="#E7C264" />
+                  <stop offset="100%" stopColor="#AD7F28" />
+                </linearGradient>
+                <linearGradient id={`${prefix}-gold-deep`} x1={x1} y1="0%" x2={x2} y2="0%">
+                  <stop offset="0%" stopColor="#8E641B" />
+                  <stop offset={off(0)} stopColor="#E8C268" />
+                  <stop offset="100%" stopColor="#7B5414" />
+                </linearGradient>
+                <linearGradient id={`${prefix}-gold-col`} x1="0%" y1={y1} x2="100%" y2={y2}>
+                  <stop offset="0%" stopColor="#8A6118" />
+                  <stop offset="28%" stopColor="#FFF1BE" />
+                  <stop offset="56%" stopColor="#D6AD49" />
+                  <stop offset="82%" stopColor="#9A6D1F" />
+                  <stop offset="100%" stopColor="#6D4B12" />
+                </linearGradient>
+              </>
+            );
+          }
+
+          if (card.rarity === 'rare') {
+            return (
+              <>
+                <linearGradient id={`${prefix}-gold-main`} x1={x1} y1={y1} x2={x2} y2={y2}>
+                  <stop offset="0%" stopColor="#DFB44E" />
+                  <stop offset={off(-26)} stopColor="#9DD4FF" />
+                  <stop offset={off(-6)} stopColor="#FFF9E0" />
+                  <stop offset={off(12)} stopColor="#DFB6FF" />
+                  <stop offset={off(28)} stopColor="#F8C2D6" />
+                  <stop offset="100%" stopColor="#C99A36" />
+                </linearGradient>
+                <linearGradient id={`${prefix}-gold-hi`} x1={x1} y1="0%" x2={x2} y2="100%">
+                  <stop offset="0%" stopColor="#FFF6D6" />
+                  <stop offset={off(-10)} stopColor="#B4E2FF" />
+                  <stop offset={off(8)} stopColor="#FFFDF4" />
+                  <stop offset={off(26)} stopColor="#E3BAFF" />
+                  <stop offset="100%" stopColor="#BC8C2D" />
+                </linearGradient>
+                <linearGradient id={`${prefix}-gold-deep`} x1={x1} y1="0%" x2={x2} y2="0%">
+                  <stop offset="0%" stopColor="#856224" />
+                  <stop offset={off(-10)} stopColor="#9AC8F5" />
+                  <stop offset={off(10)} stopColor="#E8C678" />
+                  <stop offset="100%" stopColor="#705121" />
+                </linearGradient>
+                <linearGradient id={`${prefix}-gold-col`} x1="0%" y1={y1} x2="100%" y2={y2}>
+                  <stop offset="0%" stopColor="#7E5D1E" />
+                  <stop offset="28%" stopColor="#FFF4CC" />
+                  <stop offset="52%" stopColor="#B5DCFF" />
+                  <stop offset="76%" stopColor="#DFBC68" />
+                  <stop offset="100%" stopColor="#6D4B12" />
+                </linearGradient>
+              </>
+            );
+          }
+
+          if (card.rarity === 'ultra_rare') {
+            return (
+              <>
+                <linearGradient id={`${prefix}-gold-main`} x1={x1} y1={y1} x2={x2} y2={y2}>
+                  <stop offset="0%" stopColor="#FFD45A" />
+                  <stop offset={off(-32)} stopColor="#FF7EA8" />
+                  <stop offset={off(-16)} stopColor="#FFE98E" />
+                  <stop offset={off(0)} stopColor="#FFFCE8" />
+                  <stop offset={off(16)} stopColor="#6CF0C2" />
+                  <stop offset={off(32)} stopColor="#72C4FF" />
+                  <stop offset={off(46)} stopColor="#C78EFF" />
+                  <stop offset="100%" stopColor="#E7B94B" />
+                </linearGradient>
+                <linearGradient id={`${prefix}-gold-hi`} x1={x1} y1="0%" x2={x2} y2="100%">
+                  <stop offset="0%" stopColor="#FFE88A" />
+                  <stop offset={off(-22)} stopColor="#FF9DC0" />
+                  <stop offset={off(-4)} stopColor="#FFFFFF" />
+                  <stop offset={off(14)} stopColor="#8BF8D6" />
+                  <stop offset={off(32)} stopColor="#8ED0FF" />
+                  <stop offset="100%" stopColor="#C794FF" />
+                </linearGradient>
+                <linearGradient id={`${prefix}-gold-deep`} x1={x1} y1="0%" x2={x2} y2="0%">
+                  <stop offset="0%" stopColor="#9C6A22" />
+                  <stop offset={off(-14)} stopColor="#D96B96" />
+                  <stop offset={off(8)} stopColor="#67C9B0" />
+                  <stop offset="100%" stopColor="#7A5BA8" />
+                </linearGradient>
+                <linearGradient id={`${prefix}-gold-col`} x1="0%" y1={y1} x2="100%" y2={y2}>
+                  <stop offset="0%" stopColor="#8C5D1B" />
+                  <stop offset="22%" stopColor="#FF9BB8" />
+                  <stop offset="44%" stopColor="#FFFCE6" />
+                  <stop offset="66%" stopColor="#7BF0CA" />
+                  <stop offset="84%" stopColor="#7AC5FF" />
+                  <stop offset="100%" stopColor="#754FA0" />
+                </linearGradient>
+              </>
+            );
+          }
+
+          // Common: classic matte antique gold (zero holographic effect)
+          return (
+            <>
+              <linearGradient id={`${prefix}-gold-main`} x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#F5DC8E" />
+                <stop offset="32%" stopColor="#D7AE4C" />
+                <stop offset="56%" stopColor="#F2D785" />
+                <stop offset="82%" stopColor="#AE8028" />
+                <stop offset="100%" stopColor="#DFBA60" />
+              </linearGradient>
+              <linearGradient id={`${prefix}-gold-hi`} x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#FFF2C2" />
+                <stop offset="48%" stopColor="#E4BE5E" />
+                <stop offset="100%" stopColor="#AC7E26" />
+              </linearGradient>
+              <linearGradient id={`${prefix}-gold-deep`} x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#8E641B" />
+                <stop offset="50%" stopColor="#CFA544" />
+                <stop offset="100%" stopColor="#7B5414" />
+              </linearGradient>
+              <linearGradient id={`${prefix}-gold-col`} x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#8A6118" />
+                <stop offset="28%" stopColor="#F6DF96" />
+                <stop offset="54%" stopColor="#D6AD49" />
+                <stop offset="82%" stopColor="#9A6D1F" />
+                <stop offset="100%" stopColor="#6D4B12" />
+              </linearGradient>
+            </>
+          );
+        })()}
         <linearGradient id={`${prefix}-nameplate-bg`} x1="0%" y1="0%" x2="0%" y2="100%">
           <stop offset="0%" stopColor="#F7EAC8" />
           <stop offset="50%" stopColor="#EAD29E" />
@@ -429,8 +553,24 @@ export function ChocolateFrogCardView({ card }: { card: CardData }) {
           <g key={i}>
             <circle cx={v.x} cy={v.y} r="7.5" fill="#2A1B61" stroke={g('gold-hi')} strokeWidth="1.8" />
             <path d={starPath(v.x, v.y, 5.5, 2.2, 4, 45)} fill={g('gold-hi')} />
+            {card.rarity === 'ultra_rare' && (
+              <path
+                d={starPath(v.x, v.y, 14, 2.1, 4, 0)}
+                fill="#FFFDF2"
+                className="cf-star-glint"
+                style={{ animationDelay: `${i * 0.62}s` }}
+              />
+            )}
           </g>
         ))}
+        {card.rarity === 'ultra_rare' && (
+          <path
+            d={starPath(400, 97, 17, 2.4, 4, 0)}
+            fill="#FFFDF2"
+            className="cf-star-glint"
+            style={{ animationDelay: '0.35s' }}
+          />
+        )}
       </g>
     );
 
@@ -1023,9 +1163,11 @@ export function ChocolateFrogCardView({ card }: { card: CardData }) {
 
   const inactiveSide: 'front' | 'back' = shownSide === 'front' ? 'back' : 'front';
 
-  // Resting tactile hover tilt (when idle) + pure-CSS continuous physical turn keyframes
-  const hoverRx = hoverTilt.active ? (0.5 - hoverTilt.py) * 11 : 0;
-  const hoverRy = hoverTilt.active ? (hoverTilt.px - 0.5) * 11 : 0;
+  // Resting tactile hover tilt (tier-scaled) + pure-CSS continuous physical turn keyframes
+  const maxTiltDeg =
+    card.rarity === 'ultra_rare' ? 13 : card.rarity === 'rare' ? 11.5 : card.rarity === 'uncommon' ? 10 : 8;
+  const hoverRx = hoverTilt.active ? (0.5 - hoverTilt.py) * maxTiltDeg : 0;
+  const hoverRy = hoverTilt.active ? (hoverTilt.px - 0.5) * maxTiltDeg : 0;
 
   const flipAnimClass =
     flipPhase === 'out'
@@ -1084,6 +1226,80 @@ export function ChocolateFrogCardView({ card }: { card: CardData }) {
           }
         >
           {renderCard(shownSide)}
+
+          {/* Tiered holographic foil sheen overlays (strictly clipped to pentagon; Common has NONE) */}
+          {card.rarity === 'uncommon' && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{
+                clipPath: glareClip,
+                WebkitClipPath: glareClip,
+                opacity: hoverTilt.active ? 0.24 : 0,
+                background:
+                  'linear-gradient(122deg, transparent 28%, rgba(255, 232, 153, 0.26) 45%, rgba(255, 249, 224, 0.58) 50%, rgba(226, 188, 96, 0.22) 55%, transparent 72%)',
+                backgroundSize: '230% 230%',
+                backgroundPosition: `${(hoverTilt.px * 100).toFixed(1)}% ${(hoverTilt.py * 100).toFixed(1)}%`,
+                transition: 'opacity 260ms ease',
+                mixBlendMode: 'screen',
+              }}
+            />
+          )}
+
+          {card.rarity === 'rare' && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{
+                clipPath: glareClip,
+                WebkitClipPath: glareClip,
+                opacity: hoverTilt.active ? 0.36 : 0.12,
+                background:
+                  'linear-gradient(125deg, transparent 18%, rgba(142, 208, 255, 0.34) 36%, rgba(255, 248, 220, 0.56) 49%, rgba(214, 162, 255, 0.36) 62%, rgba(248, 194, 214, 0.24) 74%, transparent 86%)',
+                backgroundSize: '240% 240%',
+                backgroundPosition: `${(hoverTilt.px * 100).toFixed(1)}% ${(hoverTilt.py * 100).toFixed(1)}%`,
+                transition: 'opacity 260ms ease',
+                mixBlendMode: 'screen',
+              }}
+            />
+          )}
+
+          {card.rarity === 'ultra_rare' && (
+            <>
+              <div
+                aria-hidden="true"
+                className={`pointer-events-none absolute inset-0 ${hoverTilt.active ? '' : 'cf-ultra-shimmer'}`}
+                style={{
+                  clipPath: glareClip,
+                  WebkitClipPath: glareClip,
+                  opacity: hoverTilt.active ? 0.34 : undefined,
+                  background:
+                    'linear-gradient(128deg, transparent 10%, rgba(255, 146, 182, 0.24) 24%, rgba(255, 224, 128, 0.30) 38%, rgba(255, 252, 236, 0.42) 50%, rgba(124, 240, 206, 0.26) 62%, rgba(132, 204, 255, 0.26) 76%, rgba(206, 160, 255, 0.22) 88%, transparent 98%)',
+                  backgroundSize: '260% 260%',
+                  backgroundPosition: hoverTilt.active
+                    ? `${(hoverTilt.px * 100).toFixed(1)}% ${(hoverTilt.py * 100).toFixed(1)}%`
+                    : undefined,
+                  transition: 'opacity 260ms ease',
+                  mixBlendMode: 'screen',
+                }}
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  clipPath: glareClip,
+                  WebkitClipPath: glareClip,
+                  opacity: hoverTilt.active ? 0.24 : 0,
+                  background:
+                    'linear-gradient(108deg, transparent 34%, rgba(255, 248, 220, 0.34) 47%, rgba(255, 255, 245, 0.54) 50%, rgba(255, 224, 138, 0.28) 53%, transparent 66%)',
+                  backgroundSize: '240% 240%',
+                  backgroundPosition: `${(hoverTilt.px * 100).toFixed(1)}% ${(hoverTilt.py * 100).toFixed(1)}%`,
+                  transition: 'opacity 220ms ease',
+                  mixBlendMode: 'screen',
+                }}
+              />
+            </>
+          )}
 
           {/* Warm antique-gold directional light sheen during card flip */}
           <div
