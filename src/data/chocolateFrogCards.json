@@ -106,8 +106,9 @@
       "Born in Godric’s Hollow",
       "Valued daring & chivalry"
     ],
+    "portraitPath": "/cards/portraits/godric-gryffindor.jpg",
     "accentHex": "#A62C37",
-    "status": "queued"
+    "status": "ready"
   },
   {
     "id": "rowena-ravenclaw",
@@ -237,8 +238,9 @@
       "Flowery pink umbrella",
       "Accompanied first-years by boat"
     ],
+    "portraitPath": "/cards/portraits/rubeus-hagrid.jpg",
     "accentHex": "#8C6239",
-    "status": "queued"
+    "status": "ready"
   },
   {
     "id": "sirius-black",
