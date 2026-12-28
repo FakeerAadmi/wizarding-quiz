@@ -676,77 +676,69 @@ dialog::backdrop {
   animation: cfStarGlint 3.4s ease-in-out infinite;
 }
 
-/* Honeydukes Chocolate Frog Box 3D Unboxing Theater */
-@keyframes cfBoxLidOpen {
-  0%   { transform: perspective(1150px) rotateX(0deg) translateY(0) scale(1); opacity: 1; }
-  58%  { transform: perspective(1150px) rotateX(78deg) translateY(-18px) scale(0.97); opacity: 0.92; }
-  100% { transform: perspective(1150px) rotateX(124deg) translateY(-28px) scale(0.9); opacity: 0; }
+/* ============================================================================
+   Honeydukes Chocolate Frog Box — Realistic 3D Physics Unboxing Theater
+   ============================================================================ */
+:root {
+  /* Native CSS linear() spring & bounce physics curves (Baseline Widely Available) */
+  --cf-spring-settle: linear(
+    0, 0.029 1.6%, 0.123 3.5%, 0.651 10.6%, 0.862 14.1%, 1.002 17.7%,
+    1.046 19.6%, 1.07 21.6%, 1.076 23.7%, 1.067 26.2%, 1.015 34.8%,
+    0.995 40.3%, 0.992 46.8%, 1.001 64.9%, 1
+  );
 }
-@keyframes cfFrogHop {
-  0%   { transform: translate3d(0, 0, 0) scale(1, 1) rotate(0deg); opacity: 1; }
-  18%  { transform: translate3d(0, 12px, 0) scale(1.16, 0.8) rotate(-4deg); opacity: 1; }
-  48%  { transform: translate3d(95px, -170px, 0) scale(0.92, 1.18) rotate(18deg); opacity: 1; }
-  78%  { transform: translate3d(245px, -210px, 0) scale(0.88, 1.05) rotate(28deg); opacity: 0.95; }
-  100% { transform: translate3d(390px, -78px, 0) scale(0.76, 0.76) rotate(42deg); opacity: 0; }
-}
-@keyframes cfCardRise {
-  0%   { transform: perspective(1200px) translate3d(0, 32px, 0) scale(0.74) rotateX(14deg); opacity: 0.35; }
-  65%  { transform: perspective(1200px) translate3d(0, -10px, 0) scale(1.03) rotateX(-2deg); opacity: 1; }
-  100% { transform: perspective(1200px) translate3d(0, 0, 0) scale(1) rotateX(0deg); opacity: 1; }
+
+@keyframes cfCardFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(0, -7px, 0); }
 }
 @keyframes cfAuraPulse {
   0%, 100% { transform: scale(0.95); opacity: 0.56; }
-  50%      { transform: scale(1.08); opacity: 0.9; }
+  50%      { transform: scale(1.08); opacity: 0.92; }
 }
-@keyframes cfSealSnap {
-  0%   { transform: scale(1); opacity: 1; }
-  40%  { transform: scale(1.16) rotate(-4deg); opacity: 1; }
-  100% { transform: scale(1.38) translateY(-18px) rotate(12deg); opacity: 0; }
-}
-@keyframes cfPackRevealIn {
-  0%   { transform: perspective(1200px) scale(0.86) rotateY(-28deg); opacity: 0.4; }
-  100% { transform: perspective(1200px) scale(1) rotateY(0deg); opacity: 1; }
+@keyframes cfGodRaysSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
 }
 
-.cf-box-lid-open {
-  transform-origin: 50% 8%;
-  animation: cfBoxLidOpen 760ms cubic-bezier(0.32, 0.02, 0.25, 1) forwards;
-}
-.cf-frog-hop {
-  animation: cfFrogHop 860ms cubic-bezier(0.22, 0.78, 0.35, 1) forwards;
-}
-.cf-card-rise {
-  animation: cfCardRise 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+.cf-card-float {
+  will-change: transform;
+  animation: cfCardFloat 3.4s ease-in-out infinite;
 }
 .cf-aura-pulse {
-  animation: cfAuraPulse 2.6s ease-in-out infinite;
+  will-change: transform, opacity;
+  animation: cfAuraPulse 2.8s ease-in-out infinite;
 }
-.cf-seal-snap {
-  animation: cfSealSnap 360ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-.cf-pack-reveal-in {
-  animation: cfPackRevealIn 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
+.cf-god-rays {
+  will-change: transform;
+  animation: cfGodRaysSpin 26s linear infinite;
 }
 
 dialog.cf-pack-dialog:modal {
   overscroll-behavior: contain;
   margin: auto;
   padding: 0;
-  border: 1px solid rgba(231, 194, 102, 0.34);
-  border-radius: 18px;
-  background: radial-gradient(circle at 50% 24%, #24193E 0%, #100B1B 68%, #09060E 100%);
+  border: 1px solid rgba(231, 194, 102, 0.36);
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse 68% 54% at 50% 34%, rgba(56, 36, 98, 0.56) 0%, transparent 72%),
+    radial-gradient(circle at 86% 14%, rgba(176, 206, 245, 0.14) 0%, transparent 44%),
+    radial-gradient(circle at 14% 20%, rgba(242, 192, 98, 0.14) 0%, transparent 46%),
+    linear-gradient(180deg, #171029 0%, #0E091A 64%, #08050F 100%);
   color: #F4ECDC;
-  box-shadow: 0 36px 100px -24px rgba(0, 0, 0, 0.88);
-  max-width: min(940px, calc(100vw - 1.5rem));
-  width: min(940px, calc(100vw - 1.5rem));
+  box-shadow:
+    0 42px 120px -24px rgba(0, 0, 0, 0.92),
+    inset 0 1px 0 rgba(255, 243, 204, 0.18);
+  max-width: min(960px, calc(100vw - 1.5rem));
+  width: min(960px, calc(100vw - 1.5rem));
   max-height: calc(100dvh - 2rem);
   overflow: auto;
 }
 dialog.cf-pack-dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background: rgba(6, 4, 10, 0.8);
-  backdrop-filter: blur(10px);
+  background: rgba(5, 3, 9, 0.84);
+  backdrop-filter: blur(12px);
 }
 
 .parchment-panel {
@@ -776,12 +768,9 @@ dialog.cf-pack-dialog::backdrop {
   .scroll-progress-beam,
   .cf-ultra-shimmer,
   .cf-star-glint,
-  .cf-box-lid-open,
-  .cf-frog-hop,
-  .cf-card-rise,
+  .cf-card-float,
   .cf-aura-pulse,
-  .cf-seal-snap,
-  .cf-pack-reveal-in {
+  .cf-god-rays {
     animation: none !important;
     transition: none !important;
   }
