@@ -18,7 +18,8 @@ import { CanonBadge, CanonFilterBar } from '@/components/CanonFilterBar';
 import { PageHero } from '@/components/PageHero';
 import { PageLoreSection } from '@/components/PageLoreSection';
 import { playChime } from '@/lib/soundscape';
-import { CheckCircle2, XCircle, RotateCcw, Award } from 'lucide-react';
+import { grantBonusFrogBox } from '@/lib/frogPack';
+import { CheckCircle2, XCircle, RotateCcw, Award, PackageOpen } from 'lucide-react';
 
 const ALL_SOURCES: CanonSource[] = ['book', 'film', 'pottermore', 'hogwarts-legacy', 'fantastic-beasts'];
 const SUBJECT_LIST: SubjectId[] = [
@@ -131,6 +132,9 @@ export default function ExamsPage() {
       grade,
     });
     setAwarded(earned);
+    if (grade === 'O' || grade === 'E' || grade === 'A') {
+      grantBonusFrogBox(1);
+    }
     setPhase('summary');
     if (earned > 0) {
       pushToast(`+${earned} House Points!`, `Final grade: ${grade} — ${OWL_GRADE_META[grade].label}`, 'gold');
@@ -382,6 +386,21 @@ export default function ExamsPage() {
                   <dd className="font-display text-3xl font-bold tabular-nums text-[var(--accent-gold)]">+{awarded}</dd>
                 </div>
               </dl>
+
+              {(grade === 'O' || grade === 'E' || grade === 'A') && (
+                <div className="parchment-inset px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-left">
+                  <p className="font-serif text-base text-[var(--ink-primary)] inline-flex items-center gap-2">
+                    <PackageOpen className="h-4 w-4 text-[var(--accent-gold)] shrink-0" aria-hidden="true" />
+                    <span>Honeydukes Reward: <strong>+1 Chocolate Frog Box</strong> earned for passing!</span>
+                  </p>
+                  <Link
+                    href="/cards/?openPack=1"
+                    className="font-sans text-xs tracking-[0.12em] uppercase font-semibold text-[var(--accent-gold)] hover:underline underline-offset-4 whitespace-nowrap"
+                  >
+                    Open Now →
+                  </Link>
+                </div>
+              )}
 
               <div className="flex flex-wrap justify-center gap-3">
                 <button

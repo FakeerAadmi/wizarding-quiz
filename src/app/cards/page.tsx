@@ -13,10 +13,16 @@ import {
   type CardSortBy,
 } from '@/lib/cardsDb';
 import { ChocolateFrogCardView } from '@/components/ChocolateFrogCard';
+import { ChocolateFrogPackOpener } from '@/components/ChocolateFrogPackOpener';
 import { PageHero } from '@/components/PageHero';
 import { PageLoreSection } from '@/components/PageLoreSection';
 import { RevealOnScroll } from '@/components/RevealOnScroll';
-import { ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
+import {
+  EMPTY_FROG_COLLECTION,
+  loadFrogCollection,
+  type FrogCollectionState,
+} from '@/lib/frogPack';
+import { ChevronLeft, ChevronRight, PackageOpen, Search, X } from 'lucide-react';
 
 const RARITY_FILTERS: Array<{ value: 'all' | CardRarity; label: string }> = [
   { value: 'all', label: 'All' },
@@ -32,9 +38,15 @@ export default function CardsPage() {
   const [sortBy, setSortBy] = useState<CardSortBy>('illustrated');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedId, setSelectedId] = useState<string>('albus-dumbledore');
+  const [packOpen, setPackOpen] = useState(false);
+  const [collection, setCollection] = useState<FrogCollectionState>(EMPTY_FROG_COLLECTION);
   const stageRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    setCollection(loadFrogCollection());
+    if (typeof window !== 'undefined' && window.location.search.includes('openPack=1')) {
+      setPackOpen(true);
+    }
     let active = true;
     fetchChocolateFrogCards().then((loaded) => {
       if (active && loaded.length > 0) setCards(loaded);
@@ -52,6 +64,10 @@ export default function CardsPage() {
     [cards]
   );
   const queuedCount = cards.length - readyCards.length;
+  const uniqueOwnedCount = useMemo(
+    () => readyCards.filter((c) => (collection.counts[c.id] ?? 0) > 0).length,
+    [collection.counts, readyCards]
+  );
 
   const displayedCards = useMemo(
     () =>
@@ -95,6 +111,43 @@ export default function CardsPage() {
       />
 
       <div className="mx-auto max-w-6xl px-5 sm:px-8 pt-14 space-y-20">
+        {/* Sleek Honeydukes Chocolate Frog Box Launcher Strip */}
+        <section className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-6 no-print">
+          <div className="space-y-1">
+            <p className="font-sans text-[11px] tracking-[0.2em] uppercase text-[var(--accent-gold)]">
+              Honeydukes Confectionery
+            </p>
+            <p className="font-serif text-lg text-[var(--ink-secondary)]">
+              Your folio:{' '}
+              <strong className="text-[var(--ink-primary)] font-semibold">
+                {uniqueOwnedCount} / {readyCards.length}
+              </strong>{' '}
+              illustrated cards collected
+              {collection.boxesOpened > 0 && (
+                <span className="text-[var(--ink-muted)]">
+                  {' '}· {collection.boxesOpened} box{collection.boxesOpened === 1 ? '' : 'es'} opened
+                </span>
+              )}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            {collection.bonusBoxes > 0 && (
+              <span className="rounded-full border border-[var(--accent-gold)]/55 bg-[var(--accent-gold)]/12 px-3 py-1 font-sans text-xs font-semibold text-[var(--accent-gold)]">
+                {collection.bonusBoxes} Reward Box{collection.bonusBoxes === 1 ? '' : 'es'} Ready
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={() => setPackOpen(true)}
+              className="btn-crimson rounded-full px-6 py-2.5 text-sm inline-flex items-center gap-2 cursor-pointer"
+            >
+              <PackageOpen className="h-4 w-4" />
+              Open a Chocolate Frog Box
+            </button>
+          </div>
+        </section>
+
         {/* Open Editorial Featured Card Showcase */}
         <section
           ref={stageRef}
@@ -297,7 +350,7 @@ export default function CardsPage() {
                     </span>
                     <div className="min-w-0">
                       <p
-                        className={`font-display text-xl leading-snug truncate ${
+                        className={`font-display text-xl leading-snug truncate inline-flex items-center gap-2 max-w-full ${
                           isSelected
                             ? 'text-[var(--accent-gold)] font-semibold'
                             : isReady
@@ -305,7 +358,12 @@ export default function CardsPage() {
                               : 'text-[var(--ink-secondary)]'
                         }`}
                       >
-                        {card.name}
+                        <span className="truncate">{card.name}</span>
+                        {(collection.counts[card.id] ?? 0) > 0 && (
+                          <span className="shrink-0 rounded-full border border-[var(--accent-gold)]/40 bg-[var(--accent-gold)]/10 px-1.5 py-0.5 font-sans text-[10px] font-semibold text-[var(--accent-gold)] leading-none">
+                            ×{collection.counts[card.id]}
+                          </span>
+                        )}
                       </p>
                       <p className="font-sans text-xs text-[var(--ink-muted)] truncate">
                         {card.title}
@@ -389,6 +447,15 @@ export default function CardsPage() {
           ]}
         />
       </div>
+
+      <ChocolateFrogPackOpener
+        open={packOpen}
+        onClose={() => setPackOpen(false)}
+        readyCards={readyCards}
+        collection={collection}
+        onCollectionChange={setCollection}
+        onInspectCard={(id) => selectCard(id, true)}
+      />
     </div>
   );
 }
